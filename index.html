@@ -336,13 +336,14 @@ $('#steps').innerHTML=story.map(s=>`<div class="step"><div class="head"><em>${s.
 $('#dots').innerHTML=story.map(()=>'<i></i>').join('');
 function layerArt(i){let g='';for(let k=40;k<400;k+=40)g+=`M${k} 0V400M0 ${k}H400`;
 const nodes=a=>a.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="11"/>`).join('');
+
 const art=[
 `<g stroke="#54d2dc" stroke-width="9" fill="none" stroke-linecap="round"><path d="M40 90L150 130 230 70 360 110M60 330L150 130 250 240 360 110M60 330L250 240 350 340"/><path class="flow" stroke="#fff" stroke-width="5" d="M40 90L150 130 250 240 350 340"/></g><g fill="#fff">${nodes([[40,90],[150,130],[230,70],[360,110],[250,240],[60,330],[350,340]])}</g>`,
 `<g fill="#f3a66e">${[[80,100],[110,130],[70,150],[290,90],[320,125],[120,300],[150,320],[100,330],[300,280]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="13"/>`).join('')}</g><g fill="none" stroke="#f3a66e" stroke-width="5"><path class="flow" d="M95 125Q200 110 205 200M305 108Q290 190 205 200M125 315Q220 300 205 200"/></g><rect x="170" y="165" width="70" height="70" rx="14" fill="#fff"/><path d="M205 180v40M185 200h40" stroke="#e66b72" stroke-width="11"/>`,
 `<g fill="#72cda8">${[[60,70],[270,60],[80,260],[285,275]].map(p=>`<rect x="${p[0]}" y="${p[1]}" width="55" height="55" rx="8"/><path d="M${p[0]} ${p[1]+20}h55M${p[0]+27} ${p[1]}v20" stroke="#0a2436" stroke-width="4"/>`).join('')}</g><path class="flow" fill="none" stroke="#72cda8" stroke-width="6" d="M88 98L298 88 312 302 108 288Z"/>`,
-`<g stroke="#b9a7ff",`<g stroke="#e6bd65" stroke-width="7" fill="none"><path d="M200 200L90 85M200 200L310 85M200 200L90 315M200 200L310 315"/><path class="flow" d="M90 85L200 200L310 85M200 200L90 315M200 200L310 315"/></g>
-<g fill="#e6bd65"><circle cx="200" cy="200" r="25"/><circle cx="90" cy="85" r="17"/><circle cx="310" cy="85" r="17"/><circle cx="90" cy="315" r="17"/><circle cx="310" cy="315" r="17"/></g>
-<g fill="#fff"><circle cx="200" cy="200" r="9"/></g>` stroke-width="7" fill="none"><path d="M200 200L90 90M200 200L320 100M200 200L100 320M200 200L310 300"/><path class="flow" d="M90 90H320M100 320H310"/></g><g fill="#b9a7ff">${[[200,200],[90,90],[320,100],[100,320],[310,300]].map((p,j)=>`<path d="M${p[0]} ${p[1]-24}L${p[0]+21} ${p[1]+14}H${p[0]-21}Z" ${j?'':'fill="#fff"'}/>`).join('')}</g>`][i];
+`<g stroke="#b9a7ff" stroke-width="7" fill="none"><path d="M200 200L90 90M200 200L320 100M200 200L100 320M200 200L310 300"/><path class="flow" d="M90 90H320M100 320H310"/></g><g fill="#b9a7ff">${[[200,200],[90,90],[320,100],[100,320],[310,300]].map((p,j)=>`<path d="M${p[0]} ${p[1]-24}L${p[0]+21} ${p[1]+14}H${p[0]-21}Z" ${j?'':'fill="#fff"'}/>`).join('')}</g>`,
+`<g stroke="#e6bd65" stroke-width="7" fill="none"><path d="M200 200L90 85M200 200L310 85M200 200L90 315M200 200L310 315"/><path class="flow" d="M90 85L200 200L310 85M200 200L90 315M200 200L310 315"/></g><g fill="#e6bd65"><circle cx="200" cy="200" r="25"/><circle cx="90" cy="85" r="17"/><circle cx="310" cy="85" r="17"/><circle cx="90" cy="315" r="17"/><circle cx="310" cy="315" r="17"/></g><g fill="#fff"><circle cx="200" cy="200" r="9"/></g>`
+][i];
 return `<svg viewBox="0 0 400 400" aria-hidden="true"><path d="${g}" stroke="#fff" stroke-opacity=".08"/>${art}</svg>`}
 $('#stack').innerHTML=[0,1,2,3,4].map(i=>`<div class="layer">${layerArt(i)}</div>`).join('');
 let stepOn=-1;
