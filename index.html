@@ -347,7 +347,7 @@ const art=[
 `<g fill="#72cda8">${[[60,70],[270,60],[80,260],[285,275]].map(p=>`<rect x="${p[0]}" y="${p[1]}" width="55" height="55" rx="8"/><path d="M${p[0]} ${p[1]+20}h55M${p[0]+27} ${p[1]}v20" stroke="#0a2436" stroke-width="4"/>`).join('')}</g><path class="flow" fill="none" stroke="#72cda8" stroke-width="6"d="M88 98L298 88 312 302 108 288Z"/>`
 ][i];
 return `<svg viewBox="0 0 400 400" aria-hidden="true"><path d="${g}" stroke="#fff" stroke-opacity=".08"/>${art}</svg>`;}
-$('#stack').innerHTML=[0,1,2,3,4].map(i=>`<div class="layer">${layerArt(i)}</div>`).join('');
+$('#stack').innerHTML=[1,4,0,3,2].map(i=>`<div class="layer">${layerArt(i)}</div>`).join('');
 let stepOn=-1;
 function storyScroll(){const r=$('#story').getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight));const s=Math.min(5,Math.floor(p*6));
 if(s!==stepOn){stepOn=s;['.bigword','.step','#dots i'].forEach(q=>$$(q).forEach((e,i)=>{e.classList.toggle('on',i===s);if(q==='.step')e.inert=i!==s}))}
