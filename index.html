@@ -59,6 +59,8 @@ nav.main{display:flex;height:100%}
 .s0{background:radial-gradient(circle at 75% 40%,#175e78,#08283c 45%,#05141f 78%)}
 .s1{background:radial-gradient(circle at 72% 45%,#6a4637,#24242f 42%,#07131f 76%)}
 .s2{background:radial-gradient(circle at 74% 42%,#1d685c,#0b2d36 44%,#05141f 77%)}
+.s3{background:radial-gradient(circle at 72% 45%,#3d526f,#24242f 42%,#07131f 76%)}
+.s4{background:radial-gradient(circle at 74% 42%,#695b3d,#24242f 44%,#05141f 77%)}
 .art{position:absolute;right:2vw;top:50%;width:min(52vw,760px);transform:translateY(-50%)}
 .flow{stroke-dasharray:10 12;animation:flow 1.4s linear infinite}@keyframes flow{to{stroke-dashoffset:-44}}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-out infinite}@keyframes pulse{from{transform:scale(.5);opacity:.9}to{transform:scale(2.6);opacity:0}}
@@ -217,7 +219,7 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
 
 <main>
 <section class="hero" id="home" aria-label="主視覺輪播"><div id="slides"></div>
-<div class="heroctl"><span id="hNum">01</span><div class="bars" id="bars"></div><span>03</span><button class="arrowbtn" id="hPrev" aria-label="上一張">←</button><button class="arrowbtn" id="hNext" aria-label="下一張">→</button><span class="scrollhint">SCROLL<i></i></span></div>
+<div class="heroctl"><span id="hNum">01</span><div class="bars" id="bars"></div><span>05</span><button class="arrowbtn" id="hPrev" aria-label="上一張">←</button><button class="arrowbtn" id="hNext" aria-label="下一張">→</button><span class="scrollhint">SCROLL<i></i></span></div>
 </section>
 
 <section id="story" aria-label="四大決策面向"><div class="pin"><div id="words"></div><div class="scene"><div class="stack" id="stack"></div></div><div id="steps"></div><div class="dots" id="dots"></div></div></section>
@@ -305,11 +307,11 @@ $$('#drawer a').forEach(a=>a.onclick=()=>drawer(false));
 $('#foot').innerHTML='<div><h4>災害應變協作平台</h4>整合路網、人員、救護、物資與設施資訊的協作平台原型。</div>'+groups.map((g,k)=>`<div><h4>${g.name}</h4>${items(k).map(([m,i])=>`<button data-m="${i}">${m.title}</button>`).join('')}</div>`).join('');
 
 /* hero slider */
-const slidesData=[['EVACUATION ROUTES','道路中斷時<br>找出下一條生路','即時更新路網狀態，辨識孤立聚落，規劃兼顧時間與風險的撤離路線。',0,'探索路線模組'],['PEOPLE & RESCUE','把有限的救援<br>留給最急的人','依危險程度、弱勢程度與等待時間排序，協調避難所、車輛與醫療資源。',3,'探索救援模組'],['SUPPLY & FACILITY','讓物資抵達<br>讓設施重新連接','掌握庫存缺口與效期，安排載運配送，依任務依賴排定搶修順序。',6,'探索物資模組']];
+const slidesData=[['EVACUATION ROUTES','道路中斷時<br>找出下一條生路','即時更新路網狀態，辨識孤立聚落，規劃兼顧時間與風險的撤離路線。',0,'探索路線模組'],['PEOPLE & RESCUE','把有限的救援<br>留給最急的人','依危險程度、弱勢程度與等待時間排序，協調避難所、車輛與醫療資源。',3,'探索救援模組'],['SUPPLY & FACILITY','讓物資抵達<br>讓設施重新連接','掌握庫存缺口與效期，安排載運配送，依任務依賴排定搶修順序。',6,'探索物資模組'],['DISASTER REPORT & COORDINATION','讓災情即時回報<br>讓資訊有效整合','整合各地災情資訊，依災害類型與影響程度分級彙整，建立通報層級，協助掌握災情現況與應變優先順序。',1,'探索災情通報模組'],['DISASTER STATUS & MONITORING','讓災況即時更新<br>讓應變進度清晰可見','整合災害發生位置、影響範圍與處理進度，即時更新災害狀態，掌握各區域受災情形與應變進展。',2,'探索災害監控模組']];
 $('#slides').innerHTML=slidesData.map((s,k)=>{const [a,b]=s[1].split('<br>');return `<div class="slide"><div class="bg s${k}"><div class="art">${netArt(k,k+5)}</div></div><div class="copy"><span class="mask"><span class="kicker">${s[0]}</span></span><h1><span class="mask" style="--d:.08s"><span>${a}</span></span><span class="mask" style="--d:.18s"><span>${b}</span></span></h1><span class="mask" style="--d:.28s"><p>${s[2]}</p></span><span class="mask" style="--d:.36s"><span><button class="cta" data-m="${s[3]}">${s[4]} <i>↗</i></button></span></span></div></div>`}).join('');
 $('#bars').innerHTML=slidesData.map((_,i)=>`<button aria-label="第 ${i+1} 張"><i></i></button>`).join('');
 let cur=0,elapsed=0,hold=false;
-function go(n){const S=$$('.slide');n=(n+3)%3;S.forEach((s,i)=>{s.classList.toggle('prev',i===cur&&i!==n);s.classList.toggle('on',i===n);s.inert=i!==n});cur=n;elapsed=0;$('#hNum').textContent=pad(n+1);$$('#bars i').forEach(b=>b.style.width=0)}
+function go(n){const S=$$('.slide');n=(n+5)%5;S.forEach((s,i)=>{s.classList.toggle('prev',i===cur&&i!==n);s.classList.toggle('on',i===n);s.inert=i!==n});cur=n;elapsed=0;$('#hNum').textContent=pad(n+1);$$('#bars i').forEach(b=>b.style.width=0)}
 $$('#bars button').forEach((b,i)=>b.onclick=()=>go(i));$('#hPrev').onclick=()=>go(cur-1);$('#hNext').onclick=()=>go(cur+1);
 let tx=null;$('#home').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});$('#home').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1))});
 $('#home .heroctl').onpointerenter=()=>hold=true;$('#home .heroctl').onpointerleave=()=>hold=false;
