@@ -123,7 +123,7 @@ nav.main{display:flex;height:100%}
 .card{flex:0 0 clamp(270px,29vw,440px);scroll-snap-align:start;height:500px;border-radius:14px;overflow:hidden;position:relative;color:#fff;text-align:left;background:var(--navy);display:flex;flex-direction:column;justify-content:flex-end;animation:cardin .7s var(--ease) both}
 @keyframes cardin{from{opacity:0;transform:translateX(60px)}}
 .card .pic{position:absolute;inset:0;transition:transform .8s var(--ease)}.card .pic svg{width:100%;height:68%}
-.g0 .pic{background:linear-gradient(160deg,#17627c,#071b29 75%)}.g1 .pic{background:linear-gradient(160deg,#8a5442,#12202d 75%)}.g2 .pic{background:linear-gradient(160deg,#216f5f,#08212a 75%)}
+.g0 .pic{background:linear-gradient(160deg,#17627c,#071b29 75%)}.g1 .pic{background:linear-gradient(160deg,#8a5442,#12202d 75%)}.g2 .pic{background:linear-gradient(160deg,#216f5f,#08212a 75%)}.g3 .pic{background:linear-gradient(160deg,#3d526f,#171c32 75%)}.g4 .pic{background:linear-gradient(160deg,#695b3d,#1c2029 75%)}
 .card:hover .pic{transform:scale(1.09)}
 .card .body{position:relative;padding:28px;background:linear-gradient(transparent,rgba(3,15,24,.9) 28%)}
 .card .num{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--cyan)}.card h3{font-size:22px;line-height:1.4;margin:8px 0}
@@ -225,10 +225,10 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
 <section id="story" aria-label="四大決策面向"><div class="pin"><div id="words"></div><div class="scene"><div class="stack" id="stack"></div></div><div id="steps"></div><div class="dots" id="dots"></div></div></section>
 
 <section id="modules" class="wrap">
-<div class="sechead rv"><div><div class="kicker">OPERATION MODULES</div><h2>九大應變模組</h2></div><p>拖曳、滑動或使用箭頭瀏覽。點選任一模組，查看背景、解決方案、名詞解釋與互動示範。</p></div>
+<div class="sechead rv"><div><div class="kicker">OPERATION MODULES</div><h2>十五大應變模組</h2></div><p>拖曳、滑動或使用箭頭瀏覽。點選任一模組，查看背景、解決方案、名詞解釋與互動示範。</p></div>
 <div class="tabs rv" id="tabs"></div>
 <div class="track" id="track"></div>
-<div class="slidectl"><span id="mNum">01</span><div class="rail"><i id="mRail"></i></div><span id="mTotal">09</span><button class="arrowbtn" id="mPrev" aria-label="上一個模組">←</button><button class="arrowbtn" id="mNext" aria-label="下一個模組">→</button></div>
+<div class="slidectl"><span id="mNum">01</span><div class="rail"><i id="mRail"></i></div><span id="mTotal">15</span><button class="arrowbtn" id="mPrev" aria-label="上一個模組">←</button><button class="arrowbtn" id="mNext" aria-label="下一個模組">→</button></div>
 </section>
 
 <section id="command" class="wrap">
@@ -249,7 +249,7 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
 
 <section id="tech" class="wrap"><div class="tech">
 <div class="rv"><canvas id="globe" width="1120" height="1120" role="img" aria-label="旋轉的節點網路球體"></canvas></div>
-<div><div class="sechead rv"><div><div class="kicker">CORE TECHNOLOGY</div><h2>資料結構<br>與演算法</h2></div><p>以九個模組串接路網、人員、物資與設施，讓每一項建議都能說明依據。</p></div><div class="features" id="features"></div></div>
+<div><div class="sechead rv"><div><div class="kicker">CORE TECHNOLOGY</div><h2>資料結構<br>與演算法</h2></div><p>以十五個模組串接路網、人員、物資與設施，讓每一項建議都能說明依據。</p></div><div class="features" id="features"></div></div>
 </div></section>
 
 <section id="process" class="wrap" style="background:#fff">
@@ -294,7 +294,7 @@ const groups=[{name:'道路中斷與撤離路線',en:'ROAD NETWORK',q:'道路受
 
 /* artwork */
 function netArt(g,seed){let r=seed*97+13;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
-const c=['#54d2dc','#f3a66e','#72cda8'][g];const P=[];for(let y=0;y<4;y++)for(let x=0;x<5;x++)P.push([40+x*80+rnd()*36-18,45+y*76+rnd()*34-17]);
+const c=['#54d2dc','#f3a66e','#72cda8','#b9a7ff','#e6bd65'][g];const P=[];for(let y=0;y<4;y++)for(let x=0;x<5;x++)P.push([40+x*80+rnd()*36-18,45+y*76+rnd()*34-17]);
 let base='';P.forEach((p,i)=>{if(i%5<4)base+=`M${p}L${P[i+1]}`;if(i<15)base+=`M${p}L${P[i+5]}`});
 let k=5*(seed%3+1),route=[P[k]];for(let x=1;x<5;x++){if(rnd()>.5){k+=k<15?5:-5;route.push(P[k])}k+=1;route.push(P[k])}
 const end=route[route.length-1];
