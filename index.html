@@ -152,6 +152,43 @@ nav.main{display:flex;height:100%}
 .legendrow{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:#9ab7c8;margin-top:10px}.legendrow i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
 #result{border-radius:10px;background:#0f2f44;padding:14px;font-size:13px;margin-bottom:16px;min-height:112px}#result b{display:block;font-size:18px;color:var(--cyan);margin:4px 0}#result.bad b{color:var(--red)}
 .alert{padding:11px 0;border-top:1px solid #1a3b50;font-size:12px}.alert b:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-right:8px}.alert.red b:before{background:var(--red)}.alert.green b:before{background:var(--green)}.alert p{color:#8faab9}
+/* =========================
+   REAL SHELTER MAP
+========================= */
+
+.shelter-panel{margin-top:28px;padding:24px;background:#0a2233;border:1px solid #1a3b50;border-radius:14px;color:#fff;}
+.shelter-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:22px;}
+.shelter-heading h3{font-size:24px;margin:8px 0;}
+.shelter-heading p{font-size:13px;color:#8faab9;}
+#shelterCount{color:#54d2dc;font-size:13px;white-space:nowrap;}
+.shelter-toolbar{display:flex;gap:12px;margin-bottom:18px;}
+.shelter-toolbar select,
+.shelter-toolbar input{padding:11px 14px;border-radius:8px;border:1px solid #2b536b;background:#102f43;color:#fff;font-size:13px;min-width:0;}
+.shelter-toolbar select{flex:0 0 180px;}
+.shelter-toolbar input{flex:1;}
+.shelter-layout{display:grid;grid-template-columns:1fr 300px;gap:16px;}
+
+#shelterMap{width:100%;height:580px;border-radius:10px;overflow:hidden;background:#102f43;z-index:1;}
+.shelter-list{height:580px;overflow-y:auto;padding:16px;background:#0d293c;border:1px solid #1a3b50;border-radius:10px;}
+.shelter-list h4{margin-bottom:14px;font-size:15px;}
+.shelter-item{padding:13px;border-bottom:1px solid #254357;cursor:pointer;transition:.25s;}
+.shelter-item:hover{background:#153d53;}
+.shelter-item b{display:block;color:#54d2dc;font-size:13px;}
+.shelter-item small{display:block;color:#9ab7c8;margin-top:5px;font-size:11px;}
+.shelter-marker{width:18px;height:18px;background:#54d2dc;border:3px solid #fff;border-radius:50%;box-shadow:0 0 12px #54d2dc;}
+
+@media(max-width:900px){
+  .shelter-layout{grid-template-columns:1fr;}
+  #shelterMap{height:450px;}
+  .shelter-list{height:300px;}
+}
+
+@media(max-width:600px){
+  .shelter-toolbar{flex-direction:column;}
+  .shelter-toolbar select{flex:auto;}
+  .shelter-heading{align-items:flex-start;flex-direction:column;}
+  #shelterMap{height:380px;}
+}
 
 /* tech */
 .tech{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
@@ -205,6 +242,11 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
 .fcols{grid-template-columns:1fr 1fr}.card{flex-basis:82vw;height:460px}.card p{max-height:130px;opacity:1;margin-bottom:8px}.brand small{display:none}.sheetbar .hidem{display:none}#net{min-width:0}#net .road text{display:none}#net g>text{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}
 </style>
+<!-- Leaflet 地圖樣式 -->
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
 </head>
 <body class="lock">
 <div id="loader" aria-hidden="true"><small>EMERGENCY RESPONSE PLATFORM</small><div id="loadNum">0<span>%</span></div><div id="loadBar"></div></div>
@@ -243,8 +285,38 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
 <div class="box rv" style="--d:.15s"><div id="result" aria-live="polite"></div><h3>事件與告警<small>示意內容</small></h3>
 <div id="log"></div>
 <div class="alert red"><b>道路中斷</b><p>R-08 路段 · 坍方疑慮 · 建議避開</p></div><div class="alert"><b>避難所容量警戒</b><p>避難所 B 使用率 91% · 建議重新分配</p></div><div class="alert green"><b>配送任務完成</b><p>據點 A · 飲水與醫療物資已抵達</p></div><div class="alert"><b>待處理救援個案</b><p>3 件高優先序案件等待派車</p></div></div>
-</div></section>
+</div><!-- 真實避難所地圖 -->
+<div class="shelter-panel rv">
+  <div class="shelter-heading">
+    <div>
+      <span class="kicker">REAL-TIME SHELTER MAP</span>
+      <h3>花蓮避難收容處所定位</h3>
+      <p>依照實際經緯度標示各地避難收容處所。</p>
+    </div>
 
+    <span id="shelterCount">0 個避難所</span>
+  </div>
+
+  <!-- 搜尋與篩選 -->
+  <div class="shelter-toolbar">
+    <select id="shelterTownFilter">
+      <option value="all">全部行政區</option>
+    </select>
+    <input
+      type="text"
+      id="shelterSearch"
+      placeholder="搜尋避難所名稱或地址..."
+    >
+  </div>
+  <!-- 地圖與資訊列表 -->
+  <div class="shelter-layout">
+    <div id="shelterMap"></div>
+    <aside class="shelter-list">
+      <h4>避難收容處所列表</h4>
+      <div id="shelterList"></div>
+    </aside>
+  </div>
+</div></section>
 <div class="marquee" aria-hidden="true"><div id="marq"></div></div>
 
 <section id="tech" class="wrap"><div class="tech">
@@ -265,7 +337,8 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
 <div id="sheet" role="dialog" aria-modal="true" aria-label="模組內容" tabindex="-1">
 <div class="sheetbar"><button id="close">← 返回</button><div><button class="arrowbtn" id="sPrev" aria-label="上一個模組">←</button><span id="sNum"></span><button class="arrowbtn" id="sNext" aria-label="下一個模組">→</button><button class="arrowbtn hidem" id="close2" aria-label="關閉">✕</button></div></div>
 <div id="moduleContent"></div></div>
-
+<!-- Leaflet 地圖程式 -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const modules=[
 {num:"1-1",title:"災情資料建檔與即時回報",group:"災情通報與彙整",background:"災害發生後，各地可能透過不同管道回報災情，資料格式、回報時間與內容不盡相同。若缺乏統一的資料建檔方式，容易造成資訊分散與重複通報。",problem:"如何統一管理各地回報的災情資料，快速查詢、更新與追蹤每筆通報紀錄？",solution:["建立災情通報資料的抽象資料型別（ADT），統一定義新增、查詢、更新與刪除操作。","使用 Hash Table 依通報編號快速查找災情紀錄。","以 Queue 管理依時間先後進入的通報資料，維持基本處理順序。","透過通報編號與更新時間辨識重複資料，維持紀錄的一致性。"],terms:[["ADT（抽象資料型別）","定義資料與可執行操作，不限定底層實作。"],["Hash Table（雜湊表）","透過鍵值快速查找資料，平均查詢時間為 O(1)。"],["Queue（佇列）","遵循先進先出（FIFO）的資料結構。"],["Data Validation（資料驗證）","檢查輸入資料是否符合必要欄位與格式。"]],demo:"災情通報建檔模擬",interaction:"report"},
@@ -384,6 +457,49 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-m]');if(t)
 $('#close').onclick=$('#close2').onclick=closeSheet;$('#sPrev').onclick=()=>showModule((openIdx+14)%15);$('#sNext').onclick=()=>showModule((openIdx+1)%15);
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet').classList.contains('open'))closeSheet();else{drawer(false);setNav(null)}}});
 
+/* =========================
+   HUALIEN SHELTER DATA
+========================= */
+
+const shelterData = [
+  {
+    id:1,
+    town:"玉里鎮",
+    village:"長良里",
+    name:"長良社區活動中心",
+    address:"長良143-1號",
+    lng:121.2878,
+    lat:23.2768,
+    capacity:20,
+    hazards:"水災、土石流",
+    weakFriendly:false
+  },
+  {
+    id:2,
+    town:"玉里鎮",
+    village:"樂合里",
+    name:"樂合社區活動中心",
+    address:"樂合65-5號",
+    lng:121.345,
+    lat:23.3183,
+    capacity:35,
+    hazards:"水災、土石流",
+    weakFriendly:false
+  },
+  {
+    id:3,
+    town:"光復鄉",
+    village:"大興村",
+    name:"大興國小",
+    address:"民權街17號",
+    lng:121.3982,
+    lat:23.6323,
+    capacity:300,
+    hazards:"水災、震災、土石流",
+    weakFriendly:true
+  }
+];
+    
 /* demo network */
 const N={A:[70,90,'聚落 A'],D:[75,330,'聚落 D'],E:[300,50,'聚落 E'],J1:[230,170,'路口 1'],J2:[250,320,'路口 2'],J3:[450,120,'路口 3'],J4:[450,290,'路口 4'],B:[640,70,'避難所 B'],F:[640,340,'避難所 F']};
 const base=[['R-01','A','J1',8],['R-02','A','E',11],['R-03','E','J3',9],['R-04','J1','J3',10],['R-05','J1','J2',7],['R-06','D','J2',8],['R-07','D','J1',12],['R-08','J3','B',9],['R-09','J3','J4',8],['R-10','J2','J4',9],['R-11','J4','F',8],['R-12','J4','B',13]].map(r=>({id:r[0],a:r[1],b:r[2],t:r[3]}));
@@ -404,6 +520,207 @@ $$('#net .road[data-r]').forEach(g=>{g.onclick=()=>toggle(+g.dataset.r);g.onkeyd
 ['A','D','E'].forEach(k=>{const b=document.createElement('button');b.textContent=N[k][2];b.className=k===origin?'on':'';b.onclick=()=>{origin=k;$$('#origins button').forEach(x=>x.classList.toggle('on',x===b));solve()};$('#origins').append(b)});
 $('#randomHit').onclick=()=>{const ok=state.map((s,i)=>s<2?i:-1).filter(i=>i>=0);if(!ok.length)return;const i=ok[Math.floor(Math.random()*ok.length)];state[i]=2;note(i);solve()};
 $('#resetNet').onclick=()=>{state=[...initial];$('#log').innerHTML='';solve()};
+/* =========================
+   REAL SHELTER MAP SYSTEM
+========================= */
+
+// 建立真實地圖
+const shelterMap = L.map('shelterMap', {
+  zoomControl:true
+}).setView([23.75,121.45],9);
+// 加入 OpenStreetMap 底圖
+L.tileLayer(
+  'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+  {maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}
+).addTo(shelterMap);
+
+
+// 避難所標記圖示
+const shelterIcon = L.divIcon({
+  className:'shelter-icon',
+  html:'<div class="shelter-marker"></div>',
+  iconSize:[18,18],
+  iconAnchor:[9,9]
+});
+
+
+// 儲存所有地圖標記
+const shelterMarkers = L.layerGroup()
+  .addTo(shelterMap);
+
+// 標記索引
+const markerIndex = new Map();
+
+// HTML 安全轉換
+function escapeHTML(value){
+  return String(value ?? '').replace(
+    /[&<>"']/g,
+    char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]
+  );
+}
+
+
+// 建立避難所資訊視窗
+function shelterPopup(s){
+  return `
+    <div style="min-width:210px">
+      <h3 style="color:#087f98">
+        ${escapeHTML(s.name)}
+      </h3>
+      <p>行政區：${escapeHTML(s.town)}</p>
+      <p>村里：${escapeHTML(s.village)}</p>
+      <p>地址：${escapeHTML(s.address)}</p>
+      <p>預計收容人數：
+        ${escapeHTML(s.capacity)} 人
+      </p>
+      <p>適用災害：
+        ${escapeHTML(s.hazards)}
+      </p>
+      <p>適合避難弱者：
+        ${s.weakFriendly?'是':'否'}
+      </p>
+      <p>
+        經度：${s.lng}<br>
+        緯度：${s.lat}
+      </p>
+      <a
+        href="https://www.google.com/maps?q=${s.lat},${s.lng}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        開啟 Google Maps →
+      </a>
+    </div>
+  `;
+}
+
+// 初始化行政區下拉選單
+function initTownFilter(){
+  const select =
+    document.getElementById('shelterTownFilter');
+  const towns = [
+    ...new Set(shelterData.map(s=>s.town))
+  ].sort();
+  towns.forEach(town=>{
+    const option = document.createElement('option');
+    option.value = town;
+    option.textContent = town;
+    select.appendChild(option);
+  });
+}
+
+
+// 建立地圖標記
+function renderShelterMarkers(data){
+  shelterMarkers.clearLayers();
+  markerIndex.clear();
+  data.forEach(s=>{
+    // Leaflet 座標順序：緯度、經度
+    const marker = L.marker(
+      [s.lat,s.lng],
+      {icon:shelterIcon}
+    );
+    marker.bindPopup(shelterPopup(s));
+    marker.addTo(shelterMarkers);
+    markerIndex.set(s.id,marker);
+  });
+}
+
+// 建立右側避難所清單
+function renderShelterList(data){
+  const list = document.getElementById('shelterList');
+  list.innerHTML = '';
+  data.forEach(s=>{
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'shelter-item';
+    item.innerHTML = `
+      <b>${escapeHTML(s.name)}</b>
+      <small>
+        ${escapeHTML(s.town)}
+        ${escapeHTML(s.village)}
+      </small>
+      <small>
+        預計收容：${escapeHTML(s.capacity)} 人
+      </small>
+    `;
+    // 點選列表，地圖移動至該避難所
+    item.onclick = ()=>{
+      shelterMap.setView(
+        [s.lat,s.lng],
+        16,
+        {animate:true}
+      );
+
+      const marker = markerIndex.get(s.id);
+      if(marker){
+        marker.openPopup();
+      }
+    };
+    list.appendChild(item);
+  });
+
+  if(data.length===0){
+    list.innerHTML =
+      '<p style="color:#9ab7c8">找不到符合條件的避難所</p>';
+  }
+}
+
+
+// 搜尋與篩選
+function filterShelters(){
+  const town =
+    document.getElementById('shelterTownFilter').value;
+  const keyword =
+    document.getElementById('shelterSearch')
+    .value.trim().toLowerCase();
+  const filtered = shelterData.filter(s=>{
+    const matchTown =
+      town==='all' || s.town===town;
+    const matchKeyword = [s.name,s.town,s.village,s.address,s.hazards].join(' ').toLowerCase().includes(keyword);
+    return matchTown && matchKeyword;
+  });
+
+  // 更新地圖標記
+  renderShelterMarkers(filtered);
+
+  // 更新右側列表
+  renderShelterList(filtered);
+
+  // 更新數量
+  document.getElementById('shelterCount')
+    .textContent = `${filtered.length} 個避難所`;
+}
+
+// 初始化整個地圖系統
+function initShelterMap(){
+  initTownFilter();
+  filterShelters();
+  // 自動調整至所有避難所範圍
+  if(shelterData.length){
+    const bounds = L.latLngBounds(
+      shelterData.map(s=>[s.lat,s.lng])
+    );
+    shelterMap.fitBounds(bounds,{
+      padding:[30,30],
+      maxZoom:11
+    });
+  }
+
+  // 地圖容器尺寸更新
+  requestAnimationFrame(()=>{
+    shelterMap.invalidateSize();
+  });
+}
+
+
+// 行政區篩選
+document.getElementById('shelterTownFilter')
+  .addEventListener('change',filterShelters);
+
+// 關鍵字搜尋
+document.getElementById('shelterSearch')
+  .addEventListener('input',filterShelters);
 
 /* tech, flow, banner */
 const ico=d=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${d}</svg>`;
@@ -437,7 +754,7 @@ const b=$('#banner').getBoundingClientRect();if(!still)$('#contour').style.trans
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{onScroll();rail()});
 $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 
-renderCards(-1);solve();globe();
+renderCards(-1);solve();globe();initShelterMap();
 $$('.rv').forEach(e=>io.observe(e));
 go(0);$$('.slide')[0].classList.remove('on');onScroll();
 (function load(){let t0=null;const dur=still?1:1500;function f(t){t0??=t;const p=clamp((t-t0)/dur),v=Math.round(p*100);$('#loadNum').firstChild.textContent=v;$('#loadBar').style.width=v+'%';if(p<1)return requestAnimationFrame(f);$('#loader').classList.add('done');document.body.classList.remove('lock');$$('.slide')[0].classList.add('on');last=performance.now();requestAnimationFrame(tick);requestAnimationFrame(spin);sync()}requestAnimationFrame(f)})();
