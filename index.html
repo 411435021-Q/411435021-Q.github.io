@@ -152,10 +152,8 @@ nav.main{display:flex;height:100%}
 .legendrow{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:#9ab7c8;margin-top:10px}.legendrow i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
 #result{border-radius:10px;background:#0f2f44;padding:14px;font-size:13px;margin-bottom:16px;min-height:112px}#result b{display:block;font-size:18px;color:var(--cyan);margin:4px 0}#result.bad b{color:var(--red)}
 .alert{padding:11px 0;border-top:1px solid #1a3b50;font-size:12px}.alert b:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-right:8px}.alert.red b:before{background:var(--red)}.alert.green b:before{background:var(--green)}.alert p{color:#8faab9}
-/* =========================
-   REAL SHELTER MAP
-========================= */
 
+/* REAL SHELTER MAP*/
 .shelter-panel{margin-top:28px;padding:24px;background:#0a2233;border:1px solid #1a3b50;border-radius:14px;color:#fff;}
 .shelter-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:22px;}
 .shelter-heading h3{font-size:24px;margin:8px 0;}
@@ -457,47 +455,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-m]');if(t)
 $('#close').onclick=$('#close2').onclick=closeSheet;$('#sPrev').onclick=()=>showModule((openIdx+14)%15);$('#sNext').onclick=()=>showModule((openIdx+1)%15);
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet').classList.contains('open'))closeSheet();else{drawer(false);setNav(null)}}});
 
-/* =========================
-   HUALIEN SHELTER DATA
-========================= */
-
+/* HUALIEN SHELTER DATA*/
 const shelterData = [
-  {
-    id:1,
-    town:"玉里鎮",
-    village:"長良里",
-    name:"長良社區活動中心",
-    address:"長良143-1號",
-    lng:121.2878,
-    lat:23.2768,
-    capacity:20,
-    hazards:"水災、土石流",
-    weakFriendly:false
-  },
-  {
-    id:2,
-    town:"玉里鎮",
-    village:"樂合里",
-    name:"樂合社區活動中心",
-    address:"樂合65-5號",
-    lng:121.345,
-    lat:23.3183,
-    capacity:35,
-    hazards:"水災、土石流",
-    weakFriendly:false
-  },
-  {
-    id:3,
-    town:"光復鄉",
-    village:"大興村",
-    name:"大興國小",
-    address:"民權街17號",
-    lng:121.3982,
-    lat:23.6323,
-    capacity:300,
-    hazards:"水災、震災、土石流",
-    weakFriendly:true
-  }
+  {id:1,town:"玉里鎮",village:"長良里",name:"長良社區活動中心",address:"長良143-1號",lng:121.2878,lat:23.2768,capacity:20,hazards:"水災、土石流",weakFriendly:false},
+  {id:2,town:"玉里鎮",village:"樂合里",name:"樂合社區活動中心",address:"樂合65-5號",lng:121.345,lat:23.3183,capacity:35,hazards:"水災、土石流",weakFriendly:false},
+  {id:3,town:"光復鄉",village:"大興村",name:"大興國小",address:"民權街17號",lng:121.3982,lat:23.6323,capacity:300,hazards:"水災、震災、土石流",weakFriendly:true}
 ];
     
 /* demo network */
@@ -520,33 +482,23 @@ $$('#net .road[data-r]').forEach(g=>{g.onclick=()=>toggle(+g.dataset.r);g.onkeyd
 ['A','D','E'].forEach(k=>{const b=document.createElement('button');b.textContent=N[k][2];b.className=k===origin?'on':'';b.onclick=()=>{origin=k;$$('#origins button').forEach(x=>x.classList.toggle('on',x===b));solve()};$('#origins').append(b)});
 $('#randomHit').onclick=()=>{const ok=state.map((s,i)=>s<2?i:-1).filter(i=>i>=0);if(!ok.length)return;const i=ok[Math.floor(Math.random()*ok.length)];state[i]=2;note(i);solve()};
 $('#resetNet').onclick=()=>{state=[...initial];$('#log').innerHTML='';solve()};
-/* =========================
-   REAL SHELTER MAP SYSTEM
-========================= */
 
-// 建立真實地圖
+/*REAL SHELTER MAP SYSTEM*/
 const shelterMap = L.map('shelterMap', {
   zoomControl:true
 }).setView([23.75,121.45],9);
-// 加入 OpenStreetMap 底圖
-L.tileLayer(
-  'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-  {maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}
-).addTo(shelterMap);
-
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution:
+    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(shelterMap);
 
 // 避難所標記圖示
-const shelterIcon = L.divIcon({
-  className:'shelter-icon',
-  html:'<div class="shelter-marker"></div>',
-  iconSize:[18,18],
-  iconAnchor:[9,9]
-});
-
+const shelterIcon = L.divIcon({className:'shelter-icon',html:'<div class="shelter-marker"></div>',iconSize:[18,18],iconAnchor:[9,9]});
 
 // 儲存所有地圖標記
 const shelterMarkers = L.layerGroup()
-  .addTo(shelterMap);
+   .addTo(shelterMap);
 
 // 標記索引
 const markerIndex = new Map();
