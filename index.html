@@ -384,7 +384,13 @@ $$('#drawer a').forEach(a=>a.onclick=()=>drawer(false));
 $('#foot').innerHTML='<div><h4>災害應變協作平台</h4>整合路網、人員、救護、物資與設施資訊的協作平台原型。</div>'+groups.map((g,k)=>`<div><h4>${g.name}</h4>${items(k).map(([m,i])=>`<button data-m="${i}">${m.title}</button>`).join('')}</div>`).join('');
 
 /* hero slider */
-const slidesData=[['DISASTER REPORT & COORDINATION','災情被即時回報<br>資訊有效整合','整合各地災情資訊，依災害類型與影響程度分級彙整，建立通報層級，協助掌握災情現況與應變優先順序。',9,'探索災情通報模組'],['DISASTER STATUS & MONITORING','即時更新災況<br>應變進度清晰','整合災害發生位置、影響範圍與處理進度，即時更新災害狀態，掌握各區域受災情形與應變進展。',12,'探索災害監控模組'],['EVACUATION ROUTES','道路中斷時<br>找出下一條生路','即時更新路網狀態，辨識孤立聚落，規劃兼顧時間與風險的撤離路線。',0,'探索路線模組'],['PEOPLE & RESCUE','把有限的救援<br>留給最急的人','依危險程度、弱勢程度與等待時間排序，協調避難所、車輛與醫療資源。',3,'探索救援模組'],['SUPPLY & FACILITY','讓物資抵達<br>讓設施重新連接','掌握庫存缺口與效期，安排載運配送，依任務依賴排定搶修順序。',6,'探索物資模組']];
+const slidesData=[
+['DISASTER REPORT & COORDINATION','災情被即時回報<br>資訊有效整合','整合各地災情資訊，依災害類型與影響程度分級彙整，建立通報層級，協助掌握災情現況與應變優先順序。',0,'探索災情通報模組'],
+['DISASTER STATUS & MONITORING','即時更新災況<br>應變進度清晰','整合災害發生位置、影響範圍與處理進度，即時更新災害狀態，掌握各區域受災情形與應變進展。',3,'探索災害監控模組'],
+['EVACUATION ROUTES','道路中斷時<br>找出下一條生路','即時更新路網狀態，辨識孤立聚落，規劃兼顧時間與風險的撤離路線。',6,'探索路線模組'],
+['PEOPLE & RESCUE','把有限的救援<br>留給最急的人','依危險程度、弱勢程度與等待時間排序，協調避難所、車輛與醫療資源。',9,'探索救援模組'],
+['SUPPLY & FACILITY','讓物資抵達<br>讓設施重新連接','掌握庫存缺口與效期，安排載運配送，依任務依賴排定搶修順序。',12,'探索物資模組']
+];
 $('#slides').innerHTML=slidesData.map((s,k)=>{const [a,b]=s[1].split('<br>');return `<div class="slide"><div class="bg s${k}"><div class="art">${netArt(k,k+5)}</div></div><div class="copy"><span class="mask"><span class="kicker">${s[0]}</span></span><h1><span class="mask" style="--d:.08s"><span>${a}</span></span><span class="mask" style="--d:.18s"><span>${b}</span></span></h1><span class="mask" style="--d:.28s"><p>${s[2]}</p></span><span class="mask" style="--d:.36s"><span><button class="cta" data-m="${s[3]}">${s[4]} <i>↗</i></button></span></span></div></div>`}).join('');
 $('#bars').innerHTML=slidesData.map((_,i)=>`<button aria-label="第 ${i+1} 張"><i></i></button>`).join('');
 let cur=0,elapsed=0,hold=false;
@@ -397,11 +403,11 @@ let last=0;function tick(t){const d=Math.min(t-last,100);last=t;if(!still&&!hold
 /* story */
 const story=[
 {w:'整合',tag:'ONE PLATFORM',h:'一個平台<br>五大決策面向',p:'向下捲動，逐層拆解災害現場需要掌握的資訊。',s:[['系統模組','15 Modules'],['應變面向','五大方向'],['系統模式','Demo 模擬']]},
-{w:'通報',tag:'LAYER 01 · DISASTER REPORT',h:'災情如何<br>有效整合？',p:'整合各地災情回報，依災害類型與影響程度分級，建立通報層級，形成完整的災情資訊。',s:[['資料建檔','ADT · Hash Table'],['災情分級','Priority Queue'],['資訊彙整','Tree · Queue']],m:9},
-{w:'監控',tag:'LAYER 02 · DISASTER MONITORING',h:'如何掌握<br>即時災況？',p:'整合災害發生位置、受災範圍與應變進度，即時更新各區域狀態，掌握整體災害情形。',s:[['位置管理','Graph · Hash Table'],['狀態更新','Queue · Timestamp'],['進度追蹤','Task Management']],m:12},
-{w:'路網',tag:'LAYER 03 · ROAD',h:'哪裡<br>還走得通？',p:'以圖表示路口、聚落與避難所，道路狀態改變時同步更新，找出可行的撤離路線。',s:[['資料結構','Graph · 鄰接串列'],['路徑搜尋','BFS · Dijkstra'],['道路中斷（模擬）','08 處']],m:0},
-{w:'人員',tag:'LAYER 04 · PEOPLE',h:'誰需要<br>先撤離？',p:'依危險程度、弱勢程度與等待時間，安排撤離優先序，並協調避難所、救護車與醫療資源。',s:[['資料結構','Heap · AVL Tree'],['容量分配','Max Flow'],['待撤離（模擬）','1,248 人']],m:3},
-{w:'物資',tag:'LAYER 05 · SUPPLY & FACILITY',h:'缺什麼<br>怎麼送？',p:'管理物資庫存與有效期限，在載重限制下安排配送，並依任務依賴關係規劃設施搶修。',s:[['庫存查詢','Hash Table'],['載運規劃','背包 · VRP'],['設施搶修','DAG · MST']],m:6}
+{w:'通報',tag:'LAYER 01 · DISASTER REPORT',h:'災情如何<br>有效整合？',p:'整合各地災情回報，依災害類型與影響程度分級，建立通報層級，形成完整的災情資訊。',s:[['資料建檔','ADT · Hash Table'],['災情分級','Priority Queue'],['資訊彙整','Tree · Queue']],m:0},
+{w:'監控',tag:'LAYER 02 · DISASTER MONITORING',h:'如何掌握<br>即時災況？',p:'整合災害發生位置、受災範圍與應變進度，即時更新各區域狀態，掌握整體災害情形。',s:[['位置管理','Graph · Hash Table'],['狀態更新','Queue · Timestamp'],['進度追蹤','Task Management']],m:3},
+{w:'路網',tag:'LAYER 03 · ROAD',h:'哪裡<br>還走得通？',p:'以圖表示路口、聚落與避難所，道路狀態改變時同步更新，找出可行的撤離路線。',s:[['資料結構','Graph · 鄰接串列'],['路徑搜尋','BFS · Dijkstra'],['道路中斷（模擬）','08 處']],m:6},
+{w:'人員',tag:'LAYER 04 · PEOPLE',h:'誰需要<br>先撤離？',p:'依危險程度、弱勢程度與等待時間，安排撤離優先序，並協調避難所、救護車與醫療資源。',s:[['資料結構','Heap · AVL Tree'],['容量分配','Max Flow'],['待撤離（模擬）','1,248 人']],m:9},
+{w:'物資',tag:'LAYER 05 · SUPPLY & FACILITY',h:'缺什麼<br>怎麼送？',p:'管理物資庫存與有效期限，在載重限制下安排配送，並依任務依賴關係規劃設施搶修。',s:[['庫存查詢','Hash Table'],['載運規劃','背包 · VRP'],['設施搶修','DAG · MST']],m:12}
 ];
 $('#words').innerHTML=story.map(s=>`<div class="bigword" aria-hidden="true">${s.w}</div>`).join('');
 $('#steps').innerHTML=story.map(s=>`<div class="step"><div class="head"><em>${s.tag}</em><h2>${s.h}</h2><p>${s.p}</p></div>${s.s.map((x,j)=>`<div class="spec ${'abc'[j]}"><small>${x[0]}</small><b>${x[1]}</b>${j===1&&s.m!==undefined?`<button data-m="${s.m}">查看模組 →</button>`:''}</div>`).join('')}</div>`).join('');
