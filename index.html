@@ -255,6 +255,9 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
 #shelterTip.on{opacity:1;transform:none}#shelterTip b{color:#54d2dc;display:block;font-size:13px}
 @media(max-width:900px){.s3dwrap{height:450px}}@media(max-width:560px){.s3dwrap{height:380px}.s3dhint{display:none}}
 .banner canvas{position:absolute;left:0;top:-15%;width:100%;height:130%;will-change:transform}
+.s3dzoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:4}
+.s3dzoom button{width:38px;height:38px;border-radius:8px;border:1px solid #2b536b;background:#102f43;color:#fff;font-size:20px;line-height:1;cursor:pointer;transition:.2s}
+.s3dzoom button:hover:not(:disabled){background:#54d2dc;color:#05141f}.s3dzoom button:disabled{opacity:.35;cursor:default}.s3dzoom button:focus-visible,#shelter3d:focus-visible{outline:2px solid #54d2dc;outline-offset:2px}
 </style>
 <link
   rel="stylesheet"
@@ -323,7 +326,7 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
   </div>
   <div class="shelter-layout" id="shelterLayout">
     <div id="shelterMap"></div>
-    <div class="s3dwrap" id="s3dWrap"><canvas id="shelter3d" role="img" aria-label="避難所預計收容人數 3D 長條圖，位置依實際經緯度"></canvas><div id="shelterTip"></div><div class="s3dlegend"><span><i style="background:#54d2dc"></i>適合避難弱者</span><span><i style="background:#f3a66e"></i>一般</span></div><div class="s3dhint">拖曳旋轉 · 柱高 = 預計收容人數</div></div>
+    <div class="s3dwrap" id="s3dWrap"><canvas id="shelter3d" tabindex="0" role="img" aria-label="避難所預計收容人數 3D 長條圖，位置依實際經緯度"></canvas><div id="shelterTip"></div><div class="s3dzoom" role="group" aria-label="縮放"><button type="button" id="zIn" aria-label="放大" title="放大 (+)">+</button><button type="button" id="zOut" aria-label="縮小" title="縮小 (−)">−</button><button type="button" id="zReset" aria-label="還原大小" title="還原 (0)" style="font-size:16px">⟲</button></div><div class="s3dlegend"><span><i style="background:#54d2dc"></i>適合避難弱者</span><span><i style="background:#f3a66e"></i>一般</span></div><div class="s3dhint">拖曳旋轉 · +/− 縮放 · 柱高 = 預計收容人數</div></div>
     <aside class="shelter-list">
       <h4>避難收容處所列表</h4>
       <div id="shelterList"></div>
@@ -709,10 +712,10 @@ const cv=document.getElementById('shelter3d'),cx=cv.getContext('2d'),tip=documen
 const LL=shelterData.map(s=>s.lng),LA=shelterData.map(s=>s.lat),lng0=(Math.min(...LL)+Math.max(...LL))/2,lat0=(Math.min(...LA)+Math.max(...LA))/2;
 const span=Math.max((Math.max(...LL)-Math.min(...LL))*.915,Math.max(...LA)-Math.min(...LA))/2||1,maxCap=Math.max(...shelterData.map(s=>s.capacity))||1;
 const G=1.5,HH=1.15,BW=.05;
-let data=shelterData,yaw=-.55,pit=.6,w=0,h=0,sel=null,hov=null,drag=null,boxes=[],on=false,auto=true,raf=0,dpr=1,mx=0,my=0;
+let data=shelterData,zoom=1,zt=1,yaw=-.55,pit=.6,w=0,h=0,sel=null,hov=null,drag=null,boxes=[],on=false,auto=true,raf=0,dpr=1,mx=0,my=0;
 const pos=s=>[(s.lng-lng0)*.915/span*1.2,(s.lat-lat0)/span*1.2];
 function size(){dpr=Math.min(devicePixelRatio||1,2);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
-function P(x,y,z){const c=Math.cos(yaw),s=Math.sin(yaw),X=x*c-z*s,Z=x*s+z*c,cp=Math.cos(pit),sp=Math.sin(pit),Y=y*cp+Z*sp,D=Z*cp-y*sp,k=1/(1+D*.1),S=Math.min(w,h)*.3;return[w/2+X*k*S,h*.64-Y*k*S,D]}
+function P(x,y,z){const c=Math.cos(yaw),s=Math.sin(yaw),X=x*c-z*s,Z=x*s+z*c,cp=Math.cos(pit),sp=Math.sin(pit),Y=y*cp+Z*sp,D=Z*cp-y*sp,k=1/(1+D*.1),S=Math.min(w,h)*.3*zoom;return[w/2+X*k*S,h*.64-Y*k*S,D]}
 const shade=(c,f)=>`rgb(${c.map(v=>Math.round(v*f)).join(',')})`;
 function inPoly(p,x,y){let r=false;for(let i=0,j=p.length-1;i<p.length;j=i++){if((p[i][1]>y)!==(p[j][1]>y)&&x<(p[j][0]-p[i][0])*(y-p[i][1])/(p[j][1]-p[i][1])+p[i][0])r=!r}return r}
 function draw(){
@@ -735,7 +738,8 @@ function draw(){
 }
 function showTip(s,x,y){if(!s){tip.classList.remove('on');return}tip.innerHTML=`<b>${escapeHTML(s.name)}</b>${escapeHTML(s.town)} ${escapeHTML(s.village)}<br>預計收容 ${escapeHTML(s.capacity)} 人${s.weakFriendly?' · 適合避難弱者':''}`;tip.style.left=Math.min(Math.max(x+14,8),w-250)+'px';tip.style.top=Math.max(y-64,8)+'px';tip.classList.add('on')}
 function pick(x,y){for(let i=boxes.length-1;i>=0;i--)if(boxes[i].polys.some(p=>inPoly(p,x,y)))return boxes[i].s;return null}
-function loop(){if(!on)return;if(auto&&!still&&!drag)yaw+=.0022;draw();raf=requestAnimationFrame(loop)}
+const ZMIN=.6,ZMAX=3;function setZ(v){zt=Math.min(ZMAX,Math.max(ZMIN,v));$('#zIn').disabled=zt>=ZMAX-.001;$('#zOut').disabled=zt<=ZMIN+.001}
+function loop(){if(!on)return;zoom=still?zt:zoom+(zt-zoom)*.2;if(auto&&!still&&!drag)yaw+=.0022;draw();raf=requestAnimationFrame(loop)}
 cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,m:false};auto=false;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
 cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)drag.m=true;yaw+=dx*.008;if(e.pointerType!=='touch')pit=Math.min(1.35,Math.max(.15,pit+dy*.006));drag.x=e.clientX;drag.y=e.clientY;showTip(null);return}
@@ -744,6 +748,8 @@ cv.addEventListener('pointerup',e=>{const r=cv.getBoundingClientRect();if(drag&&
 cv.addEventListener('pointercancel',()=>drag=null);cv.addEventListener('pointerleave',()=>{hov=null;if(!sel)showTip(null)});
 function show(v){on=v;lay.classList.toggle('is3d',v);$('#vMap').classList.toggle('on',!v);$('#v3d').classList.toggle('on',v);$('#vMap').setAttribute('aria-pressed',!v);$('#v3d').setAttribute('aria-pressed',v);
  if(v){size();cancelAnimationFrame(raf);loop()}else{cancelAnimationFrame(raf);showTip(null);requestAnimationFrame(()=>shelterMap.invalidateSize())}}
+$('#zIn').onclick=()=>setZ(zt*1.35);$('#zOut').onclick=()=>setZ(zt/1.35);$('#zReset').onclick=()=>setZ(1);
+cv.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='='){setZ(zt*1.35);e.preventDefault()}else if(e.key==='-'||e.key==='_'){setZ(zt/1.35);e.preventDefault()}else if(e.key==='0'){setZ(1);e.preventDefault()}});
 $('#vMap').onclick=()=>show(false);$('#v3d').onclick=()=>show(true);
 addEventListener('resize',()=>{if(on)size()});
 return{get active(){return on},set(d){data=d;if(sel&&!d.some(s=>s.id===sel))sel=null;if(on)draw()},select(id){sel=id;auto=false;const s=data.find(d=>d.id===id);if(s){const[x,z]=pos(s),p=P(x,Math.max(.04,s.capacity/maxCap*HH),z);showTip(s,p[0],p[1])}}}
