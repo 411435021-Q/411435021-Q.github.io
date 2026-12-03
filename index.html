@@ -352,6 +352,8 @@ const modules=[
 {num:"5-2",title:"物資載運與配送規劃",group:"物資與設施",background:"車輛載重有限，配送物資的重量、急迫性不同；道路可能限重、限行，且需安排多據點配送。",problem:"如何在載重限制下選擇物資，並規劃車輛配送順序與路線？",solution:["以 0/1 背包動態規劃處理不可分割物資。","可分割物資採分數背包，依價值重量比排序。","出貨流程以佇列及優先佇列安排。","多據點配送使用 VRP 思想與最近鄰居法，並可用 2-opt 改善路線。"],terms:[["0/1 Knapsack（0/1 背包）","每件物品只能選取或不選取，求容量限制下的最佳價值。"],["Fractional Knapsack（分數背包）","物品可分割，依價值與重量比排序選取。"],["VRP（車輛路徑問題）","規劃車輛服務多個據點的路線與配送。"],["2-opt","以交換路線中兩段連接方式改善路徑，常用於路線最佳化。"]],demo:"載運選擇模擬",interaction:"cargo"},
 {num:"5-3",title:"設施搶修排程與臨時連接",group:"物資與設施",background:"災害可能造成電力、通訊與道路等設施中斷，搶修隊伍、人力與機具有限。關鍵據點需要重新建立連接，修復任務也存在先後依賴。",problem:"如何安排搶修任務順序，並以較低成本建立臨時電力或通訊連接？",solution:["以 DAG 表示搶修任務間的依賴關係。","使用 Kahn 拓撲排序，再以優先佇列從可執行任務中選擇優先項目。","以 MST 規劃連接關鍵據點的最低成本網路。","使用 Kruskal、Prim 或 Sollin（Borůvka）演算法；關鍵節點可額外考慮備援連接。"],terms:[["DAG（有向無環圖）","方向性且不包含有向循環的圖，常表示任務依賴。"],["Topological Sort（拓撲排序）","依依賴關係排列任務，使前置任務先完成。"],["MST（最小生成樹）","連接所有頂點且不形成環的最低總權重生成樹。"],["Kruskal / Prim","兩種建構最小生成樹的演算法。"]],demo:"搶修順序模擬",interaction:"repair"}
 ];
+// 依照模組編號自動取得正確索引
+function getModuleIndex(num){return modules.findIndex(m => m.num === num);}
 function demoMarkup(type){switch(type){case"road":return`<label>路段：</label><select id="road" style="padding:8px;border:1px solid #d4e3ea;border-radius:8px"><option>R-01 山區道路</option><option>R-08 橋梁路段</option><option>R-12 市區道路</option></select><label style="margin-left:8px">狀態：</label><select id="state" style="padding:8px;border:1px solid #d4e3ea;border-radius:8px"><option>正常</option><option>受限</option><option>中斷</option></select><button onclick="demoAction('road')">更新路段</button>`;case"route":return`<button onclick="demoAction('route')">計算撤離路線</button> <button class="secondary" onclick="demoAction('route2')">查看孤立聚落</button>`;case"backup":return`<button onclick="demoAction('backup')">產生候選路線</button>`;case"shelter":return`<button onclick="demoAction('shelter')">執行分配</button>`;case"medical":return`<button onclick="demoAction('medical')">執行派遣排序</button>`;case"priority":return`<button onclick="demoAction('priority')">更新優先佇列</button>`;case"inventory":return`<button onclick="demoAction('inventory')">計算物資缺口</button>`;case"cargo":return`<button onclick="demoAction('cargo')">計算載運清單</button>`;case "report":return `<button onclick="demoAction('report')">新增災情通報</button>`;case "classification":return `<button onclick="demoAction('classification')">執行災情分級</button>`;case "aggregation":return `<button onclick="demoAction('aggregation')">執行通報彙整</button>`;case "location":return `<button onclick="demoAction('location')">查詢災害位置</button>`;case "status":return `<button onclick="demoAction('status')">更新災害狀態</button>`;case "progress":return `<button onclick="demoAction('progress')">查看應變進度</button>`;case"repair":return`<button onclick="demoAction('repair')">產生搶修順序</button>`}}
 function demoAction(type){let out={road:`已示意更新 ${document.getElementById("road")?.value}：${document.getElementById("state")?.value}。此狀態將在路線搜尋中作為路段條件。`,route:"候選路線：聚落 A → 路口 C → 避難所 B。示意路徑成本由通行時間與風險加權組成。",route2:"孤立聚落示例：聚落 D。可列入空運、搶通或徒步接駁評估。",backup:"候選路線 1（主線）：風險較低；候選路線 2：路線重疊較少；候選路線 3：行程較長。此為示意。",shelter:"聚落 A → 避難所 B（剩餘容量）；聚落 C → 避難所 D。分配結果需依實際容量、可達性與需求計算。",medical:"派遣順序示例：紅級傷患 01 → 紅級傷患 02 → 黃級傷患 03。依優先鍵排序後配對車輛。",priority:"佇列示例：個案 104（危險高） → 個案 107（等待較久） → 個案 109。更新風險或等待時間時重新評估。",inventory:"缺口排行示例：飲水（缺 240） → 藥品（缺 80） → 食物（缺 60）。批次效期清單依 FEFO 排序。",cargo:"載運選擇示例：醫療箱、飲水與發電設備。選取結果受車輛重量限制與物資價值設定影響。",repair:"可施工任務示例：通訊設備修復 → 道路清障 → 臨時電力連接。排序需遵循依賴關係與隊伍資源限制。",report:"通報建檔示例：R-001 淹水災情已新增，並建立通報編號與回報時間。",classification:"災情分級示例：淹水（高影響）→ 道路中斷（中影響）→ 設施受損（一般關注）。依影響程度排列。",aggregation:"通報彙整示例：地方通報 → 區域彙整 → 整體災情總覽。各層級資料依序整合。",location:"位置查詢示例：災害編號 D-001，所屬區域 A，位置資料已找到。",status:"狀態更新示例：區域 A 的災害狀態由發生中更新為持續影響，並記錄更新時間。",progress:"應變進度示例：待處理 5 項、處理中 3 項、已完成 8 項。此為示意資料。"};const o=document.getElementById("demooutput");o.innerText=out[type];o.classList.remove("flash");o.offsetWidth;o.classList.add("flash")}
 
@@ -382,11 +384,11 @@ $('#foot').innerHTML='<div><h4>災害應變協作平台</h4>整合路網、人�
 
 /* hero slider */
 const slidesData=[
-['DISASTER REPORT & COORDINATION','災情被即時回報<br>資訊有效整合','整合各地災情資訊，依災害類型與影響程度分級彙整，建立通報層級，協助掌握災情現況與應變優先順序。',0,'探索災情通報模組'],
-['DISASTER STATUS & MONITORING','即時更新災況<br>應變進度清晰','整合災害發生位置、影響範圍與處理進度，即時更新災害狀態，掌握各區域受災情形與應變進展。',3,'探索災害監控模組'],
-['EVACUATION ROUTES','道路中斷時<br>找出下一條生路','即時更新路網狀態，辨識孤立聚落，規劃兼顧時間與風險的撤離路線。',6,'探索路線模組'],
-['PEOPLE & RESCUE','把有限的救援<br>留給最急的人','依危險程度、弱勢程度與等待時間排序，協調避難所、車輛與醫療資源。',9,'探索救援模組'],
-['SUPPLY & FACILITY','讓物資抵達<br>讓設施重新連接','掌握庫存缺口與效期，安排載運配送，依任務依賴排定搶修順序。',12,'探索物資模組']
+['DISASTER REPORT & COORDINATION','災情被即時回報<br>資訊有效整合','整合各地災情資訊，依災害類型與影響程度分級彙整，建立通報層級，協助掌握災情現況與應變優先順序。',getModuleIndex("1-1"),'探索災情通報模組'],
+['DISASTER STATUS & MONITORING','即時更新災況<br>應變進度清晰','整合災害發生位置、影響範圍與處理進度，即時更新災害狀態，掌握各區域受災情形與應變進展。',getModuleIndex("2-1"),'探索災害監控模組'],
+['EVACUATION ROUTES','道路中斷時<br>找出下一條生路','即時更新路網狀態，辨識孤立聚落，規劃兼顧時間與風險的撤離路線。',getModuleIndex("3-1"),'探索路線模組'],
+['PEOPLE & RESCUE','把有限的救援<br>留給最急的人','依危險程度、弱勢程度與等待時間排序，協調避難所、車輛與醫療資源。',getModuleIndex("4-1"),'探索救援模組'],
+['SUPPLY & FACILITY','讓物資抵達<br>讓設施重新連接','掌握庫存缺口與效期，安排載運配送，依任務依賴排定搶修順序。',getModuleIndex("5-1"),'探索物資模組']
 ];
   $('#slides').innerHTML=slidesData.map((s,k)=>{const [a,b]=s[1].split('<br>');return `<div class="slide"><div class="bg s${k}"><div class="art">${netArt(k,k+5)}</div></div><div class="copy"><span class="mask"><span class="kicker">${s[0]}</span></span><h1><span class="mask" style="--d:.08s"><span>${a}</span></span><span class="mask" style="--d:.18s"><span>${b}</span></span></h1><span class="mask" style="--d:.28s"><p>${s[2]}</p></span><span class="mask" style="--d:.36s"><span><button class="cta" data-m="${s[3]}">${s[4]} <i>↗</i></button></span></span></div></div>`}).join('');
 $('#bars').innerHTML=slidesData.map((_,i)=>`<button aria-label="第 ${i+1} 張"><i></i></button>`).join('');
@@ -400,11 +402,11 @@ let last=0;function tick(t){const d=Math.min(t-last,100);last=t;if(!still&&!hold
 /* story */
 const story=[
 {w:'整合',tag:'ONE PLATFORM',h:'一個平台<br>五大決策面向',p:'向下捲動，逐層拆解災害現場需要掌握的資訊。',s:[['系統模組','15 Modules'],['應變面向','五大方向'],['系統模式','Demo 模擬']]},
-{w:'通報',tag:'LAYER 01 · DISASTER REPORT',h:'災情如何<br>有效整合？',p:'整合各地災情回報，依災害類型與影響程度分級，建立通報層級，形成完整的災情資訊。',s:[['資料建檔','ADT · Hash Table'],['災情分級','Priority Queue'],['資訊彙整','Tree · Queue']],m:0},
-{w:'監控',tag:'LAYER 02 · DISASTER MONITORING',h:'如何掌握<br>即時災況？',p:'整合災害發生位置、受災範圍與應變進度，即時更新各區域狀態，掌握整體災害情形。',s:[['位置管理','Graph · Hash Table'],['狀態更新','Queue · Timestamp'],['進度追蹤','Task Management']],m:3},
-{w:'路網',tag:'LAYER 03 · ROAD',h:'哪裡<br>還走得通？',p:'以圖表示路口、聚落與避難所，道路狀態改變時同步更新，找出可行的撤離路線。',s:[['資料結構','Graph · 鄰接串列'],['路徑搜尋','BFS · Dijkstra'],['道路中斷（模擬）','08 處']],m:6},
-{w:'人員',tag:'LAYER 04 · PEOPLE',h:'誰需要<br>先撤離？',p:'依危險程度、弱勢程度與等待時間，安排撤離優先序，並協調避難所、救護車與醫療資源。',s:[['資料結構','Heap · AVL Tree'],['容量分配','Max Flow'],['待撤離（模擬）','1,248 人']],m:9},
-{w:'物資',tag:'LAYER 05 · SUPPLY & FACILITY',h:'缺什麼<br>怎麼送？',p:'管理物資庫存與有效期限，在載重限制下安排配送，並依任務依賴關係規劃設施搶修。',s:[['庫存查詢','Hash Table'],['載運規劃','背包 · VRP'],['設施搶修','DAG · MST']],m:12}
+{w:'通報',tag:'LAYER 01 · DISASTER REPORT',h:'災情如何<br>有效整合？',p:'整合各地災情回報，依災害類型與影響程度分級，建立通報層級，形成完整的災情資訊。',s:[['資料建檔','ADT · Hash Table'],['災情分級','Priority Queue'],['資訊彙整','Tree · Queue']],m:getModuleIndex("1-1")},
+{w:'監控',tag:'LAYER 02 · DISASTER MONITORING',h:'如何掌握<br>即時災況？',p:'整合災害發生位置、受災範圍與應變進度，即時更新各區域狀態，掌握整體災害情形。',s:[['位置管理','Graph · Hash Table'],['狀態更新','Queue · Timestamp'],['進度追蹤','Task Management']],m:getModuleIndex("2-1")},
+{w:'路網',tag:'LAYER 03 · ROAD',h:'哪裡<br>還走得通？',p:'以圖表示路口、聚落與避難所，道路狀態改變時同步更新，找出可行的撤離路線。',s:[['資料結構','Graph · 鄰接串列'],['路徑搜尋','BFS · Dijkstra'],['道路中斷（模擬）','08 處']],m:getModuleIndex("3-1")},
+{w:'人員',tag:'LAYER 04 · PEOPLE',h:'誰需要<br>先撤離？',p:'依危險程度、弱勢程度與等待時間，安排撤離優先序，並協調避難所、救護車與醫療資源。',s:[['資料結構','Heap · AVL Tree'],['容量分配','Max Flow'],['待撤離（模擬）','1,248 人']],m:getModuleIndex("4-1")},
+{w:'物資',tag:'LAYER 05 · SUPPLY & FACILITY',h:'缺什麼<br>怎麼送？',p:'管理物資庫存與有效期限，在載重限制下安排配送，並依任務依賴關係規劃設施搶修。',s:[['庫存查詢','Hash Table'],['載運規劃','背包 · VRP'],['設施搶修','DAG · MST']],m:getModuleIndex("5-1")}
 ];
 $('#words').innerHTML=story.map(s=>`<div class="bigword" aria-hidden="true">${s.w}</div>`).join('');
 $('#steps').innerHTML=story.map(s=>`<div class="step"><div class="head"><em>${s.tag}</em><h2>${s.h}</h2><p>${s.p}</p></div>${s.s.map((x,j)=>`<div class="spec ${'abc'[j]}"><small>${x[0]}</small><b>${x[1]}</b>${j===1&&s.m!==undefined?`<button data-m="${s.m}">查看模組 →</button>`:''}</div>`).join('')}</div>`).join('');
