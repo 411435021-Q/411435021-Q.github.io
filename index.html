@@ -239,6 +239,22 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
 .flowline{grid-template-columns:1fr;gap:26px}.flowline:before,.flowline:after{display:none}.fstep{display:grid;grid-template-columns:56px 1fr;column-gap:16px}.fstep b{grid-row:span 2;margin:0}
 .fcols{grid-template-columns:1fr 1fr}.card{flex-basis:82vw;height:460px}.card p{max-height:130px;opacity:1;margin-bottom:8px}.brand small{display:none}.sheetbar .hidem{display:none}#net{min-width:0}#net .road text{display:none}#net g>text{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}
+
+/* 3D views */
+.viewtoggle{display:flex;flex:0 0 auto;border:1px solid #2b536b;border-radius:8px;overflow:hidden}
+.viewtoggle button{padding:11px 16px;background:#102f43;color:#9ab7c8;border:0;font-size:13px;cursor:pointer;transition:.25s}
+.viewtoggle button.on{background:#54d2dc;color:#05141f;font-weight:700}
+.viewtoggle button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.s3dwrap{display:none;position:relative;height:580px;border-radius:10px;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#12364d,#0a2233)}
+.shelter-layout.is3d #shelterMap{display:none}.shelter-layout.is3d .s3dwrap{display:block}
+#shelter3d{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.s3dlegend{position:absolute;left:14px;bottom:12px;display:flex;gap:16px;font-size:12px;color:#bfd5df;pointer-events:none}
+.s3dlegend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.s3dhint{position:absolute;right:14px;bottom:12px;font-size:12px;color:#8faab9;pointer-events:none}
+#shelterTip{position:absolute;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s;background:#05141f;border:1px solid #2b536b;border-radius:8px;padding:9px 12px;font-size:12px;line-height:1.55;color:#fff;max-width:240px;z-index:3}
+#shelterTip.on{opacity:1;transform:none}#shelterTip b{color:#54d2dc;display:block;font-size:13px}
+@media(max-width:900px){.s3dwrap{height:450px}}@media(max-width:560px){.s3dwrap{height:380px}.s3dhint{display:none}}
+.banner canvas{position:absolute;left:0;top:-15%;width:100%;height:130%;will-change:transform}
 </style>
 <link
   rel="stylesheet"
@@ -303,9 +319,11 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
       id="shelterSearch"
       placeholder="搜尋避難所名稱或地址..."
     >
+    <div class="viewtoggle" role="group" aria-label="顯示方式"><button type="button" class="on" id="vMap" aria-pressed="true">地圖</button><button type="button" id="v3d" aria-pressed="false">3D 容量</button></div>
   </div>
-  <div class="shelter-layout">
+  <div class="shelter-layout" id="shelterLayout">
     <div id="shelterMap"></div>
+    <div class="s3dwrap" id="s3dWrap"><canvas id="shelter3d" role="img" aria-label="避難所預計收容人數 3D 長條圖，位置依實際經緯度"></canvas><div id="shelterTip"></div><div class="s3dlegend"><span><i style="background:#54d2dc"></i>適合避難弱者</span><span><i style="background:#f3a66e"></i>一般</span></div><div class="s3dhint">拖曳旋轉 · 柱高 = 預計收容人數</div></div>
     <aside class="shelter-list">
       <h4>避難收容處所列表</h4>
       <div id="shelterList"></div>
@@ -323,7 +341,7 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
 <div class="sechead rv"><div><div class="kicker">RESPONSE FLOW</div><h2>從災情到行動</h2></div><p>五個步驟，將複雜的災害情境轉化為清晰、可追蹤的行動方案。</p></div>
 <div class="flowline" id="flowline"></div></section>
 
-<section class="banner" id="banner"><svg id="contour" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="rv"><div class="kicker">READY TO RESPOND</div><h2>讓每一項應變決策<br>更即時、更有依據</h2><p>整合資料、輔助決策、協調資源。</p><a class="cta" href="#command">進入應變指揮中心 <i>↗</i></a></div></section>
+<section class="banner" id="banner"><canvas id="contour" aria-hidden="true"></canvas><div class="rv"><div class="kicker">READY TO RESPOND</div><h2>讓每一項應變決策<br>更即時、更有依據</h2><p>整合資料、輔助決策、協調資源。</p><a class="cta" href="#command">進入應變指揮中心 <i>↗</i></a></div></section>
 </main>
 
 <footer><div class="fcols" id="foot"></div><div class="fine">演示資料與路線均為概念展示，並非真實災害資訊或救援決策工具。</div></footer>
@@ -623,6 +641,7 @@ function renderShelterList(data){
       </small>
     `;
     item.onclick = ()=>{
+      if(window.s3d&&s3d.active){s3d.select(s.id);return;}
       shelterMap.setView(
         [s.lat,s.lng],
         16,
@@ -657,6 +676,7 @@ function filterShelters(){
   });
   renderShelterMarkers(filtered);
   renderShelterList(filtered);
+  if(window.s3d)s3d.set(filtered);
   document.getElementById('shelterCount')
     .textContent = `${filtered.length} 個避難所`;
 }
@@ -682,12 +702,60 @@ document.getElementById('shelterTownFilter')
 document.getElementById('shelterSearch')
   .addEventListener('input',filterShelters);
 
+
+/* shelter 3D bar chart (real lng/lat, height = capacity) */
+window.s3d=(()=>{
+const cv=document.getElementById('shelter3d'),cx=cv.getContext('2d'),tip=document.getElementById('shelterTip'),wrap=document.getElementById('s3dWrap'),lay=document.getElementById('shelterLayout');
+const LL=shelterData.map(s=>s.lng),LA=shelterData.map(s=>s.lat),lng0=(Math.min(...LL)+Math.max(...LL))/2,lat0=(Math.min(...LA)+Math.max(...LA))/2;
+const span=Math.max((Math.max(...LL)-Math.min(...LL))*.915,Math.max(...LA)-Math.min(...LA))/2||1,maxCap=Math.max(...shelterData.map(s=>s.capacity))||1;
+const G=1.5,HH=1.15,BW=.05;
+let data=shelterData,yaw=-.55,pit=.6,w=0,h=0,sel=null,hov=null,drag=null,boxes=[],on=false,auto=true,raf=0,dpr=1,mx=0,my=0;
+const pos=s=>[(s.lng-lng0)*.915/span*1.2,(s.lat-lat0)/span*1.2];
+function size(){dpr=Math.min(devicePixelRatio||1,2);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+function P(x,y,z){const c=Math.cos(yaw),s=Math.sin(yaw),X=x*c-z*s,Z=x*s+z*c,cp=Math.cos(pit),sp=Math.sin(pit),Y=y*cp+Z*sp,D=Z*cp-y*sp,k=1/(1+D*.1),S=Math.min(w,h)*.3;return[w/2+X*k*S,h*.64-Y*k*S,D]}
+const shade=(c,f)=>`rgb(${c.map(v=>Math.round(v*f)).join(',')})`;
+function inPoly(p,x,y){let r=false;for(let i=0,j=p.length-1;i<p.length;j=i++){if((p[i][1]>y)!==(p[j][1]>y)&&x<(p[j][0]-p[i][0])*(y-p[i][1])/(p[j][1]-p[i][1])+p[i][0])r=!r}return r}
+function draw(){
+ cx.clearRect(0,0,w,h);
+ cx.lineWidth=1;cx.strokeStyle='rgba(143,170,185,.16)';
+ for(let i=-G;i<=G+.01;i+=.5){let a=P(i,0,-G),b=P(i,0,G);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();a=P(-G,0,i);b=P(G,0,i);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()}
+ cx.fillStyle='#8faab9';cx.font='12px sans-serif';cx.textAlign='center';
+ [['北',0,G+.15],['東',G+.15,0],['南',0,-G-.15],['西',-G-.15,0]].forEach(([n,x,z])=>{const p=P(x,0,z);cx.fillText(n,p[0],p[1]+4)});
+ const ax=P(-G,0,-G),at=P(-G,HH,-G);cx.strokeStyle='rgba(143,170,185,.45)';cx.beginPath();cx.moveTo(ax[0],ax[1]);cx.lineTo(at[0],at[1]);cx.stroke();cx.textAlign='right';
+ [0,.5,1].forEach(f=>{const p=P(-G,HH*f,-G);cx.fillText(Math.round(maxCap*f)+' 人',p[0]-6,p[1]+4)});
+ const list=data.map(s=>{const[x,z]=pos(s);return{s,x,z,d:P(x,0,z)[2]}}).sort((a,b)=>b.d-a.d);boxes=[];
+ list.forEach(({s,x,z})=>{
+  const ht=Math.max(.04,s.capacity/maxCap*HH),base=s.weakFriendly?[84,210,220]:[243,166,110],act=sel===s.id||hov===s.id;
+  const b=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>P(x+i*BW,0,z+j*BW)),t=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>P(x+i*BW,ht,z+j*BW));
+  const sides=[0,1,2,3].map(i=>{const n=(i+1)%4;return{q:[b[i],b[n],t[n],t[i]],d:(b[i][2]+b[n][2])/2,f:[.5,.72,.58,.84][i]}}).sort((p,q)=>q.d-p.d),polys=[];
+  sides.forEach(o=>{cx.beginPath();o.q.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();cx.fillStyle=shade(base,o.f*(act?1.25:1));cx.fill();polys.push(o.q)});
+  cx.beginPath();t.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();cx.fillStyle=shade(base,act?1.15:1);cx.fill();
+  if(sel===s.id){cx.strokeStyle='#fff';cx.lineWidth=2;cx.stroke();cx.lineWidth=1}polys.push(t);boxes.push({s,polys})});
+ if(!data.length){cx.fillStyle='#9ab7c8';cx.textAlign='center';cx.font='14px sans-serif';cx.fillText('找不到符合條件的避難所',w/2,h/2)}
+}
+function showTip(s,x,y){if(!s){tip.classList.remove('on');return}tip.innerHTML=`<b>${escapeHTML(s.name)}</b>${escapeHTML(s.town)} ${escapeHTML(s.village)}<br>預計收容 ${escapeHTML(s.capacity)} 人${s.weakFriendly?' · 適合避難弱者':''}`;tip.style.left=Math.min(Math.max(x+14,8),w-250)+'px';tip.style.top=Math.max(y-64,8)+'px';tip.classList.add('on')}
+function pick(x,y){for(let i=boxes.length-1;i>=0;i--)if(boxes[i].polys.some(p=>inPoly(p,x,y)))return boxes[i].s;return null}
+function loop(){if(!on)return;if(auto&&!still&&!drag)yaw+=.0022;draw();raf=requestAnimationFrame(loop)}
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,m:false};auto=false;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)drag.m=true;yaw+=dx*.008;if(e.pointerType!=='touch')pit=Math.min(1.35,Math.max(.15,pit+dy*.006));drag.x=e.clientX;drag.y=e.clientY;showTip(null);return}
+ const s=pick(x,y);hov=s?s.id:null;cv.style.cursor=s?'pointer':'grab';showTip(s||(sel&&data.find(d=>d.id===sel)),x,y)});
+cv.addEventListener('pointerup',e=>{const r=cv.getBoundingClientRect();if(drag&&!drag.m){const s=pick(e.clientX-r.left,e.clientY-r.top);sel=s&&s.id!==sel?s.id:null;showTip(s,e.clientX-r.left,e.clientY-r.top)}drag=null;cv.style.cursor='grab'});
+cv.addEventListener('pointercancel',()=>drag=null);cv.addEventListener('pointerleave',()=>{hov=null;if(!sel)showTip(null)});
+function show(v){on=v;lay.classList.toggle('is3d',v);$('#vMap').classList.toggle('on',!v);$('#v3d').classList.toggle('on',v);$('#vMap').setAttribute('aria-pressed',!v);$('#v3d').setAttribute('aria-pressed',v);
+ if(v){size();cancelAnimationFrame(raf);loop()}else{cancelAnimationFrame(raf);showTip(null);requestAnimationFrame(()=>shelterMap.invalidateSize())}}
+$('#vMap').onclick=()=>show(false);$('#v3d').onclick=()=>show(true);
+addEventListener('resize',()=>{if(on)size()});
+return{get active(){return on},set(d){data=d;if(sel&&!d.some(s=>s.id===sel))sel=null;if(on)draw()},select(id){sel=id;auto=false;const s=data.find(d=>d.id===id);if(s){const[x,z]=pos(s),p=P(x,Math.max(.04,s.capacity/maxCap*HH),z);showTip(s,p[0],p[1])}}}
+})();
+s3d.set(shelterData);
+
 /* tech, flow, banner */
 const ico=d=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${d}</svg>`;
 $('#features').innerHTML=[['<circle cx="9" cy="36" r="5"/><circle cx="24" cy="10" r="5"/><circle cx="39" cy="32" r="5"/><path d="M12 32l9-18M27 14l10 14M14 36l20-3"/>','圖與路徑搜尋','Graph、BFS、Dijkstra、Yen\'s，掌握可達性與撤離路線。'],['<circle cx="24" cy="9" r="5"/><circle cx="12" cy="25" r="5"/><circle cx="36" cy="25" r="5"/><circle cx="24" cy="40" r="4"/><path d="M21 13l-6 8M27 13l6 8M15 29l7 8"/>','樹與優先佇列','Heap、AVL、Leftist Tree，維持動態的撤離與救護順序。'],['<path d="M7 15l17-9 17 9v19L24 43 7 34zM7 15l17 9 17-9M24 24v19"/>','資源最佳化','Max Flow、背包、VRP，在容量與載重限制下分配資源。'],['<rect x="5" y="7" width="13" height="10"/><rect x="30" y="19" width="13" height="10"/><rect x="5" y="31" width="13" height="10"/><path d="M18 12h8l4 10M18 36h8l4-10"/>','排程與連接','DAG、拓撲排序、MST，安排搶修順序與臨時連接。']].map((f,i)=>`<div class="feature rv" style="--d:${i*.1}s">${ico(f[0])}<h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
 $('#marq').textContent='GRAPH · DIJKSTRA · HEAP · AVL TREE · MAX FLOW · KNAPSACK · VRP · TOPOLOGICAL SORT · MST · '.repeat(4);
 $('#flowline').innerHTML=[['災情回報','更新道路與設施狀態'],['可達分析','找出孤立聚落與可行路線'],['需求排序','依危險、弱勢與等待時間'],['資源調度','分配避難所、車輛與物資'],['搶修復原','依任務依賴恢復連接']].map((f,i)=>`<div class="fstep"><b>${pad(i+1)}</b><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
-let ct='';for(let k=0;k<16;k++){let d='';for(let a=0;a<=64;a++){const t=a/64*Math.PI*2,r=60+k*46+Math.sin(t*3+k*.35)*22+Math.cos(t*5-k*.2)*12;d+=(a?'L':'M')+(780+Math.cos(t)*r*1.25).toFixed(1)+' '+(360+Math.sin(t)*r*.8).toFixed(1)}ct+=`<path d="${d}Z" fill="none" stroke="#54d2dc" stroke-opacity="${.34-k*.017}"/>`}$('#contour').innerHTML=ct;
+
 
 /* globe */
 const cv=$('#globe'),cx=cv.getContext('2d'),pts=[...Array(150)].map((_,i)=>{const y=1-i/149*2,r=Math.sqrt(1-y*y),a=i*2.39996;return[Math.cos(a)*r,y,Math.sin(a)*r]}),links=[];
@@ -699,6 +767,19 @@ P.forEach((p,i)=>{cx.fillStyle=i%17?`rgba(10,36,54,${.2+(p[2]+1)*.4})`:`rgba(232
 function spin(){if(seen&&!still){if(gx===null){ang+=vel;vel+=(.0025-vel)*.03}globe()}requestAnimationFrame(spin)}
 cv.style.touchAction='pan-y';cv.style.cursor='grab';cv.onpointerdown=e=>{gx=e.clientX;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(gx!==null){vel=(e.clientX-gx)*.006;ang+=vel;gx=e.clientX;globe()}};cv.onpointerup=cv.onpointercancel=()=>gx=null;
 new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
+
+/* banner: wireframe terrain */
+const bc=$('#contour'),bx=bc.getContext('2d'),NX=46,NZ=32;let bw=0,bh=0,bseen=false,bt=0;
+const peaks=[[-.55,-.2,.95,.34],[.1,.15,1.15,.28],[.65,-.35,.8,.3],[-.1,-.7,.55,.4],[.5,.6,.6,.36],[-.7,.55,.5,.3]];
+const TH=[...Array(NZ+1)].map((_,j)=>[...Array(NX+1)].map((_,i)=>{const u=i/NX*2-1,v=j/NZ*2-1;let y=Math.sin(u*7+v*3)*.025+Math.cos(v*9-u*2)*.02;peaks.forEach(([px,pz,ph,pw])=>y+=ph*.55*Math.exp(-((u-px)**2+(v-pz)**2)/(pw*pw*.5)));return y}));
+function bsize(){const d=Math.min(devicePixelRatio||1,2);bw=bc.offsetWidth;bh=bc.offsetHeight;bc.width=bw*d;bc.height=bh*d;bx.setTransform(d,0,0,d,0,0);terrain()}
+function terrain(){bx.clearRect(0,0,bw,bh);const yw=.35+Math.sin(bt*.00018)*.35,c=Math.cos(yw),s=Math.sin(yw),pt=.62,cp=Math.cos(pt),sp=Math.sin(pt),S=Math.max(bw*.46,bh*.55);
+ const pr=(i,j)=>{const x=(i/NX*2-1)*1.5,z=(j/NZ*2-1),y=TH[j][i]*1.1,X=x*c-z*s,Z=x*s+z*c,Y=y*cp+Z*sp,D=Z*cp-y*sp,k=1/(1+D*.1);return[bw/2+X*k*S,bh*.62-Y*k*S,D,TH[j][i]]};
+ const G=[...Array(NZ+1)].map((_,j)=>[...Array(NX+1)].map((_,i)=>pr(i,j)));bx.lineWidth=1;
+ const seg=(a,b)=>{const hgt=Math.min(1,(a[3]+b[3])/1.1),al=Math.max(.04,.3-((a[2]+b[2])/2+1)*.07)+hgt*.2;bx.strokeStyle=`rgba(${Math.round(84+hgt*140)},${Math.round(210+hgt*30)},${Math.round(220+hgt*30)},${Math.min(.5,al)})`;bx.beginPath();bx.moveTo(a[0],a[1]);bx.lineTo(b[0],b[1]);bx.stroke()};
+ for(let j=0;j<=NZ;j++)for(let i=0;i<NX;i++)seg(G[j][i],G[j][i+1]);for(let i=0;i<=NX;i++)for(let j=0;j<NZ;j++)seg(G[j][i],G[j+1][i])}
+function bloop(t){if(bseen&&!still){bt=t;terrain()}requestAnimationFrame(bloop)}
+bsize();addEventListener('resize',bsize);new IntersectionObserver(e=>{bseen=e[0].isIntersecting;if(bseen)terrain()}).observe($('#banner'));if(!still)requestAnimationFrame(bloop);
 
 /* reveal and counters */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count,t0=performance.now();(function f(t){const p=still?1:clamp((t-t0)/1600),v=Math.round(end*(1-(1-p)**3));el.textContent=(el.dataset.pad?pad(v):v.toLocaleString('en-US'))+(el.dataset.suffix||'');if(p<1)requestAnimationFrame(f)})(t0)})}),{threshold:.12});
