@@ -263,6 +263,7 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
   rel="stylesheet"
   href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
 />
+<meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 <body class="lock">
 <div id="loader" aria-hidden="true"><small>EMERGENCY RESPONSE PLATFORM</small><div id="loadNum">0<span>%</span></div><div id="loadBar"></div></div>
@@ -548,6 +549,7 @@ $('#resetNet').onclick=()=>{state=[...initial];$('#log').innerHTML='';solve()};
 const shelterMap = L.map('shelterMap', {
   zoomControl:true
 }).setView([23.75,121.45],9);
+
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19,
   attribution:
