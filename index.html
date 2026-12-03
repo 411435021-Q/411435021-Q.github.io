@@ -722,14 +722,20 @@ function filterShelters(){
 function initShelterMap(){
   initTownFilter();
   filterShelters();
+
   if(shelterData.length){
     initialShelterBounds = L.latLngBounds(
-      shelterData.map(s=>[s.lat,s.lng])
+      shelterData.map(s=>[Number(s.lat),Number(s.lng)])
     );
     resetShelterMap();
-    });
   }
-  function zoomToSelectedTown(){
+
+  requestAnimationFrame(()=>{
+    shelterMap.invalidateSize();
+  });
+}
+
+function zoomToSelectedTown(){
   const selectedTown =
     document.getElementById('shelterTownFilter').value;
 
@@ -755,10 +761,6 @@ function initShelterMap(){
     padding:[45,45],
     maxZoom:14,
     animate:true
-  });
-}
-  requestAnimationFrame(()=>{
-    shelterMap.invalidateSize();
   });
 }
 
