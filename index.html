@@ -174,7 +174,14 @@ nav.main{display:flex;height:100%}
 .shelter-item b{display:block;color:#54d2dc;font-size:13px;}
 .shelter-item small{display:block;color:#9ab7c8;margin-top:5px;font-size:11px;}
 .shelter-marker{width:18px;height:18px;background:#54d2dc;border:3px solid #fff;border-radius:50%;box-shadow:0 0 12px #54d2dc;}
-
+.map-reset-control{
+  width:40px;height:40px;border:1px solid #cbd5dc;border-radius:8px;
+  background:#fff;color:#173247;font-size:22px;font-weight:700;
+  cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.22);
+  display:flex;align-items:center;justify-content:center;
+}
+.map-reset-control:hover{background:#54d2dc;color:#05141f;border-color:#54d2dc;}
+.map-reset-control:focus-visible{outline:3px solid #f3a66e;outline-offset:2px;}
 @media(max-width:900px){
   .shelter-layout{grid-template-columns:1fr;}
   #shelterMap{height:450px;}
@@ -550,7 +557,28 @@ const shelterMap = L.map('shelterMap', {
   zoomControl:true
 }).setView([23.75,121.45],9);
 
+let initialShelterBounds = null;
+function resetShelterMap(){
+  if(!initialShelterBounds || !initialShelterBounds.isValid()) return;
+  shelterMap.fitBounds(initialShelterBounds,{
+    padding:[30,30],
+    maxZoom:11,
+    animate:true
+  });
+}
+const resetShelterMapControl = L.control({position:'topright'});
+resetShelterMapControl.onAdd = function(){
+  const button = L.DomUtil.create('button','map-reset-control');
+  button.type = 'button';
+  button.textContent = '⌂';
+  button.title = '還原地圖初始範圍';
+  button.setAttribute('aria-label','還原地圖初始範圍');
+  L.DomEvent.disableClickPropagation(button);
+  L.DomEvent.on(button,'click',resetShelterMap);
+  return button;
+};
 
+resetShelterMapControl.addTo(shelterMap);
 L.tileLayer(
   'https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5k6e_1_c991816f7feb955fe9294255',
   {
@@ -695,21 +723,50 @@ function initShelterMap(){
   initTownFilter();
   filterShelters();
   if(shelterData.length){
-    const bounds = L.latLngBounds(
+    initialShelterBounds = L.latLngBounds(
       shelterData.map(s=>[s.lat,s.lng])
     );
-    shelterMap.fitBounds(bounds,{
-      padding:[30,30],
-      maxZoom:11
+    resetShelterMap();
     });
   }
+  function zoomToSelectedTown(){
+  const selectedTown =
+    document.getElementById('shelterTownFilter').value;
+
+  // 選擇「全部行政區」時，回到整體初始範圍
+  if(selectedTown==='all'){
+    resetShelterMap();
+    return;
+  }
+
+  const townShelters = shelterData.filter(s=>
+    s.town===selectedTown &&
+    Number.isFinite(Number(s.lat)) &&
+    Number.isFinite(Number(s.lng))
+  );
+
+  if(!townShelters.length) return;
+
+  const townBounds = L.latLngBounds(
+    townShelters.map(s=>[Number(s.lat),Number(s.lng)])
+  );
+
+  shelterMap.fitBounds(townBounds,{
+    padding:[45,45],
+    maxZoom:14,
+    animate:true
+  });
+}
   requestAnimationFrame(()=>{
     shelterMap.invalidateSize();
   });
 }
 
 document.getElementById('shelterTownFilter')
-  .addEventListener('change',filterShelters);
+  .addEventListener('change',()=>{
+    filterShelters();
+    zoomToSelectedTown();
+  });
 document.getElementById('shelterSearch')
   .addEventListener('input',filterShelters);
 
