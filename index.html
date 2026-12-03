@@ -550,11 +550,17 @@ const shelterMap = L.map('shelterMap', {
   zoomControl:true
 }).setView([23.75,121.45],9);
 
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxZoom: 19,
-  attribution:
-    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-}).addTo(shelterMap);
+
+L.tileLayer(
+  'https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5k6e_1_c991816f7feb955fe9294255',
+  {
+    maxZoom: 20,
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, ' +
+      '&copy; <a href="https://carto.com/attribution/">CARTO</a>'
+  }
+).addTo(shelterMap);
+
 
 const shelterIcon = L.divIcon({className:'shelter-icon',html:'<div class="shelter-marker"></div>',iconSize:[18,18],iconAnchor:[9,9]});
 const shelterMarkers = L.layerGroup()
