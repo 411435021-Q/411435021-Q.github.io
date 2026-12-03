@@ -381,8 +381,14 @@ $$('#drawer a').forEach(a=>a.onclick=()=>drawer(false));
 $('#foot').innerHTML='<div><h4>災害應變協作平台</h4>整合路網、人員、救護、物資與設施資訊的協作平台原型。</div>'+groups.map((g,k)=>`<div><h4>${g.name}</h4>${items(k).map(([m,i])=>`<button data-m="${i}">${m.title}</button>`).join('')}</div>`).join('');
 
 /* hero slider */
-const slidesData=[['DISASTER REPORT & COORDINATION','災情被即時回報<br>資訊有效整合','整合各地災情資訊，依災害類型與影響程度分級彙整，建立通報層級，協助掌握災情現況與應變優先順序。',0,'探索災情通報模組'],['DISASTER STATUS & MONITORING','即時更新災況<br>應變進度清晰','整合災害發生位置、影響範圍與處理進度，即時更新災害狀態，掌握各區域受災情形與應變進展。',3,'探索災害監控模組'],['EVACUATION ROUTES','道路中斷時<br>找出下一條生路','即時更新路網狀態，辨識孤立聚落，規劃兼顧時間與風險的撤離路線。',6,'探索路線模組'],['PEOPLE & RESCUE','把有限的救援<br>留給最急的人','依危險程度、弱勢程度與等待時間排序，協調避難所、車輛與醫療資源。',9,'探索救援模組'],['SUPPLY & FACILITY','讓物資抵達<br>讓設施重新連接','掌握庫存缺口與效期，安排載運配送，依任務依賴排定搶修順序。',12,'探索物資模組']];
-$('#slides').innerHTML=slidesData.map((s,k)=>{const [a,b]=s[1].split('<br>');return `<div class="slide"><div class="bg s${k}"><div class="art">${netArt(k,k+5)}</div></div><div class="copy"><span class="mask"><span class="kicker">${s[0]}</span></span><h1><span class="mask" style="--d:.08s"><span>${a}</span></span><span class="mask" style="--d:.18s"><span>${b}</span></span></h1><span class="mask" style="--d:.28s"><p>${s[2]}</p></span><span class="mask" style="--d:.36s"><span><button class="cta" data-m="${s[3]}">${s[4]} <i>↗</i></button></span></span></div></div>`}).join('');
+const slidesData=[
+['DISASTER REPORT & COORDINATION','災情被即時回報<br>資訊有效整合','整合各地災情資訊，依災害類型與影響程度分級彙整，建立通報層級，協助掌握災情現況與應變優先順序。',0,'探索災情通報模組'],
+['DISASTER STATUS & MONITORING','即時更新災況<br>應變進度清晰','整合災害發生位置、影響範圍與處理進度，即時更新災害狀態，掌握各區域受災情形與應變進展。',3,'探索災害監控模組'],
+['EVACUATION ROUTES','道路中斷時<br>找出下一條生路','即時更新路網狀態，辨識孤立聚落，規劃兼顧時間與風險的撤離路線。',6,'探索路線模組'],
+['PEOPLE & RESCUE','把有限的救援<br>留給最急的人','依危險程度、弱勢程度與等待時間排序，協調避難所、車輛與醫療資源。',9,'探索救援模組'],
+['SUPPLY & FACILITY','讓物資抵達<br>讓設施重新連接','掌握庫存缺口與效期，安排載運配送，依任務依賴排定搶修順序。',12,'探索物資模組']
+];
+  $('#slides').innerHTML=slidesData.map((s,k)=>{const [a,b]=s[1].split('<br>');return `<div class="slide"><div class="bg s${k}"><div class="art">${netArt(k,k+5)}</div></div><div class="copy"><span class="mask"><span class="kicker">${s[0]}</span></span><h1><span class="mask" style="--d:.08s"><span>${a}</span></span><span class="mask" style="--d:.18s"><span>${b}</span></span></h1><span class="mask" style="--d:.28s"><p>${s[2]}</p></span><span class="mask" style="--d:.36s"><span><button class="cta" data-m="${s[3]}">${s[4]} <i>↗</i></button></span></span></div></div>`}).join('');
 $('#bars').innerHTML=slidesData.map((_,i)=>`<button aria-label="第 ${i+1} 張"><i></i></button>`).join('');
 let cur=0,elapsed=0,hold=false;
 function go(n){const S=$$('.slide');n=(n+5)%5;S.forEach((s,i)=>{s.classList.toggle('prev',i===cur&&i!==n);s.classList.toggle('on',i===n);s.inert=i!==n});cur=n;elapsed=0;$('#hNum').textContent=pad(n+1);$$('#bars i').forEach(b=>b.style.width=0)}
