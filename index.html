@@ -240,7 +240,6 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
 .fcols{grid-template-columns:1fr 1fr}.card{flex-basis:82vw;height:460px}.card p{max-height:130px;opacity:1;margin-bottom:8px}.brand small{display:none}.sheetbar .hidem{display:none}#net{min-width:0}#net .road text{display:none}#net g>text{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}
 </style>
-<!-- Leaflet 地圖樣式 -->
 <link
   rel="stylesheet"
   href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -283,7 +282,7 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
 <div class="box rv" style="--d:.15s"><div id="result" aria-live="polite"></div><h3>事件與告警<small>示意內容</small></h3>
 <div id="log"></div>
 <div class="alert red"><b>道路中斷</b><p>R-08 路段 · 坍方疑慮 · 建議避開</p></div><div class="alert"><b>避難所容量警戒</b><p>避難所 B 使用率 91% · 建議重新分配</p></div><div class="alert green"><b>配送任務完成</b><p>據點 A · 飲水與醫療物資已抵達</p></div><div class="alert"><b>待處理救援個案</b><p>3 件高優先序案件等待派車</p></div></div>
-</div><!-- 真實避難所地圖 -->
+</div>
 <div class="shelter-panel rv">
   <div class="shelter-heading">
     <div>
@@ -295,7 +294,6 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
     <span id="shelterCount">0 個避難所</span>
   </div>
 
-  <!-- 搜尋與篩選 -->
   <div class="shelter-toolbar">
     <select id="shelterTownFilter">
       <option value="all">全部行政區</option>
@@ -306,7 +304,6 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
       placeholder="搜尋避難所名稱或地址..."
     >
   </div>
-  <!-- 地圖與資訊列表 -->
   <div class="shelter-layout">
     <div id="shelterMap"></div>
     <aside class="shelter-list">
@@ -528,17 +525,10 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 }).addTo(shelterMap);
 
-// 避難所標記圖示
 const shelterIcon = L.divIcon({className:'shelter-icon',html:'<div class="shelter-marker"></div>',iconSize:[18,18],iconAnchor:[9,9]});
-
-// 儲存所有地圖標記
 const shelterMarkers = L.layerGroup()
    .addTo(shelterMap);
-
-// 標記索引
 const markerIndex = new Map();
-
-// HTML 安全轉換
 function escapeHTML(value){
   return String(value ?? '').replace(
     /[&<>"']/g,
@@ -546,8 +536,6 @@ function escapeHTML(value){
   );
 }
 
-
-// 建立避難所資訊視窗
 function shelterPopup(s){
   return `
     <div style="min-width:210px">
@@ -581,7 +569,6 @@ function shelterPopup(s){
   `;
 }
 
-// 初始化行政區下拉選單
 function initTownFilter(){
   const select =
     document.getElementById('shelterTownFilter');
@@ -596,13 +583,10 @@ function initTownFilter(){
   });
 }
 
-
-// 建立地圖標記
 function renderShelterMarkers(data){
   shelterMarkers.clearLayers();
   markerIndex.clear();
   data.forEach(s=>{
-    // Leaflet 座標順序：緯度、經度
     const marker = L.marker(
       [s.lat,s.lng],
       {icon:shelterIcon}
@@ -613,7 +597,6 @@ function renderShelterMarkers(data){
   });
 }
 
-// 建立右側避難所清單
 function renderShelterList(data){
   const list = document.getElementById('shelterList');
   list.innerHTML = '';
@@ -631,7 +614,6 @@ function renderShelterList(data){
         預計收容：${escapeHTML(s.capacity)} 人
       </small>
     `;
-    // 點選列表，地圖移動至該避難所
     item.onclick = ()=>{
       shelterMap.setView(
         [s.lat,s.lng],
@@ -653,8 +635,6 @@ function renderShelterList(data){
   }
 }
 
-
-// 搜尋與篩選
 function filterShelters(){
   const town =
     document.getElementById('shelterTownFilter').value;
@@ -667,23 +647,14 @@ function filterShelters(){
     const matchKeyword = [s.name,s.town,s.village,s.address,s.hazards].join(' ').toLowerCase().includes(keyword);
     return matchTown && matchKeyword;
   });
-
-  // 更新地圖標記
   renderShelterMarkers(filtered);
-
-  // 更新右側列表
   renderShelterList(filtered);
-
-  // 更新數量
   document.getElementById('shelterCount')
     .textContent = `${filtered.length} 個避難所`;
 }
-
-// 初始化整個地圖系統
 function initShelterMap(){
   initTownFilter();
   filterShelters();
-  // 自動調整至所有避難所範圍
   if(shelterData.length){
     const bounds = L.latLngBounds(
       shelterData.map(s=>[s.lat,s.lng])
@@ -693,19 +664,13 @@ function initShelterMap(){
       maxZoom:11
     });
   }
-
-  // 地圖容器尺寸更新
   requestAnimationFrame(()=>{
     shelterMap.invalidateSize();
   });
 }
 
-
-// 行政區篩選
 document.getElementById('shelterTownFilter')
   .addEventListener('change',filterShelters);
-
-// 關鍵字搜尋
 document.getElementById('shelterSearch')
   .addEventListener('input',filterShelters);
 
