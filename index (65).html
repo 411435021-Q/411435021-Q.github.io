@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#05141f">
+<meta name="description" content="整合路網、人員、救護、物資與設施資訊的災害應變協作平台原型。">
+<title>災害應變協作平台｜Emergency Response</title>
+<style>
+:root{--ink:#05141f;--navy:#0a2436;--cyan:#54d2dc;--teal:#087f98;--orange:#f3a66e;--red:#e66b72;--green:#72cda8;--paper:#f3f6f8;--text:#102a3b;--muted:#647a8a;--line:#dde6ec;--ease:cubic-bezier(.2,.75,.2,1);--pad:clamp(20px,5.5vw,96px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;background:var(--paper);color:var(--text);line-height:1.65;overflow-x:hidden}
+body.lock{overflow:hidden}
+button,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+section[id]{scroll-margin-top:72px}#story{scroll-margin-top:0}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--pad);transition:transform .9s var(--ease),visibility .9s}
+#loader.done{transform:translateY(-100%);visibility:hidden}
+#loader small{letter-spacing:.35em;color:#7ba5b8;font-size:11px}
+#loadNum{font-size:clamp(90px,22vw,300px);font-weight:200;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.06em}
+#loadNum span{font-size:.25em;color:var(--cyan);margin-left:.15em}
+#loadBar{height:2px;background:var(--cyan);width:0;margin-top:20px}
+noscript+*{}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:40;height:72px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;color:#fff;transition:background .35s,color .35s,box-shadow .35s,transform .45s var(--ease)}
+header.solid,header.open{background:#fff;color:var(--text);box-shadow:0 6px 30px rgba(5,25,40,.09)}
+header.hide{transform:translateY(-100%)}
+.brand{display:flex;gap:12px;align-items:center;font-weight:800;font-size:14px;white-space:nowrap}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#5bd6dc,#126b89);display:grid;place-items:center;color:#fff;font-size:14px}
+.brand small{display:block;font-size:8px;letter-spacing:.2em;opacity:.6;font-weight:600}
+nav.main{display:flex;height:100%}
+.navitem{height:100%;display:flex;align-items:center}
+.navitem>button,.navitem>a{height:100%;padding:0 22px;font-size:13px;font-weight:700;position:relative;display:flex;align-items:center}
+.navitem>button:after,.navitem>a:after{content:"";position:absolute;left:22px;right:22px;bottom:0;height:3px;background:var(--cyan);transform:scaleX(0);transition:transform .35s var(--ease)}
+.navitem:hover>*:after,.navitem.show>button:after{transform:scaleX(1)}
+.mega{position:absolute;top:72px;left:0;right:0;background:#fff;color:var(--text);border-top:1px solid var(--line);box-shadow:0 30px 50px rgba(5,25,40,.14);padding:34px var(--pad) 40px;display:grid;grid-template-columns:1fr 2fr 1.1fr;gap:40px;opacity:0;visibility:hidden;transform:translateY(-12px);transition:.35s var(--ease)}
+.navitem.show .mega{opacity:1;visibility:visible;transform:none}
+.mega h4{font-size:24px;line-height:1.35}.mega p{font-size:12px;color:var(--muted);margin-top:8px}
+.mega ul{list-style:none}.mega li button{width:100%;text-align:left;padding:15px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;gap:18px;align-items:center;transition:padding .25s,color .25s}
+.mega li button:hover{padding-left:10px;color:var(--teal)}.mega li b{font-size:11px;color:var(--teal);width:34px}
+.megaart{border-radius:10px;background:linear-gradient(135deg,#0a2436,#135b73);display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:170px}
+.megaart svg{width:80%;color:var(--cyan)}
+.hbtn{border:1px solid currentColor;border-radius:30px;padding:8px 20px;font-size:12px;font-weight:700;transition:.25s}
+.hbtn:hover{background:var(--cyan);border-color:var(--cyan);color:var(--ink)}
+#burger{display:none;width:42px;height:42px;font-size:22px}
+#drawer{position:fixed;inset:0;z-index:35;background:var(--ink);color:#fff;padding:92px 26px 40px;overflow:auto;clip-path:circle(0 at calc(100% - 40px) 36px);visibility:hidden;transition:clip-path .65s var(--ease),visibility .65s}
+#drawer.open{clip-path:circle(150% at calc(100% - 40px) 36px);visibility:visible}
+#drawer h4{font-size:12px;color:var(--cyan);margin:24px 0 4px}#drawer button,#drawer a{display:block;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid #1b3a4e;font-size:15px}
+
+/* hero */
+.hero{height:100vh;height:100svh;min-height:620px;position:relative;overflow:hidden;background:var(--ink);color:#fff}
+.slide{position:absolute;inset:0;visibility:hidden;clip-path:inset(0 0 0 100%);transition:clip-path 1.1s var(--ease),visibility 0s 1.1s}
+.slide.prev{visibility:visible;clip-path:inset(0);transition:none;z-index:1}
+.slide.on{visibility:visible;clip-path:inset(0);z-index:2;transition:clip-path 1.1s var(--ease)}
+.slide .bg{position:absolute;inset:0;transform:scale(1.14);transition:transform 7s ease-out}
+.slide.on .bg{transform:scale(1)}
+.s0{background:radial-gradient(circle at 75% 40%,#175e78,#08283c 45%,#05141f 78%)}
+.s1{background:radial-gradient(circle at 72% 45%,#6a4637,#24242f 42%,#07131f 76%)}
+.s2{background:radial-gradient(circle at 74% 42%,#1d685c,#0b2d36 44%,#05141f 77%)}
+.s3{background:radial-gradient(circle at 72% 45%,#3d526f,#24242f 42%,#07131f 76%)}
+.s4{background:radial-gradient(circle at 74% 42%,#695b3d,#24242f 44%,#05141f 77%)}
+.art{position:absolute;right:2vw;top:50%;width:min(52vw,760px);transform:translateY(-50%)}
+.flow{stroke-dasharray:10 12;animation:flow 1.4s linear infinite}@keyframes flow{to{stroke-dashoffset:-44}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-out infinite}@keyframes pulse{from{transform:scale(.5);opacity:.9}to{transform:scale(2.6);opacity:0}}
+.copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);max-width:620px;z-index:2}
+.mask{display:block;overflow:hidden}.mask>*{display:block;transform:translateY(110%);transition:transform .9s var(--ease)}
+.slide.on .mask>*{transform:none;transition-delay:calc(.45s + var(--d,0s))}
+.kicker{font-size:11px;letter-spacing:.32em;color:var(--cyan);font-weight:800}
+.copy h1{font-size:clamp(36px,5.4vw,84px);line-height:1.18;letter-spacing:-.02em;margin:14px 0 8px}
+.copy p{color:#bfd3de;font-size:clamp(14px,1.2vw,17px);max-width:480px}
+.cta{display:inline-flex;align-items:center;gap:26px;margin-top:30px;border:1px solid rgba(255,255,255,.4);padding:14px 16px 14px 28px;border-radius:50px;font-size:13px;font-weight:700;position:relative;overflow:hidden;isolation:isolate;transition:color .35s,border-color .35s}
+.cta:before{content:"";position:absolute;inset:0;background:var(--cyan);transform:translateX(-101%);transition:transform .45s var(--ease);z-index:-1}
+.cta:hover{color:var(--ink);border-color:var(--cyan)}.cta:hover:before{transform:none}
+.cta i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center}
+.heroctl{position:absolute;z-index:5;left:var(--pad);right:var(--pad);bottom:34px;display:flex;align-items:center;gap:18px;font-size:12px;font-weight:700}
+.bars{display:flex;gap:10px}.bars button{width:clamp(34px,6vw,90px);height:22px;position:relative}
+.bars button:before,.bars button i{content:"";position:absolute;left:0;top:10px;height:2px;width:100%;background:rgba(255,255,255,.25)}
+.bars button i{background:var(--cyan);width:0}
+.heroctl .arrowbtn{color:#fff;border-color:rgba(255,255,255,.35)}
+.scrollhint{margin-left:auto;display:flex;align-items:center;gap:12px;letter-spacing:.3em;font-size:10px}
+.scrollhint i{width:60px;height:1px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.scrollhint i:after{content:"";position:absolute;inset:0;background:#fff;animation:sweep 1.8s var(--ease) infinite}@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.arrowbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.25s}
+.arrowbtn:hover{background:var(--cyan);border-color:var(--cyan);color:var(--ink)}
+
+/* pinned story */
+#story{height:620vh;background:#e9eff2;position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.bigword{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(130px,34vw,520px);font-weight:900;color:#fff;letter-spacing:.02em;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(80px);transition:.8s var(--ease)}
+.bigword.on{opacity:1;transform:none}
+.scene{position:absolute;left:50%;top:50%;width:0;height:0;perspective:1800px}
+.stack{--s:min(36vw,52vh,470px);position:absolute;width:var(--s);height:var(--s);left:calc(var(--s)/-2);top:calc(var(--s)/-2);transform-style:preserve-3d}
+.layer{position:absolute;inset:0;border-radius:24px;border:1px solid rgba(8,127,152,.35);background:rgba(10,36,54,.92);box-shadow:0 0 0 6px rgba(255,255,255,.35);transition:opacity .45s,filter .45s}
+.layer svg{width:100%;height:100%;display:block}
+.step{position:absolute;left:var(--pad);right:var(--pad);top:96px;bottom:34px;pointer-events:none;visibility:hidden;transition:visibility .6s}
+.step.on{visibility:visible}
+.step>div{position:absolute;opacity:0;transform:translateY(34px);transition:opacity .55s var(--ease),transform .7s var(--ease)}
+.step.on>div{opacity:1;transform:none;transition-delay:.12s;pointer-events:auto}
+.step .head{left:0;top:0;max-width:430px}.step .head em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.25em;color:var(--teal)}
+.step h2{font-size:clamp(28px,3.5vw,54px);line-height:1.22;margin:8px 0 12px}.step .head p{font-size:14px;color:var(--muted);max-width:300px}
+.spec{border-top:1px solid #9db6c3;padding-top:12px;width:min(260px,24vw)}.spec small{display:block;font-size:11px;color:var(--muted);letter-spacing:.14em}.spec b{display:block;font-size:clamp(20px,2.3vw,34px);line-height:1.3}
+.spec.a{right:0;top:18%}.spec.b{right:0;bottom:20%}.spec.c{left:0;bottom:6%}
+.step.on .spec.b{transition-delay:.26s}.step.on .spec.c{transition-delay:.4s}
+.step .spec button{margin-top:10px;font-size:12px;font-weight:800;color:var(--teal)}
+.dots{position:absolute;right:calc(var(--pad)/3);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.dots i{width:6px;height:6px;border-radius:6px;background:#9db6c3;transition:.35s}.dots i.on{height:28px;background:var(--teal)}
+
+/* generic */
+.wrap{padding:clamp(70px,9vw,140px) var(--pad)}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:42px}
+.sechead h2{font-size:clamp(32px,4.4vw,66px);line-height:1.2;letter-spacing:-.025em}.sechead .kicker{color:var(--teal)}
+.sechead p{max-width:420px;color:var(--muted);font-size:14px}
+.rv{opacity:0;transform:translateY(46px);transition:opacity .85s var(--ease),transform .95s var(--ease);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
+
+/* showcase */
+#modules{background:#fff}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.tabs button{padding:9px 20px;border-radius:30px;border:1px solid var(--line);font-size:13px;font-weight:700;transition:.25s}.tabs button.on{background:var(--text);border-color:var(--text);color:#fff}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:8px var(--pad) 20px;scroll-padding:0 var(--pad);cursor:grab}
+.track::-webkit-scrollbar{display:none}.track.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.card{flex:0 0 clamp(270px,29vw,440px);scroll-snap-align:start;height:500px;border-radius:14px;overflow:hidden;position:relative;color:#fff;text-align:left;background:var(--navy);display:flex;flex-direction:column;justify-content:flex-end;animation:cardin .7s var(--ease) both}
+@keyframes cardin{from{opacity:0;transform:translateX(60px)}}
+.card .pic{position:absolute;inset:0;transition:transform .8s var(--ease)}.card .pic svg{width:100%;height:68%}
+.g0 .pic{background:linear-gradient(160deg,#17627c,#071b29 75%)}.g1 .pic{background:linear-gradient(160deg,#8a5442,#12202d 75%)}.g2 .pic{background:linear-gradient(160deg,#216f5f,#08212a 75%)}.g3 .pic{background:linear-gradient(160deg,#3d526f,#171c32 75%)}.g4 .pic{background:linear-gradient(160deg,#695b3d,#1c2029 75%)}
+.card:hover .pic{transform:scale(1.09)}
+.card .body{position:relative;padding:28px;background:linear-gradient(transparent,rgba(3,15,24,.9) 28%)}
+.card .num{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--cyan)}.card h3{font-size:22px;line-height:1.4;margin:8px 0}
+.card p{font-size:13px;color:#c2d4de;max-height:0;opacity:0;overflow:hidden;transition:.55s var(--ease)}
+.card:hover p,.card:focus-visible p{max-height:130px;opacity:1;margin-bottom:8px}
+.card .more{font-size:12px;font-weight:800;display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;margin-top:8px}
+.slidectl{display:flex;align-items:center;gap:16px;margin-top:18px;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.rail{flex:1;height:2px;background:var(--line);position:relative}.rail i{position:absolute;left:0;top:0;height:100%;background:var(--teal);width:10%}
+
+/* command */
+#command{background:var(--ink);color:#fff}#command .sechead .kicker{color:var(--cyan)}#command .sechead p{color:#8faab9}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #1c3b4f;margin-bottom:34px}
+.stat{padding:24px 0;border-bottom:1px solid #1c3b4f}.stat+.stat{padding-left:24px;border-left:1px solid #1c3b4f}
+.stat b{display:block;font-size:clamp(38px,5vw,76px);font-weight:300;line-height:1.15;font-variant-numeric:tabular-nums}.stat span{font-size:13px}.stat small{display:block;font-size:11px;color:#6f8c9c}
+.console{display:grid;grid-template-columns:1.8fr 1fr;gap:18px}
+.box{background:#0a2233;border:1px solid #1a3b50;border-radius:14px;padding:20px;min-width:0}
+.box h3{font-size:15px;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.box h3 small{font-size:11px;color:#7d9bad;font-weight:500}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:12px}
+.chips button{border:1px solid #2b536b;border-radius:20px;padding:6px 14px}.chips button.on{background:var(--cyan);color:var(--ink);border-color:var(--cyan);font-weight:800}
+.mapscroll{overflow-x:auto}#net{width:100%;min-width:520px;display:block}
+.road{cursor:pointer}.road line.vis{stroke:#527389;stroke-width:5;transition:stroke .25s}.road line.hit{stroke:transparent;stroke-width:26}
+.road:hover line.vis,.road:focus line.vis{stroke-width:9}.road:focus{outline:none}
+.road.s1 line.vis{stroke:var(--orange);stroke-dasharray:14 7}.road.s2 line.vis{stroke:var(--red);stroke-dasharray:4 9}
+.road text{fill:#9ab7c8;font-size:11px;paint-order:stroke;stroke:#0a2233;stroke-width:4px}
+#routeLine{fill:none;stroke:var(--cyan);stroke-width:5;stroke-linecap:round;pointer-events:none}
+.legendrow{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:#9ab7c8;margin-top:10px}.legendrow i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+#result{border-radius:10px;background:#0f2f44;padding:14px;font-size:13px;margin-bottom:16px;min-height:112px}#result b{display:block;font-size:18px;color:var(--cyan);margin:4px 0}#result.bad b{color:var(--red)}
+.alert{padding:11px 0;border-top:1px solid #1a3b50;font-size:12px}.alert b:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-right:8px}.alert.red b:before{background:var(--red)}.alert.green b:before{background:var(--green)}.alert p{color:#8faab9}
+
+/* REAL SHELTER MAP*/
+.shelter-panel{margin-top:28px;padding:24px;background:#0a2233;border:1px solid #1a3b50;border-radius:14px;color:#fff;}
+.shelter-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:22px;}
+.shelter-heading h3{font-size:24px;margin:8px 0;}
+.shelter-heading p{font-size:13px;color:#8faab9;}
+#shelterCount{color:#54d2dc;font-size:13px;white-space:nowrap;}
+.shelter-toolbar{display:flex;gap:12px;margin-bottom:18px;}
+.shelter-toolbar select,
+.shelter-toolbar input{padding:11px 14px;border-radius:8px;border:1px solid #2b536b;background:#102f43;color:#fff;font-size:13px;min-width:0;}
+.shelter-toolbar select{flex:0 0 180px;}
+.shelter-toolbar input{flex:1;}
+.shelter-layout{display:grid;grid-template-columns:1fr 300px;gap:16px;}
+
+#shelterMap{width:100%;height:580px;border-radius:10px;overflow:hidden;background:#102f43;z-index:1;}
+.shelter-list{height:580px;overflow-y:auto;padding:16px;background:#0d293c;border:1px solid #1a3b50;border-radius:10px;}
+.shelter-list h4{margin-bottom:14px;font-size:15px;}
+.shelter-item{padding:13px;border-bottom:1px solid #254357;cursor:pointer;transition:.25s;}
+.shelter-item:hover{background:#153d53;}
+.shelter-item b{display:block;color:#54d2dc;font-size:13px;}
+.shelter-item small{display:block;color:#9ab7c8;margin-top:5px;font-size:11px;}
+.shelter-marker{width:18px;height:18px;background:#54d2dc;border:3px solid #fff;border-radius:50%;box-shadow:0 0 12px #54d2dc;}
+.map-reset-control{
+  width:40px;height:40px;border:1px solid #cbd5dc;border-radius:8px;
+  background:#fff;color:#173247;font-size:22px;font-weight:700;
+  cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.22);
+  display:flex;align-items:center;justify-content:center;
+}
+.map-reset-control:hover{background:#54d2dc;color:#05141f;border-color:#54d2dc;}
+.map-reset-control:focus-visible{outline:3px solid #f3a66e;outline-offset:2px;}
+@media(max-width:900px){
+  .shelter-layout{grid-template-columns:1fr;}
+  #shelterMap{height:450px;}
+  .shelter-list{height:300px;}
+}
+
+@media(max-width:600px){
+  .shelter-toolbar{flex-direction:column;}
+  .shelter-toolbar select{flex:auto;}
+  .shelter-heading{align-items:flex-start;flex-direction:column;}
+  #shelterMap{height:380px;}
+}
+
+/* tech */
+.tech{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+#globe{width:100%;aspect-ratio:1;max-width:560px;display:block;margin:auto}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.feature{background:#fff;border-radius:14px;padding:26px;border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s,opacity .85s}
+.feature.in:hover{transform:translateY(-8px);box-shadow:0 22px 40px rgba(10,55,75,.12)}
+.feature svg{width:46px;height:46px;color:var(--teal);margin-bottom:18px}.feature h3{font-size:16px}.feature p{font-size:12px;color:var(--muted);margin-top:8px}
+.marquee{overflow:hidden;background:var(--cyan);color:var(--ink);padding:16px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:marq 30s linear infinite;font-weight:900;letter-spacing:.14em;font-size:20px}@keyframes marq{to{transform:translateX(-50%)}}
+
+/* flow */
+.flowline{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.flowline:before,.flowline:after{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:var(--line)}
+.flowline:after{background:var(--teal);transform-origin:left;transform:scaleX(var(--p,0))}
+.fstep{position:relative;z-index:1}.fstep b{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--line);margin-bottom:18px;transition:.4s}
+.fstep.lit b{background:var(--teal);color:#fff;border-color:var(--teal)}.fstep h3{font-size:16px}.fstep p{font-size:12px;color:var(--muted)}
+
+.banner{min-height:72vh;display:grid;place-items:center;text-align:center;color:#fff;position:relative;overflow:hidden;padding:90px var(--pad);background:var(--navy)}
+.banner svg{position:absolute;left:0;top:-15%;width:100%;height:130%;will-change:transform}
+.banner>div{position:relative}.banner h2{font-size:clamp(34px,6vw,90px);line-height:1.22}.banner p{color:#bfd5df;margin-top:14px}
+footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:12px}
+.fcols{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:30px}.fcols h4{color:#fff;margin-bottom:12px;font-size:13px}
+.fcols button{display:block;text-align:left;padding:5px 0;font-size:12px}.fcols button:hover{color:var(--cyan)}
+.fine{border-top:1px solid #153044;margin-top:38px;padding-top:20px}
+#top{position:fixed;right:20px;bottom:20px;z-index:30;width:50px;height:50px;border-radius:50%;background:var(--teal);color:#fff;font-size:11px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.25);transform:translateY(100px);transition:transform .4s var(--ease)}#top.show{transform:none}
+
+/* module sheet */
+#sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #f1f5f7;
+  overflow: auto;
+  overscroll-behavior: contain;
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform .7s var(--ease), visibility .7s;
+}
+
+#sheet.open {
+  transform: none;
+  visibility: visible;
+}
+
+/* TOP NAVIGATION */
+.sheetbar {position: sticky;top: 0;z-index: 10;height: 60px;display: flex;justify-content: space-between;align-items: center;padding: 0 var(--pad);background: rgba(255,255,255,.96);backdrop-filter: blur(14px);border-bottom: 1px solid #dce6eb;font-size: 12px;font-weight: 800;}
+.sheetbar div {display: flex;gap: 10px;align-items: center;}
+.sheetbar #sNum {font-variant-numeric: tabular-nums;letter-spacing: .08em;}
+
+/* HERO */
+.mhero {
+  position: relative;
+  min-height: 370px;
+  padding: clamp(65px,7vw,105px) var(--pad);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(
+      circle at 85% 50%,
+      rgba(42,133,158,.35),
+      transparent 35%
+    ),
+    linear-gradient(115deg,#061b29,#103e52);
+}
+
+.mhero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .13;
+  background-image:
+    linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px);
+  background-size: 42px 42px;
+}
+
+.mhero::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(84,210,220,.17);
+  border-radius: 50%;
+  right: 9%;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow:
+    0 0 0 45px rgba(84,210,220,.035),
+    0 0 0 90px rgba(84,210,220,.025);
+  pointer-events: none;
+}
+
+.mhero-content {position: relative;z-index: 2;max-width: 850px;}
+.mhero .kicker {color: #54d2dc;font-size: 11px;letter-spacing: .35em;font-weight: 900;margin-bottom: 20px;}
+.mhero h2 {font-size: clamp(34px,5vw,72px);line-height: 1.2;letter-spacing: -.035em;margin-bottom: 20px;font-weight: 850;}
+.mhero p {max-width: 680px;color: #c3d7e1;font-size: clamp(14px,1.15vw,16px);line-height: 1.9;}
+.mhero-meta {display: flex;gap: 10px;flex-wrap: wrap;margin-top: 28px;}
+.mhero-meta span {padding: 7px 13px;border: 1px solid rgba(84,210,220,.3);border-radius: 4px;color: #a8dce2;font-size: 10px;letter-spacing: .12em;}
+
+/* HERO NETWORK DECORATION */
+.mhero-network {
+  position: absolute;
+  right: 4%;
+  top: 50%;
+  width: min(35vw,430px);
+  transform: translateY(-50%);
+  opacity: .8;
+  pointer-events: none;
+}
+
+.mhero-network svg {width: 100%;overflow: visible;}
+.mhero-network .network-line {
+  stroke: #54d2dc;
+  stroke-width: 1.2;
+  stroke-opacity: .45;
+  fill: none;}
+.mhero-network .network-node {fill: #54d2dc;}
+.mhero-network .network-pulse {
+  fill: none;
+  stroke: #54d2dc;
+  stroke-width: 1;
+  animation: networkPulse 3s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes networkPulse {
+  0% {
+    transform: scale(.6);
+    opacity: .8;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* MAIN CONTENT */
+.mbody {
+  max-width: 1600px;
+  margin: auto;
+  padding: 44px var(--pad) 90px;
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 20px;
+}
+
+/* PANEL BASE */
+.panel {
+  position: relative;
+  background: #fff;
+  border: 1px solid #dce6eb;
+  border-radius: 13px;
+  padding: 30px;
+  overflow: hidden;
+  transition:
+    transform .3s,
+    box-shadow .3s,
+    border-color .3s;
+}
+.panel:hover {border-color: #bfd5df;box-shadow: 0 12px 35px rgba(12,48,67,.06);transform: translateY(-3px);}
+.panel.wide {grid-column: 1 / -1;}
+.panel-heading {display: flex;align-items: center;justify-content: space-between;gap: 12px;margin-bottom: 22px;}
+.panel-heading h3 {font-size: 16px;font-weight: 850;color: #102a3b;}
+.panel-index {font-size: 10px;color: #8ba1ae;letter-spacing: .16em;font-weight: 800;}
+.panel-label {display: flex;align-items: center;gap: 9px;}
+.panel-label::before {content: "";width: 4px;height: 19px;border-radius: 3px;background: #087f98;}
+
+/* PROBLEM PANEL */
+.problem-panel {background: #0a293a;border-color: #0a293a;color: #fff;display: flex;flex-direction: column;justify-content: space-between;min-height: 245px;}
+.problem-panel:hover {border-color: #236078;box-shadow: 0 15px 35px rgba(5,30,45,.15);}
+.problem-panel .panel-heading h3 {color: #fff;}
+.problem-panel .panel-index {color: #54d2dc;}
+.problem-panel .panel-label::before {background: #54d2dc;}
+.problem-panel > div > p {font-size: clamp(19px,2vw,27px);font-weight: 650;line-height: 1.8;color: #eaf5f8;margin-bottom: 25px;}
+.problem-bottom {display: flex;justify-content: space-between;align-items: center;padding-top: 14px;border-top: 1px solid rgba(255,255,255,.15);color: #8faab9;font-size: 10px;letter-spacing: .14em;}
+
+/* SOLUTION PANEL */
+.solution-panel {min-height: 245px;}
+.solution-list {list-style: none;counter-reset: solution;display: grid;gap: 15px;}
+.solution-list li {counter-increment: solution;display: flex;align-items: flex-start;gap: 14px;color: #476273;font-size: 14px;line-height: 1.85;}
+.solution-list li::before {content: "0" counter(solution);flex-shrink: 0;color: #087f98;font-size: 11px;font-weight: 900;letter-spacing: .05em;padding-top: 3px;}
+
+/* SECTION HEADER */
+.section-heading {display: flex;justify-content: space-between;align-items: flex-end;gap: 20px;margin-bottom: 25px;}
+.section-heading h3 {font-size: 18px;font-weight: 850;color: #102a3b;}
+.section-heading p {font-size: 11px;color: #8296a3;letter-spacing: .12em;}
+
+/* TERMS */
+.terms {display: grid;grid-template-columns: repeat(4,minmax(0,1fr));gap: 12px;}
+.term {position: relative;min-height: 145px;padding: 21px 18px;background: #f4f8fa;border: 1px solid #e0e9ed;border-radius: 9px;transition: .3s;}
+.term:hover {background: #eaf5f7;border-color: #9ccbd3;transform: translateY(-4px);}
+.term::before {content: "";display: block;width: 25px;height: 3px;background: #54d2dc;margin-bottom: 16px;border-radius: 3px;}
+.term b {display: block;color: #102a3b;font-size: 13px;line-height: 1.5;margin-bottom: 9px;}
+.term p {color: #718794;font-size: 12px;line-height: 1.75;}
+
+/* INTERACTIVE DEMO */
+.demo-panel {background: #0a2436;border-color: #173e53;color: #fff;}
+.demo-panel:hover {border-color: #27647b;}
+.demo-panel .panel-heading h3 {color: #fff;}
+.demo-panel .panel-index {color: #54d2dc;}
+.demo-panel .panel-label::before {background: #54d2dc;}
+.demo {background: #102f43;border: 1px solid #244b60;border-radius: 10px;padding: 24px;color: #dcebf1;font-size: 13px;}
+.demo button {background: #54d2dc;color: #05141f;border-radius: 6px;padding: 10px 19px;margin: 7px 7px 0 0;font-weight: 800;transition: .25s;}
+.demo button:hover {background: #8ce7e9;transform: translateY(-2px);}
+.demo button.secondary {background: #244b60;color: #dcebf1;}
+.demo select {background: #0a2436;color: #fff;border: 1px solid #426579;border-radius: 6px;padding: 9px 12px;margin: 5px;}
+  
+#demooutput {margin-top: 20px;padding: 15px 17px;background: rgba(84,210,220,.08);border-left: 3px solid #54d2dc;border-radius: 4px;color: #bdd6e0;line-height: 1.8;font-size: 13px;}
+#demooutput.flash {animation: flash .7s var(--ease);}
+
+@keyframes flash {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px) {
+  .terms {grid-template-columns: repeat(2,minmax(0,1fr));}
+  .mhero-network {right: -5%;opacity: .35;}
+}
+@media(max-width:700px) {
+  .mbody {grid-template-columns: 1fr;padding-top: 25px;gap: 14px;}
+  .panel.wide {grid-column: auto;}
+  .mhero {min-height: 340px;}
+  .mhero h2 {font-size: 35px;}
+  .mhero-network {width: 70vw;right: -25%;opacity: .2;}
+  .mhero::after {right: -35%;}
+  .panel {padding: 23px;}
+  .terms {grid-template-columns: 1fr 1fr;}
+  .term {min-height: 150px;padding: 17px 14px;}
+  .section-heading {align-items: flex-start;flex-direction: column;}
+}
+
+@media(max-width:420px) {
+  .terms {grid-template-columns: 1fr;}
+  .sheetbar {padding: 0 16px;}
+}
+
+/* 3D views */
+.viewtoggle{display:flex;flex:0 0 auto;border:1px solid #2b536b;border-radius:8px;overflow:hidden}
+.viewtoggle button{padding:11px 16px;background:#102f43;color:#9ab7c8;border:0;font-size:13px;cursor:pointer;transition:.25s}
+.viewtoggle button.on{background:#54d2dc;color:#05141f;font-weight:700}
+.viewtoggle button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.s3dwrap{display:none;position:relative;height:580px;border-radius:10px;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#12364d,#0a2233)}
+.shelter-layout.is3d #shelterMap{display:none}.shelter-layout.is3d .s3dwrap{display:block}
+#shelter3d{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.s3dlegend{position:absolute;left:14px;bottom:12px;display:flex;gap:16px;font-size:12px;color:#bfd5df;pointer-events:none}
+.s3dlegend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.s3dhint{position:absolute;right:14px;bottom:12px;font-size:12px;color:#8faab9;pointer-events:none}
+#shelterTip{position:absolute;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s;background:#05141f;border:1px solid #2b536b;border-radius:8px;padding:9px 12px;font-size:12px;line-height:1.55;color:#fff;max-width:240px;z-index:3}
+#shelterTip.on{opacity:1;transform:none}#shelterTip b{color:#54d2dc;display:block;font-size:13px}
+@media(max-width:900px){.s3dwrap{height:450px}}@media(max-width:560px){.s3dwrap{height:380px}.s3dhint{display:none}}
+.banner canvas{position:absolute;left:0;top:-15%;width:100%;height:130%;will-change:transform}
+.s3dzoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:4}
+.s3dzoom button{width:38px;height:38px;border-radius:8px;border:1px solid #2b536b;background:#102f43;color:#fff;font-size:20px;line-height:1;cursor:pointer;transition:.2s}
+.s3dzoom button:hover:not(:disabled){background:#54d2dc;color:#05141f}.s3dzoom button:disabled{opacity:.35;cursor:default}.s3dzoom button:focus-visible,#shelter3d:focus-visible{outline:2px solid #54d2dc;outline-offset:2px}
+</style>
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body class="lock">
+<div id="loader" aria-hidden="true"><small>EMERGENCY RESPONSE PLATFORM</small><div id="loadNum">0<span>%</span></div><div id="loadBar"></div></div>
+
+<header id="header">
+<a href="#home" class="brand"><span class="logo">DR</span><span>災害應變協作平台<small>DISASTER RESPONSE &amp; COORDINATION</small></span></a>
+<nav class="main" id="nav" aria-label="主選單"></nav>
+<a class="hbtn" href="#command">進入指揮中心</a>
+<button id="burger" aria-label="開啟選單" aria-expanded="false">☰</button>
+</header>
+<div id="drawer"></div>
+
+<main>
+<section class="hero" id="home" aria-label="主視覺輪播"><div id="slides"></div>
+<div class="heroctl"><span id="hNum">01</span><div class="bars" id="bars"></div><span>05</span><button class="arrowbtn" id="hPrev" aria-label="上一張">←</button><button class="arrowbtn" id="hNext" aria-label="下一張">→</button><span class="scrollhint">SCROLL<i></i></span></div>
+</section>
+
+<section id="story" aria-label="五大決策面向"><div class="pin"><div id="words"></div><div class="scene"><div class="stack" id="stack"></div></div><div id="steps"></div><div class="dots" id="dots"></div></div></section>
+
+<section id="modules" class="wrap">
+<div class="sechead rv"><div><div class="kicker">OPERATION MODULES</div><h2>十五大應變模組</h2></div><p>拖曳、滑動或使用箭頭瀏覽。點選任一模組，查看背景、解決方案、名詞解釋與互動示範。</p></div>
+<div class="tabs rv" id="tabs"></div>
+<div class="track" id="track"></div>
+<div class="slidectl"><span id="mNum">01</span><div class="rail"><i id="mRail"></i></div><span id="mTotal">15</span><button class="arrowbtn" id="mPrev" aria-label="上一個模組">←</button><button class="arrowbtn" id="mNext" aria-label="下一個模組">→</button></div>
+</section>
+
+<section id="command" class="wrap">
+<div class="sechead rv"><div><div class="kicker">COMMAND &amp; CONTROL</div><h2>應變指揮中心</h2></div><p>點選路段切換「正常 → 受限 → 中斷」，系統會立即重新計算前往避難所的路線。</p></div>
+<div class="stats rv"><div class="stat"><b data-count="12">0</b><span>受影響聚落</span><small>模擬資料</small></div><div class="stat"><b data-count="8" data-pad="2" style="color:var(--red)">0</b><span>道路中斷</span><small>封閉 / 無法通行</small></div><div class="stat"><b data-count="1248">0</b><span>待撤離人數</span><small>模擬需求</small></div><div class="stat"><b data-count="76" data-suffix="%" style="color:var(--orange)">0</b><span>避難所使用率</span><small>整體容量</small></div></div>
+<div class="console">
+<div class="box rv"><h3>示範路網與撤離路線<small>Dijkstra 即時計算</small></h3>
+<div class="chips" id="origins"><span>出發聚落</span></div>
+<div class="mapscroll"><svg id="net" viewBox="0 0 720 420" aria-label="可操作的示範路網"></svg></div>
+<div class="legendrow"><span><i style="background:var(--cyan)"></i>建議路線</span><span><i style="background:var(--orange)"></i>受限（時間 ×2.5）</span><span><i style="background:var(--red)"></i>中斷</span><span><i style="background:#527389"></i>正常</span></div>
+<div class="chips" style="margin:14px 0 0"><button id="randomHit">模擬突發災情</button><button id="resetNet">重設路網</button></div></div>
+<div class="box rv" style="--d:.15s"><div id="result" aria-live="polite"></div><h3>事件與告警<small>示意內容</small></h3>
+<div id="log"></div>
+<div class="alert red"><b>道路中斷</b><p>R-08 路段 · 坍方疑慮 · 建議避開</p></div><div class="alert"><b>避難所容量警戒</b><p>避難所 B 使用率 91% · 建議重新分配</p></div><div class="alert green"><b>配送任務完成</b><p>據點 A · 飲水與醫療物資已抵達</p></div><div class="alert"><b>待處理救援個案</b><p>3 件高優先序案件等待派車</p></div></div>
+</div>
+<div class="shelter-panel rv">
+  <div class="shelter-heading">
+    <div>
+      <span class="kicker">REAL-TIME SHELTER MAP</span>
+      <h3>花蓮避難收容處所定位</h3>
+      <p>依照實際經緯度標示各地避難收容處所。</p>
+    </div>
+
+    <span id="shelterCount">0 個避難所</span>
+  </div>
+
+  <div class="shelter-toolbar">
+    <select id="shelterTownFilter">
+      <option value="all">全部行政區</option>
+    </select>
+    <input
+      type="text"
+      id="shelterSearch"
+      placeholder="搜尋避難所名稱或地址..."
+    >
+    <div class="viewtoggle" role="group" aria-label="顯示方式"><button type="button" class="on" id="vMap" aria-pressed="true">地圖</button><button type="button" id="v3d" aria-pressed="false">3D 容量</button></div>
+  </div>
+  <div class="shelter-layout" id="shelterLayout">
+    <div id="shelterMap"></div>
+    <div class="s3dwrap" id="s3dWrap"><canvas id="shelter3d" tabindex="0" role="img" aria-label="避難所預計收容人數 3D 長條圖，位置依實際經緯度"></canvas><div id="shelterTip"></div><div class="s3dzoom" role="group" aria-label="縮放"><button type="button" id="zIn" aria-label="放大" title="放大 (+)">+</button><button type="button" id="zOut" aria-label="縮小" title="縮小 (−)">−</button><button type="button" id="zReset" aria-label="還原大小" title="還原 (0)" style="font-size:16px">⟲</button></div><div class="s3dlegend"><span><i style="background:#54d2dc"></i>適合避難弱者</span><span><i style="background:#f3a66e"></i>一般</span></div><div class="s3dhint">拖曳旋轉 · +/− 縮放 · 柱高 = 預計收容人數</div></div>
+    <aside class="shelter-list">
+      <h4>避難收容處所列表</h4>
+      <div id="shelterList"></div>
+    </aside>
+  </div>
+</div></section>
+<div class="marquee" aria-hidden="true"><div id="marq"></div></div>
+
+<section id="tech" class="wrap"><div class="tech">
+<div class="rv"><canvas id="globe" width="1120" height="1120" role="img" aria-label="旋轉的節點網路球體"></canvas></div>
+<div><div class="sechead rv"><div><div class="kicker">CORE TECHNOLOGY</div><h2>資料結構<br>與演算法</h2></div><p>以十五個模組串接路網、人員、物資與設施，讓每一項建議都能說明依據。</p></div><div class="features" id="features"></div></div>
+</div></section>
+
+<section id="process" class="wrap" style="background:#fff">
+<div class="sechead rv"><div><div class="kicker">RESPONSE FLOW</div><h2>從災情到行動</h2></div><p>五個步驟，將複雜的災害情境轉化為清晰、可追蹤的行動方案。</p></div>
+<div class="flowline" id="flowline"></div></section>
+
+<section class="banner" id="banner"><canvas id="contour" aria-hidden="true"></canvas><div class="rv"><div class="kicker">READY TO RESPOND</div><h2>讓每一項應變決策<br>更即時、更有依據</h2><p>整合資料、輔助決策、協調資源。</p><a class="cta" href="#command">進入應變指揮中心 <i>↗</i></a></div></section>
+</main>
+
+<footer><div class="fcols" id="foot"></div><div class="fine">演示資料與路線均為概念展示，並非真實災害資訊或救援決策工具。</div></footer>
+<button id="top" aria-label="回到頂端">TOP</button>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-label="模組內容" tabindex="-1">
+<div class="sheetbar"><button id="close">← 返回</button><div><button class="arrowbtn" id="sPrev" aria-label="上一個模組">←</button><span id="sNum"></span><button class="arrowbtn" id="sNext" aria-label="下一個模組">→</button><button class="arrowbtn hidem" id="close2" aria-label="關閉">✕</button></div></div>
+<div id="moduleContent"></div></div>
+<!-- Leaflet 地圖程式 -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const modules=[
+{num:"1-1",title:"災情資料建檔與即時回報",group:"災情通報與彙整",background:"災害發生後，各地可能透過不同管道回報災情，資料格式、回報時間與內容不盡相同。若缺乏統一的資料建檔方式，容易造成資訊分散與重複通報。",problem:"如何統一管理各地回報的災情資料，快速查詢、更新與追蹤每筆通報紀錄？",solution:["建立災情通報資料的抽象資料型別（ADT），統一定義新增、查詢、更新與刪除操作。","使用 Hash Table 依通報編號快速查找災情紀錄。","以 Queue 管理依時間先後進入的通報資料，維持基本處理順序。","透過通報編號與更新時間辨識重複資料，維持紀錄的一致性。"],terms:[["ADT（抽象資料型別）","定義資料與可執行操作，不限定底層實作。"],["Hash Table（雜湊表）","透過鍵值快速查找資料，平均查詢時間為 O(1)。"],["Queue（佇列）","遵循先進先出（FIFO）的資料結構。"],["Data Validation（資料驗證）","檢查輸入資料是否符合必要欄位與格式。"]],demo:"災情通報建檔模擬",interaction:"report"},
+{num:"1-2",title:"災害類型與影響程度分級",group:"災情通報與彙整",background:"各地回報的災害可能包含淹水、道路中斷、建物受損與設施故障等不同類型，影響程度也有所差異。若未建立分類與分級方式，難以辨識需要優先關注的災情。",problem:"如何依災害類型與影響程度分類，並快速排列需要優先處理的災情？",solution:["使用分類索引將災情依類型分組，方便查詢與彙整。","以 Priority Queue 管理不同影響程度的災情。","使用 Heap 維持優先順序，快速取得目前優先關注的災情。","當災情影響程度更新時，重新調整其優先順序。"],terms:[["Classification（分類）","依據共同特徵將資料分組，方便管理與查詢。"],["Priority Queue（優先佇列）","依照優先權決定資料的取出順序。"],["Heap（堆積）","支援快速取得最大或最小鍵值的樹狀資料結構。"],["Priority Key（優先鍵值）","用來比較資料優先順序的依據。"]],demo:"災情影響程度排序模擬",interaction:"classification"},
+{num:"1-3",title:"通報層級與災情資訊彙整",group:"災情通報與彙整",background:"災情資訊來自不同地區與回報單位，需要經過整理與彙整，才能形成清楚的整體災情概況。若缺乏通報層級，各地資訊難以有效整合，也不利於掌握應變優先順序。",problem:"如何建立不同層級的通報架構，將各地災情逐層彙整，形成完整且容易掌握的災情資訊？",solution:["以 Tree（樹）表示通報層級，呈現地方、區域與整體資訊的階層關係。","使用 Tree Traversal（樹走訪）逐層整理各層級的災情紀錄。","以 Queue 管理待彙整的通報資料，依序進行資訊處理。","透過各層級資料統整，形成整體災情摘要與優先關注清單。"],terms:[["Tree（樹）","由節點與邊構成的階層式資料結構。"],["Root（根節點）","樹狀結構最上層的起始節點。"],["Tree Traversal（樹走訪）","依照特定順序拜訪樹中的節點。"],["Level（層級）","節點在樹狀結構中的階層位置。"]],demo:"通報層級彙整模擬",interaction:"aggregation"},
+{num:"2-1",title:"災害位置建檔與區域定位",group:"災害狀態與監控",background:"災害發生位置分散於不同區域，可能涉及多個行政區與受災據點。若缺乏統一的位置資料管理方式，難以快速掌握災害分布與各區域受影響情形。",problem:"如何建立災害位置資料，快速查詢各地災害發生位置與所屬區域？",solution:["使用 Graph 表示不同災害據點與區域之間的關聯。","以 Hash Table 管理災害編號、位置與所屬區域資料。","透過節點資訊查詢各區域的災害分布。","當新增災害位置時，同步更新相關位置索引。"],terms:[["Graph（圖）","由頂點與邊構成，用於表示地點及其關聯。"],["Vertex（頂點）","圖中代表地點或資料項目的節點。"],["Hash Table（雜湊表）","透過鍵值快速查找災害位置資料。"],["Adjacency List（鄰接串列）","記錄各節點相鄰關係的資料結構。"]],demo:"災害位置查詢模擬",interaction:"location"},
+{num:"2-2",title:"受災範圍與災害狀態更新",group:"災害狀態與監控",background:"災害發生後，影響範圍可能隨時間擴大或縮小，各地災害狀態也會持續變動。若未即時更新區域資訊，容易造成災情現況與實際狀態不一致。",problem:"如何持續更新各區域的受災範圍與災害狀態，並快速查詢目前各地的災情情形？",solution:["以 Hash Table 管理各區域的災害狀態與最新更新時間。","將災害狀態區分為待確認、發生中、持續影響與已解除等狀態。","使用 Queue 管理待更新的災害資料。","透過狀態異動紀錄比較各區域的最新情況。"],terms:[["State（狀態）","描述資料目前所處的情況。"],["Hash Table（雜湊表）","利用鍵值快速查找與更新區域資料。"],["Queue（佇列）","依照資料進入順序安排更新處理。"],["Timestamp（時間戳記）","記錄資料建立或更新的時間。"]],demo:"區域災害狀態更新模擬",interaction:"status"},
+{num:"2-3",title:"應變進度追蹤與狀態總覽",group:"災害狀態與監控",background:"災害應變期間，不同區域可能同時進行通報、救援、物資配送與設施修復等工作。各項任務的處理進度不一，若缺乏統一的追蹤方式，難以掌握整體應變情形。",problem:"如何記錄各區域的應變處理進度，並整合不同任務的狀態，形成清楚的整體進度總覽？",solution:["以 Hash Table 管理各項應變任務的編號、負責區域與目前狀態。","使用 Queue 管理尚待處理的任務，掌握任務處理順序。","透過狀態更新紀錄追蹤任務從待處理、處理中到已完成的變化。","彙整各區域任務數量與完成狀態，形成整體應變進度總覽。"],terms:[["Task Management（任務管理）","管理任務內容、負責單位與執行狀態。"],["Hash Table（雜湊表）","透過任務編號快速查找任務紀錄。"],["Queue（佇列）","依先進先出原則管理待處理任務。"],["Status Tracking（狀態追蹤）","持續記錄並更新任務的處理狀態。"]],demo:"應變進度追蹤模擬",interaction:"progress"},
+{num:"3-1",title:"路網建模與即時狀態更新",group:"路網與撤離",background:"災害發生時，道路可能因坍方、淹水、橋梁封閉或局部受損而改變通行狀態。若仍使用固定路網，系統可能規劃出無法實際通行的路線。",problem:"道路狀態持續變動，如何快速更新路網資訊，讓其他模組能使用最新的道路狀態？",solution:["使用 Graph 表示路口、聚落、避難所等節點及其道路連接。","以鄰接串列儲存路網，適合道路連接較少的稀疏圖。","道路資料包含長度、狀態、通行時間、風險值與載重上限。","使用 Hash Table 對道路編號快速查找與更新狀態；不可通行路段在路徑搜尋時略過。"],terms:[["Graph（圖）","由頂點與邊構成，用於表示地點及道路連接。"],["Adjacency List（鄰接串列）","每個頂點記錄與其相鄰的頂點，適合稀疏圖。"],["Hash Table（雜湊表）","透過鍵值快速查找道路資料，平均查詢時間 O(1)。"],["Edge（邊）","圖中連接兩個頂點的道路或關係。"]],demo:"道路狀態模擬",interaction:"road"},
+{num:"3-2",title:"最佳撤離路線計算",group:"路網與撤離",background:"道路中斷後，需要先確認各聚落是否仍可抵達安全地點，再計算可行的最佳撤離路線。若直接對所有地點計算路徑，可能增加不必要的運算。",problem:"如何辨識無法到達的聚落，並在可達區域內找出時間與風險兼顧的撤離路線？",solution:["先以 BFS 或 DFS 判斷可達性，找出孤立節點。","將路線權重設為時間與風險的加權組合。","使用 Dijkstra 搭配最小堆積計算最短路徑。","多避難所情境可使用多源 Dijkstra；聚落前往避難所時，若道路有方向性需考慮反向圖。"],terms:[["BFS（廣度優先搜尋）","由近到遠逐層走訪圖中的頂點，常用於無權重圖的最短步數。"],["DFS（深度優先搜尋）","沿路深入走訪，直到無法繼續再回溯。"],["Dijkstra","在非負權重圖中找出起點至其他頂點的最短路徑。"],["Min-Heap（最小堆積）","快速取得目前權重最小的元素，支援路徑搜尋。"]],demo:"路線計算模擬",interaction:"route"},
+{num:"3-3",title:"備援路線與風險評估",group:"路網與撤離",background:"單一撤離路線可能因二次災害而失效；道路無法通行時，部分居民也可能需要以徒步方式前往安全點。",problem:"如何產生多條可替代路線，降低路線重疊造成的共同失效風險，並在必要時規劃徒步路徑？",solution:["使用 Yen's K 最短路徑演算法產生多條候選路線。","評估路線間重疊程度，選擇較具獨立性的備援路線。","徒步區域以網格表示障礙與風險；無權重網格使用 BFS，有代價時使用 Dijkstra 或 A*。","現場回報障礙更新後，重新搜尋徒步路線。"],terms:[["Yen's Algorithm","依序找出 K 條最短簡單路徑的演算法。"],["Simple Path（簡單路徑）","不重複經過同一頂點的路徑。"],["Grid（網格）","將局部地形切分為格子，逐格表示通行狀態。"],["A* Search","結合已累積路徑成本與啟發式估計，搜尋可能更有效率。"]],demo:"備援路線示意",interaction:"backup"},
+{num:"4-1",title:"避難所容量與人員分配",group:"人員與救援",background:"避難所的床位、空間與物資有限。若所有撤離人員都前往最近的避難所，可能造成部分避難所超載，其他避難所卻未充分使用。",problem:"如何在容量限制下分配撤離人員，降低超載並讓更多人有適當的安置位置？",solution:["以 Hash Table 儲存避難所容量、目前人數、位置及設施。","基本分配以貪婪法，優先安排至最近且尚有容量的避難所。","進階使用 Max Flow 模型，將聚落需求與避難所容量轉為流量限制。","若需同時考慮距離與最大安置人數，使用 Min-Cost Max-Flow。"],terms:[["Greedy（貪婪法）","每一步選擇當下看起來最有利的選項。"],["Max Flow（最大流）","求出網路中由源點到匯點可傳送的最大流量。"],["Min-Cost Max-Flow","在最大流量條件下，尋找總成本較低的流量配置。"],["Capacity（容量）","限制網路流量或設施可承載的最大數量。"]],demo:"避難所分配模擬",interaction:"shelter"},
+{num:"4-2",title:"救護車輛與醫療資源調度",group:"人員與救援",background:"災害時傷患可能集中出現，救護車、醫護人員與病床數量有限；不同傷患的緊急程度也不同。",problem:"如何依傷患優先程度安排救護車，並選擇可抵達且有適當醫療資源的醫院？",solution:["依檢傷分級與等待時間將傷患放入優先佇列。","使用 Heap 快速取得優先處理的傷患。","依路網最短路徑結果配對可用救護車。","考量醫院病床與專科能力；車輛任務完成後重新加入可用清單。"],terms:[["Triage（檢傷分級）","依傷患嚴重程度及處置需求分類。"],["Priority Queue（優先佇列）","依優先鍵值決定先取出哪個元素。"],["Heap（堆積）","支援快速取得最大或最小鍵值的樹狀資料結構。"],["Dispatch（派遣）","將救援任務指派給適當車輛或資源。"]],demo:"救護派遣模擬",interaction:"medical"},
+{num:"4-3",title:"撤離優先序與等候佇列",group:"人員與救援",background:"各鄉鎮撤離需求可能包含長者、孕婦、身障者及病患等，資料會持續新增與變動；撤離運具有限，需要維持動態優先順序。",problem:"如何快速建檔、查詢、更新風險，並依危險程度、弱勢程度與等待時間安排撤離？",solution:["建立個案與車輛的抽象資料型別（ADT），定義資料與操作介面。","名冊可用陣列管理；動態查詢與範圍查詢使用 AVL 樹。","派車順序以優先佇列管理，優先分數納入危險程度、弱勢程度與等待時間。","可依需求採 Leftist Tree 合併佇列，或選擇樹統整各鄉鎮佇列。"],terms:[["ADT（抽象資料型別）","定義資料與可執行操作，不限定底層實作。"],["AVL Tree","具高度平衡特性的二元搜尋樹，查詢、插入、刪除可維持 O(log n)。"],["Leftist Tree","方便合併堆積的資料結構，合併時間可為 O(log n)。"],["Winner Tree（選擇樹）","透過比較樹統整多個候選者，根節點代表目前優勝者。"]],demo:"個案優先序模擬",interaction:"priority"},
+{num:"5-1",title:"物資庫存與需求管理",group:"物資與設施",background:"災害期間，各據點的飲水、糧食、藥品與設備庫存及需求快速變化。物資可能分布不均，也可能因保存期限管理不當而浪費。",problem:"如何快速查詢庫存、找出缺口、排序急需物資與管理有效期限？",solution:["使用 Hash Table 管理據點、物資種類與批次資訊。","以最大堆積依缺口大小排序，快速找到最缺的據點。","以 AVL 樹依有效期限排序批次，支援先到期先使用（FEFO）。","庫存異動統一透過更新流程同步資料結構。"],terms:[["FEFO","First Expired, First Out，優先使用最早到期的批次。"],["Max-Heap（最大堆積）","根節點是目前鍵值最大的元素，方便取得最大缺口。"],["Composite Key（複合鍵）","由多個欄位組合成鍵值，例如期限加批次編號。"],["Data Consistency（資料一致性）","不同資料表示維持一致，避免更新後資訊互相矛盾。"]],demo:"物資缺口模擬",interaction:"inventory"},
+{num:"5-2",title:"物資載運與配送規劃",group:"物資與設施",background:"車輛載重有限，配送物資的重量、急迫性不同；道路可能限重、限行，且需安排多據點配送。",problem:"如何在載重限制下選擇物資，並規劃車輛配送順序與路線？",solution:["以 0/1 背包動態規劃處理不可分割物資。","可分割物資採分數背包，依價值重量比排序。","出貨流程以佇列及優先佇列安排。","多據點配送使用 VRP 思想與最近鄰居法，並可用 2-opt 改善路線。"],terms:[["0/1 Knapsack（0/1 背包）","每件物品只能選取或不選取，求容量限制下的最佳價值。"],["Fractional Knapsack（分數背包）","物品可分割，依價值與重量比排序選取。"],["VRP（車輛路徑問題）","規劃車輛服務多個據點的路線與配送。"],["2-opt","以交換路線中兩段連接方式改善路徑，常用於路線最佳化。"]],demo:"載運選擇模擬",interaction:"cargo"},
+{num:"5-3",title:"設施搶修排程與臨時連接",group:"物資與設施",background:"災害可能造成電力、通訊與道路等設施中斷，搶修隊伍、人力與機具有限。關鍵據點需要重新建立連接，修復任務也存在先後依賴。",problem:"如何安排搶修任務順序，並以較低成本建立臨時電力或通訊連接？",solution:["以 DAG 表示搶修任務間的依賴關係。","使用 Kahn 拓撲排序，再以優先佇列從可執行任務中選擇優先項目。","以 MST 規劃連接關鍵據點的最低成本網路。","使用 Kruskal、Prim 或 Sollin（Borůvka）演算法；關鍵節點可額外考慮備援連接。"],terms:[["DAG（有向無環圖）","方向性且不包含有向循環的圖，常表示任務依賴。"],["Topological Sort（拓撲排序）","依依賴關係排列任務，使前置任務先完成。"],["MST（最小生成樹）","連接所有頂點且不形成環的最低總權重生成樹。"],["Kruskal / Prim","兩種建構最小生成樹的演算法。"]],demo:"搶修順序模擬",interaction:"repair"}
+];
+// 依照模組編號自動取得正確索引
+function getModuleIndex(num){return modules.findIndex(m => m.num === num);}
+function demoMarkup(type){switch(type){case"road":return`<div class="mapscroll"><svg id="rdNet" viewBox="0 0 720 420" style="width:100%;min-width:520px;display:block" aria-label="道路狀態模擬路網"></svg></div>
+<div class="legendrow"><span><i style="background:var(--orange)"></i>受限（時間 ×2.5）</span><span><i style="background:var(--red)"></i>中斷</span><span><i style="background:#527389"></i>正常</span></div>
+<div id="rdList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px"></div>
+<button onclick="rdRandom()">模擬突發災情</button><button class="secondary" onclick="rdReset()">重設路網</button>`;case"route":return`<button onclick="demoAction('route')">計算撤離路線</button> <button class="secondary" onclick="demoAction('route2')">查看孤立聚落</button>`;case"backup":return`<button onclick="demoAction('backup')">產生候選路線</button>`;case"shelter":return`<button onclick="demoAction('shelter')">執行分配</button>`;case"medical":return`<button onclick="demoAction('medical')">執行派遣排序</button>`;case"priority":return`<button onclick="demoAction('priority')">更新優先佇列</button>`;case"inventory":return`<button onclick="demoAction('inventory')">計算物資缺口</button>`;case"cargo":return`<button onclick="demoAction('cargo')">計算載運清單</button>`;case "report":return `<button onclick="demoAction('report')">新增災情通報</button>`;case "classification":return `<button onclick="demoAction('classification')">執行災情分級</button>`;case "aggregation":return `<button onclick="demoAction('aggregation')">執行通報彙整</button>`;case "location":return `<button onclick="demoAction('location')">查詢災害位置</button>`;case "status":return `<button onclick="demoAction('status')">更新災害狀態</button>`;case "progress":return `<button onclick="demoAction('progress')">查看應變進度</button>`;case"repair":return`<button onclick="demoAction('repair')">產生搶修順序</button>`}}
+function demoAction(type){let out={road:`已示意更新 ${document.getElementById("road")?.value}：${document.getElementById("state")?.value}。此狀態將在路線搜尋中作為路段條件。`,route:"候選路線：聚落 A → 路口 C → 避難所 B。示意路徑成本由通行時間與風險加權組成。",route2:"孤立聚落示例：聚落 D。可列入空運、搶通或徒步接駁評估。",backup:"候選路線 1（主線）：風險較低；候選路線 2：路線重疊較少；候選路線 3：行程較長。此為示意。",shelter:"聚落 A → 避難所 B（剩餘容量）；聚落 C → 避難所 D。分配結果需依實際容量、可達性與需求計算。",medical:"派遣順序示例：紅級傷患 01 → 紅級傷患 02 → 黃級傷患 03。依優先鍵排序後配對車輛。",priority:"佇列示例：個案 104（危險高） → 個案 107（等待較久） → 個案 109。更新風險或等待時間時重新評估。",inventory:"缺口排行示例：飲水（缺 240） → 藥品（缺 80） → 食物（缺 60）。批次效期清單依 FEFO 排序。",cargo:"載運選擇示例：醫療箱、飲水與發電設備。選取結果受車輛重量限制與物資價值設定影響。",repair:"可施工任務示例：通訊設備修復 → 道路清障 → 臨時電力連接。排序需遵循依賴關係與隊伍資源限制。",report:"通報建檔示例：R-001 淹水災情已新增，並建立通報編號與回報時間。",classification:"災情分級示例：淹水（高影響）→ 道路中斷（中影響）→ 設施受損（一般關注）。依影響程度排列。",aggregation:"通報彙整示例：地方通報 → 區域彙整 → 整體災情總覽。各層級資料依序整合。",location:"位置查詢示例：災害編號 D-001，所屬區域 A，位置資料已找到。",status:"狀態更新示例：區域 A 的災害狀態由發生中更新為持續影響，並記錄更新時間。",progress:"應變進度示例：待處理 5 項、處理中 3 項、已完成 8 項。此為示意資料。"};const o=document.getElementById("demooutput");o.innerText=out[type];o.classList.remove("flash");o.offsetWidth;o.classList.add("flash")}
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pad=n=>String(n).padStart(2,'0'),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const groups=[{name:'災情通報與彙整',en:'DISASTER REPORT & COORDINATION',q:'如何整合各地災情資訊，建立通報層級，依災害類型與影響程度彙整災情？'},{name:'災害狀態與監控',en:'DISASTER STATUS & MONITORING',q:'如何掌握災害位置、影響範圍與處理進度，即時追蹤各區域災害狀態？'},{name:'道路中斷與撤離路線',en:'ROAD NETWORK',q:'道路受災、封閉或風險升高，如何辨識可達區域並規劃安全、有效的撤離路線？'},{name:'人員撤離與救護資源',en:'PEOPLE & RESCUE',q:'撤離需求與傷患大量增加，如何排序需求、分配避難所並調度有限車輛與醫療資源？'},{name:'物資配送與設施搶修',en:'SUPPLY & FACILITY',q:'物資、車輛與修復資源有限，如何安排載運、配送順序及重要設施修復？'}];
+
+/* artwork */
+function netArt(g,seed){let r=seed*97+13;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+const c=['#54d2dc','#f3a66e','#72cda8','#b9a7ff','#e6bd65'][g];const P=[];for(let y=0;y<4;y++)for(let x=0;x<5;x++)P.push([40+x*80+rnd()*36-18,45+y*76+rnd()*34-17]);
+let base='';P.forEach((p,i)=>{if(i%5<4)base+=`M${p}L${P[i+1]}`;if(i<15)base+=`M${p}L${P[i+5]}`});
+let k=5*(seed%3+1),route=[P[k]];for(let x=1;x<5;x++){if(rnd()>.5){k+=k<15?5:-5;route.push(P[k])}k+=1;route.push(P[k])}
+const end=route[route.length-1];
+return `<svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="${base}" fill="none" stroke="#fff" stroke-opacity=".17"/>${P.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#fff" opacity=".5"/>`).join('')}<path class="flow" d="M${route.join('L')}" fill="none" stroke="${c}" stroke-width="3.5"/>${[route[0],end].map(p=>`<circle class="pulse" cx="${p[0]}" cy="${p[1]}" r="9" fill="none" stroke="${c}" stroke-width="1.5"/><circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${c}"/>`).join('')}</svg>`}
+
+/* nav, drawer, footer */
+const items=g=>modules.map((m,i)=>[m,i]).slice(g*3,g*3+3);
+$('#nav').innerHTML=groups.map((g,k)=>`<div class="navitem"><button aria-expanded="false">${g.name}</button><div class="mega"><div><h4>${g.name}</h4><p>${g.q}</p></div><ul>${items(k).map(([m,i])=>`<li><button data-m="${i}"><b>${m.num}</b>${m.title}</button></li>`).join('')}</ul><div class="megaart">${netArt(k,k+2)}</div></div></div>`).join('')+'<div class="navitem"><a href="#tech">核心技術</a></div>';
+const setNav=(el)=>$$('.navitem').forEach(n=>{n.classList.toggle('show',n===el&&!!n.querySelector('.mega'));const b=n.querySelector(':scope>button');if(b)b.setAttribute('aria-expanded',n===el);$('#header').classList.toggle('open',!!el?.querySelector('.mega'))});
+$$('.navitem').forEach(n=>{n.onpointerenter=e=>{if(e.pointerType==='mouse')setNav(n)};const b=n.querySelector(':scope>button');if(b)b.onclick=()=>setNav(n.classList.contains('show')?null:n)});
+$('#header').onpointerleave=e=>{if(e.pointerType==='mouse')setNav(null)};
+$('#drawer').innerHTML=groups.map((g,k)=>`<h4>${g.name}</h4>${items(k).map(([m,i])=>`<button data-m="${i}">${m.num}　${m.title}</button>`).join('')}`).join('')+'<h4>平台</h4><a href="#command">應變指揮中心</a><a href="#tech">核心技術</a><a href="#process">應變流程</a>';
+function drawer(open){$('#drawer').classList.toggle('open',open);$('#header').classList.toggle('open',open);$('#burger').textContent=open?'✕':'☰';$('#burger').setAttribute('aria-expanded',open);document.body.classList.toggle('lock',open);if(open)$('#header').classList.remove('hide')}
+$('#burger').onclick=()=>drawer(!$('#drawer').classList.contains('open'));
+$$('#drawer a').forEach(a=>a.onclick=()=>drawer(false));
+$('#foot').innerHTML='<div><h4>災害應變協作平台</h4>整合路網、人員、救護、物資與設施資訊的協作平台原型。</div>'+groups.map((g,k)=>`<div><h4>${g.name}</h4>${items(k).map(([m,i])=>`<button data-m="${i}">${m.title}</button>`).join('')}</div>`).join('');
+
+/* hero slider */
+const slidesData=[
+['DISASTER REPORT & COORDINATION','災情被即時回報<br>資訊有效整合','整合各地災情資訊，依災害類型與影響程度分級彙整，建立通報層級，協助掌握災情現況與應變優先順序。',getModuleIndex("1-1"),'探索災情通報模組'],
+['DISASTER STATUS & MONITORING','即時更新災況<br>應變進度清晰','整合災害發生位置、影響範圍與處理進度，即時更新災害狀態，掌握各區域受災情形與應變進展。',getModuleIndex("2-1"),'探索災害監控模組'],
+['EVACUATION ROUTES','道路中斷時<br>找出下一條生路','即時更新路網狀態，辨識孤立聚落，規劃兼顧時間與風險的撤離路線。',getModuleIndex("3-1"),'探索路線模組'],
+['PEOPLE & RESCUE','把有限的救援<br>留給最急的人','依危險程度、弱勢程度與等待時間排序，協調避難所、車輛與醫療資源。',getModuleIndex("4-1"),'探索救援模組'],
+['SUPPLY & FACILITY','讓物資抵達<br>讓設施重新連接','掌握庫存缺口與效期，安排載運配送，依任務依賴排定搶修順序。',getModuleIndex("5-1"),'探索物資模組']
+];
+  $('#slides').innerHTML=slidesData.map((s,k)=>{const [a,b]=s[1].split('<br>');return `<div class="slide"><div class="bg s${k}"><div class="art">${netArt(k,k+5)}</div></div><div class="copy"><span class="mask"><span class="kicker">${s[0]}</span></span><h1><span class="mask" style="--d:.08s"><span>${a}</span></span><span class="mask" style="--d:.18s"><span>${b}</span></span></h1><span class="mask" style="--d:.28s"><p>${s[2]}</p></span><span class="mask" style="--d:.36s"><span><button class="cta" data-m="${s[3]}">${s[4]} <i>↗</i></button></span></span></div></div>`}).join('');
+$('#bars').innerHTML=slidesData.map((_,i)=>`<button aria-label="第 ${i+1} 張"><i></i></button>`).join('');
+let cur=0,elapsed=0,hold=false;
+function go(n){const S=$$('.slide');n=(n+5)%5;S.forEach((s,i)=>{s.classList.toggle('prev',i===cur&&i!==n);s.classList.toggle('on',i===n);s.inert=i!==n});cur=n;elapsed=0;$('#hNum').textContent=pad(n+1);$$('#bars i').forEach(b=>b.style.width=0)}
+$$('#bars button').forEach((b,i)=>b.onclick=()=>go(i));$('#hPrev').onclick=()=>go(cur-1);$('#hNext').onclick=()=>go(cur+1);
+let tx=null;$('#home').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});$('#home').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1))});
+$('#home .heroctl').onpointerenter=()=>hold=true;$('#home .heroctl').onpointerleave=()=>hold=false;
+let last=0;function tick(t){const d=Math.min(t-last,100);last=t;if(!still&&!hold&&!document.body.classList.contains('lock')&&scrollY<innerHeight*.6){elapsed+=d;if(elapsed>6500)go(cur+1)}const b=$$('#bars i')[cur];b.style.width=(still?100:clamp(elapsed/6500)*100)+'%';requestAnimationFrame(tick)}
+
+/* story */
+const story=[
+{w:'整合',tag:'ONE PLATFORM',h:'一個平台<br>五大決策面向',p:'向下捲動，逐層拆解災害現場需要掌握的資訊。',s:[['系統模組','15 Modules'],['應變面向','五大方向'],['系統模式','Demo 模擬']]},
+{w:'通報',tag:'LAYER 01 · DISASTER REPORT',h:'災情如何<br>有效整合？',p:'整合各地災情回報，依災害類型與影響程度分級，建立通報層級，形成完整的災情資訊。',s:[['資料建檔','ADT · Hash Table'],['災情分級','Priority Queue'],['資訊彙整','Tree · Queue']],m:getModuleIndex("1-1")},
+{w:'監控',tag:'LAYER 02 · DISASTER MONITORING',h:'如何掌握<br>即時災況？',p:'整合災害發生位置、受災範圍與應變進度，即時更新各區域狀態，掌握整體災害情形。',s:[['位置管理','Graph · Hash Table'],['狀態更新','Queue · Timestamp'],['進度追蹤','Task Management']],m:getModuleIndex("2-1")},
+{w:'路網',tag:'LAYER 03 · ROAD',h:'哪裡<br>還走得通？',p:'以圖表示路口、聚落與避難所，道路狀態改變時同步更新，找出可行的撤離路線。',s:[['資料結構','Graph · 鄰接串列'],['路徑搜尋','BFS · Dijkstra'],['道路中斷（模擬）','08 處']],m:getModuleIndex("3-1")},
+{w:'人員',tag:'LAYER 04 · PEOPLE',h:'誰需要<br>先撤離？',p:'依危險程度、弱勢程度與等待時間，安排撤離優先序，並協調避難所、救護車與醫療資源。',s:[['資料結構','Heap · AVL Tree'],['容量分配','Max Flow'],['待撤離（模擬）','1,248 人']],m:getModuleIndex("4-1")},
+{w:'物資',tag:'LAYER 05 · SUPPLY & FACILITY',h:'缺什麼<br>怎麼送？',p:'管理物資庫存與有效期限，在載重限制下安排配送，並依任務依賴關係規劃設施搶修。',s:[['庫存查詢','Hash Table'],['載運規劃','背包 · VRP'],['設施搶修','DAG · MST']],m:getModuleIndex("5-1")}
+];
+$('#words').innerHTML=story.map(s=>`<div class="bigword" aria-hidden="true">${s.w}</div>`).join('');
+$('#steps').innerHTML=story.map(s=>`<div class="step"><div class="head"><em>${s.tag}</em><h2>${s.h}</h2><p>${s.p}</p></div>${s.s.map((x,j)=>`<div class="spec ${'abc'[j]}"><small>${x[0]}</small><b>${x[1]}</b>${j===1&&s.m!==undefined?`<button data-m="${s.m}">查看模組 →</button>`:''}</div>`).join('')}</div>`).join('');
+$('#dots').innerHTML=story.map(()=>'<i></i>').join('');
+
+function layerArt(i){let g='';for(let k=40;k<400;k+=40){g+=`M${k} 0V400M0 ${k}H400`;}
+const nodes=a=>a.map(p=>
+    `<circle cx="${p[0]}" cy="${p[1]}" r="11"/>`).join('');
+
+const art=[
+`<g stroke="#e6bd65" stroke-width="7" fill="none"><path d="M200 200L90 85M200 200L310 85M200 200L90 315M200 200L310 315M200 200V50M200 200V350M200 200H50M200 200H350"/><path class="flow" d="M90 85L200 200L310 85M200 200L90 315M200 200L310 315M200 50V350M50 200H350"/></g><g fill="#e6bd65"><circle cx="200" cy="200" r="25"/><circle cx="90" cy="85" r="17"/><circle cx="310" cy="85" r="17"/><circle cx="90" cy="315" r="17"/><circle cx="310" cy="315" r="17"/><circle cx="200" cy="50" r="14"/><circle cx="200" cy="350" r="14"/><circle cx="50" cy="200" r="14"/><circle cx="350" cy="200" r="14"/></g><g fill="#fff"><circle cx="200" cy="200" r="9"/></g>`,
+`<g stroke="#b9a7ff" stroke-width="13" fill="none" stroke-linecap="round"><path d="M153 148A70 70 0 0 0 153 252M247 148A70 70 0 0 1 247 252"/><path d="M125 117A112 112 0 0 0 125 283M275 117A112 112 0 0 1 275 283"/><path d="M96 85A155 155 0 0 0 96 315M304 85A155 155 0 0 1 304 315"/></g><circle cx="200" cy="200" r="34" fill="#b9a7ff"/>`,
+`<g stroke="#54d2dc" stroke-width="9" fill="none" stroke-linecap="round"><path d="M40 90L150 130 230 70 360 110M60 330L150 130 250 240 360 110M60 330L250 240 350 340"/><path class="flow" stroke="#fff" stroke-width="5" d="M40 90L150 130 250 240 350 340"/></g><g fill="#fff">${nodes([[40,90],[150,130],[230,70],[360,110],[250,240],[60,330],[350,340]])}</g>`,
+`<g fill="#f3a66e"><circle cx="70" cy="74" r="18"/><circle cx="114" cy="116" r="18"/><circle cx="330" cy="74" r="18"/><circle cx="286" cy="116" r="18"/><circle cx="70" cy="326" r="18"/><circle cx="114" cy="284" r="18"/><circle cx="330" cy="326" r="18"/><circle cx="286" cy="284" r="18"/></g><g fill="none" stroke="#f3a66e" stroke-width="8"><path class="flow" d="M114 116Q196 96 200 200M286 116Q204 96 200 200M114 284Q196 304 200 200M286 284Q204 304 200 200"/></g><rect x="130" y="130" width="140" height="140" rx="28" fill="#fff"/><path d="M200 160v80M160 200h80" stroke="#e66b72" stroke-width="22"/>`,
+`<path class="flow" fill="none" stroke="#72cda8" stroke-width="8" d="M151.25 106.25H248.75A45 45 0 0 1 293.75 151.25V248.75A45 45 0 0 1 248.75 293.75H151.25A45 45 0 0 1 106.25 248.75V151.25A45 45 0 0 1 151.25 106.25Z"/><g fill="#72cda8">${[[65,65],[252.5,65],[65,252.5],[252.5,252.5]].map(p=>`<rect x="${p[0]}" y="${p[1]}" width="82.5" height="82.5" rx="12"/><path d="M${p[0]} ${p[1]+30}h82.5M${p[0]+41.25} ${p[1]}v30" stroke="#0a2436" stroke-width="6"/>`).join('')}</g><g fill="#fff"><circle r="9"><animateMotion dur="6s" repeatCount="indefinite" path="M151.25 106.25H248.75A45 45 0 0 1 293.75 151.25V248.75A45 45 0 0 1 248.75 293.75H151.25A45 45 0 0 1 106.25 248.75V151.25A45 45 0 0 1 151.25 106.25Z"/></circle><circle r="9"><animateMotion dur="6s" begin="-3s" repeatCount="indefinite" path="M151.25 106.25H248.75A45 45 0 0 1 293.75 151.25V248.75A45 45 0 0 1 248.75 293.75H151.25A45 45 0 0 1 106.25 248.75V151.25A45 45 0 0 1 151.25 106.25Z"/></circle></g>`
+][i];
+return `<svg viewBox="0 0 400 400" aria-hidden="true"><path d="${g}" stroke="#fff" stroke-opacity=".08"/>${art}</svg>`;}
+$('#stack').innerHTML=[0,1,2,3,4].map(i=>`<div class="layer">${layerArt(i)}</div>`).join('');
+let stepOn=-1;
+function storyScroll(){const r=$('#story').getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight));const s=Math.min(5,Math.floor(p*6));
+if(s!==stepOn){stepOn=s;['.bigword','.step','#dots i'].forEach(q=>$$(q).forEach((e,i)=>{e.classList.toggle('on',i===s);if(q==='.step')e.inert=i!==s}))}
+const open=.5+.5*clamp((p-.04)/.18),size=$('#stack').offsetWidth,gap=size*.3*open;
+$('#stack').style.transform=`rotateX(${58*open}deg) rotateZ(${-30-p*45}deg)`;
+$$('.layer').forEach((l,i)=>{const act=s===i+1;l.style.transform=`translateZ(${(i-2)*gap+(act?size*.07:0)+i*3}px)`;l.style.opacity=act?1:s===0?.8:(i>s-1?.12:.35)})}
+
+/* showcase */
+$('#tabs').innerHTML=['全部',...groups.map(g=>g.name)].map((n,i)=>`<button class="${i?'':'on'}" data-g="${i-1}">${n}</button>`).join('');
+const track=$('#track');
+function renderCards(g){track.innerHTML=modules.map((m,i)=>({m,i})).filter(o=>g<0||Math.floor(o.i/3)===g).map((o,j)=>`<button class="card g${Math.floor(o.i/3)}" data-m="${o.i}" style="animation-delay:${j*.06}s"><span class="pic">${netArt(Math.floor(o.i/3),o.i+11)}</span><span class="body"><span class="num">MODULE ${o.m.num}</span><h3>${o.m.title}</h3><p>${o.m.problem}</p><span class="more"><span>查看模組</span><span>→</span></span></span></button>`).join('');track.scrollLeft=0;$('#mTotal').textContent=pad(track.children.length);rail()}
+function rail(){const n=track.children.length,max=track.scrollWidth-track.clientWidth,p=max>4?clamp(track.scrollLeft/max):1;const i=max>4?Math.round(p*(n-1)):0;$('#mNum').textContent=pad(i+1);$('#mRail').style.width=((max>4?(i+1)/n:1)*100)+'%'}
+$$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));renderCards(+b.dataset.g)});
+track.addEventListener('scroll',rail,{passive:true});
+const stepW=()=>track.children[0].offsetWidth+20;
+$('#mPrev').onclick=()=>track.scrollBy({left:-stepW(),behavior:'smooth'});$('#mNext').onclick=()=>track.scrollBy({left:stepW(),behavior:'smooth'});
+let drag=null,moved=false;
+track.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0){drag={x:e.clientX,l:track.scrollLeft};moved=false}});
+addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;if(Math.abs(d)>6){moved=true;track.classList.add('drag')}if(moved)track.scrollLeft=drag.l-d});
+addEventListener('pointerup',()=>{drag=null;track.classList.remove('drag')});
+track.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+
+/* module sheet */
+let openIdx=-1,opener=null,pushed=false;
+function render(i) {
+  openIdx = i;
+  const m = modules[i];
+  $('#sNum').textContent =
+    `${pad(i+1)} / 15`;
+  $('#moduleContent').innerHTML = `
+    <section class="mhero">
+      <div class="mhero-content">
+        <div class="kicker">
+          MODULE ${m.num} · ${m.group}
+        </div>
+        <h2>${m.title}</h2>
+        <p>${m.background}</p>
+        <div class="mhero-meta">
+          <span>DISASTER RESPONSE</span>
+          <span>DATA STRUCTURE</span>
+          <span>INTERACTIVE MODULE</span>
+        </div>
+      </div>
+      <div class="mhero-network">
+        <svg viewBox="0 0 440 300"
+             fill="none"
+             aria-hidden="true">
+          <path class="network-line"
+            d="M50 145 L130 65 L220 115 L315 45 L390 125
+               M50 145 L135 225 L220 115 L305 220 L390 125
+               M130 65 L135 225
+               M315 45 L305 220"/>
+          <path class="network-line"
+            d="M50 145 L220 115 L390 125"/>
+          <circle class="network-node"
+            cx="50" cy="145" r="5"/>
+          <circle class="network-node"
+            cx="130" cy="65" r="5"/>
+          <circle class="network-node"
+            cx="220" cy="115" r="7"/>
+          <circle class="network-node"
+            cx="315" cy="45" r="5"/>
+          <circle class="network-node"
+            cx="390" cy="125" r="5"/>
+          <circle class="network-node"
+            cx="135" cy="225" r="5"/>
+          <circle class="network-node"
+            cx="305" cy="220" r="5"/>
+          <circle class="network-pulse"
+            cx="220" cy="115" r="12"/>
+        </svg>
+      </div>
+    </section>
+    <section class="mbody">
+      <article class="panel problem-panel">
+        <div>
+          <div class="panel-heading">
+            <div class="panel-label">
+              <h3>問題描述</h3>
+            </div>
+            <span class="panel-index">
+              01 / PROBLEM
+            </span>
+          </div>
+          <p>${m.problem}</p>
+        </div>
+        <div class="problem-bottom">
+          <span>CORE CHALLENGE</span>
+          <span>MODULE ${m.num}</span>
+        </div>
+      </article>
+      <article class="panel solution-panel">
+        <div class="panel-heading">
+          <div class="panel-label">
+            <h3>解決方案</h3>
+          </div>
+          <span class="panel-index">
+            02 / SOLUTION
+          </span>
+        </div>
+        <ol class="solution-list">
+          ${m.solution.map(x => `
+            <li>${x}</li>
+          `).join('')}
+        </ol>
+      </article>
+      <article class="panel wide">
+        <div class="section-heading">
+          <div>
+            <span class="panel-index">
+              03 / TECHNICAL GLOSSARY
+            </span>
+            <h3 style="margin-top:7px">
+              名詞解釋
+            </h3>
+          </div>
+          <p>KEY CONCEPTS / DATA STRUCTURE</p>
+        </div>
+        <div class="terms">
+          ${m.terms.map((t,i) => `
+            <div class="term">
+              <b>${t[0]}</b>
+              <p>${t[1]}</p>
+            </div>
+          `).join('')}
+        </div>
+      </article>
+      <article class="panel wide demo-panel">
+        <div class="section-heading">
+          <div>
+            <span class="panel-index">
+              04 / INTERACTIVE SIMULATION
+            </span>
+            <h3 style="margin-top:7px;color:#fff">
+              ${m.demo}
+            </h3>
+          </div>
+          <p style="color:#8faab9">
+            INTERACTIVE DEMO
+          </p>
+        </div>
+        <div class="demo">
+          ${demoMarkup(m.interaction)}
+          <div id="demooutput" aria-live="polite">
+            操作範例將以示意資料呈現。
+            此原型不執行實際救援決策或完整演算法。
+          </div>
+        </div>
+      </article>
+    </section>
+  `;
+  if(m.interaction==='road')rdInit();
+  $('#sheet').scrollTop = 0;
+}
+function sync(){const h=location.hash.match(/^#module-(1[0-5]|[1-9])$/),sh=$('#sheet');
+if(h){if(!sh.classList.contains('open'))opener=document.activeElement;render(h[1]-1);drawer(false);setNav(null);sh.classList.add('open');document.body.classList.add('lock');$$('main,header,footer').forEach(e=>e.inert=true);setTimeout(()=>sh.focus({preventScroll:true}),50)}
+else if(sh.classList.contains('open')){sh.classList.remove('open');document.body.classList.remove('lock');$$('main,header,footer').forEach(e=>e.inert=false);pushed=false;opener?.focus?.({preventScroll:true})}}
+function showModule(i){const sh=$('#sheet').classList.contains('open');const h='#module-'+(i+1);try{if(sh)history.replaceState(null,'',h);else{history.pushState(null,'',h);pushed=true}}catch(e){location.hash=h}sync()}
+function closeSheet(){if(pushed)history.back();else{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}sync()}}
+addEventListener('popstate',sync);addEventListener('hashchange',sync);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-m]');if(t)showModule(+t.dataset.m)});
+$('#close').onclick=$('#close2').onclick=closeSheet;$('#sPrev').onclick=()=>showModule((openIdx+14)%15);$('#sNext').onclick=()=>showModule((openIdx+1)%15);
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet').classList.contains('open'))closeSheet();else{drawer(false);setNav(null)}}});
+
+/* HUALIEN SHELTER DATA*/
+const shelterData = [
+  {id:1,town:"玉里鎮",village:"長良里",name:"長良社區活動中心",address:"長良143-1號",lng:121.2878,lat:23.2768,capacity:20,hazards:"水災、土石流",weakFriendly:false},
+  {id:2,town:"玉里鎮",village:"樂合里",name:"樂合社區活動中心",address:"樂合65-5號",lng:121.345,lat:23.3183,capacity:35,hazards:"水災、土石流",weakFriendly:false},
+  {id:3,town:"玉里鎮",village:"源城里",name:"源城社區活動中心",address:"水源57-1號",lng:121.3004,lat:23.3219,capacity:35,hazards:"水災、土石流",weakFriendly:false},
+  {id:4,town:"玉里鎮",village:"德武里",name:"德武里原住民多功能活動中心",address:"5鄰能雅79號",lng:121.4074,lat:23.4669,capacity:50,hazards:"水災、土石流",weakFriendly:false},
+  {id:5,town:"玉里鎮",village:"泰昌里",name:"中正堂",address:"中正路144號",lng:121.3153,lat:23.3352,capacity:100,hazards:"水災、土石流",weakFriendly:false},
+  
+  {id:6,town:"光復鄉",village:"大全村",name:"光復自強外役監獄",address:"建國路一段1號",lng:121.4125,lat:23.598,capacity:300,hazards:"水災,震災,土石流",weakFriendly:true},
+  {id:7,town:"光復鄉",village:"大興村",name:"大興國小",address:"民權街17號",lng:121.3982,lat:23.6323,capacity:300,hazards:"水災,震災,土石流",weakFriendly:true},
+  {id:8,town:"光復鄉",village:"大全村",name:"光復鄉立托兒所",address:"中山路一段216巷8號",lng:121.4184,lat:23.6521,capacity:100,hazards:"水災,震災,土石流",weakFriendly:true},
+  {id:9,town:"光復鄉",village:"北富村",name:"太巴塱國小",address:"中正路二段23號",lng:121.4484,lat:23.6601,capacity:100,hazards:"水災,震災,土石流",weakFriendly:true},
+  {id:10,town:"光復鄉",village:"大富村",name:"花東山琉璃禪寺",address:"建國路一段26之2號",lng:121.4162,lat:23.5992,capacity:50,hazards:"水災,震災,土石流",weakFriendly:true},
+
+  {id:11,town:"吉安鄉",village:"光華村",name:"光華活動中心",address:"光華二街200號",lng:121.578,lat:23.934,capacity:37,hazards:"水災,震災,土石流",weakFriendly:true},
+  {id:12,town:"吉安鄉",village:"仁和村",name:"仁和活動中心",address:"南海三街314號",lng:121.5876,lat:23.9563,capacity:101,hazards:"水災,震災,土石流",weakFriendly:true},
+  {id:13,town:"吉安鄉",village:"吉安村",name:"五穀宮",address:"中山路三段99巷18號",lng:121.5742,lat:23.974,capacity:70,hazards:"水災,震災,土石流",weakFriendly:true},
+  {id:14,town:"吉安鄉",village:"慶豐村",name:"慶豐活動中心",address:"慶北一街237號",lng:121.5632,lat:23.9825,capacity:61,hazards:"震災,土石流,海嘯",weakFriendly:true},
+  {id:15,town:"吉安鄉",village:"勝安村",name:"勝安宮",address:"慈惠三街118號",lng:121.5867,lat:23.9777,capacity:1300,hazards:"水災,震災,土石流",weakFriendly:true},
+
+  {id:16,town:"秀林鄉",village:"和平村",name:"和平活動中心",address:"三鄰108號",lng:121.7483,lat:24.3083,capacity:100,hazards:"水災,震災,土石流,海嘯",weakFriendly:true},
+  {id:17,town:"秀林鄉",village:"景美村",name:"景美活動中心",address:"加灣106號",lng:121.6067,lat:24.0825,capacity:100,hazards:"水災,震災,土石流,海嘯",weakFriendly:true},
+  {id:18,town:"秀林鄉",village:"銅門村",name:"銅門收容所",address:"9鄰53號",lng:121.4944,lat:23.965,capacity:70,hazards:"水災,震災,土石流",weakFriendly:true},
+  
+  {id:19,town:"卓溪鄉",village:"古風村",name:"石平社區活動中心",address:"23鄰16-1號",lng:121.2359,lat:23.1784,capacity:50,hazards:"震災,土石流",weakFriendly:true},
+  {id:20,town:"卓溪鄉",village:"卓清村",name:"卓樂社區活動中心",address:"12鄰18號",lng:121.2703,lat:23.2956,capacity:50,hazards:"水災,震災,土石流",weakFriendly:true},
+
+  {id:21,town:"花蓮市",village:"主睦里",name:"花蓮城隍廟香客大樓",address:"成功街169號",lng:121.6058,lat:23.9734,capacity:100,hazards:"水災、土石流,海嘯",weakFriendly:false},
+  {id:22,town:"花蓮市",village:"國風里",name:"明義國小",address:"明義街107號",lng:121.6029,lat:23.979,capacity:185,hazards:"水災、土石流,海嘯",weakFriendly:true},
+  {id:23,town:"花蓮市",village:"國魂里",name:"國立花蓮農業職業學校",address:"建國路161號",lng:121.599,lat:23.9836,capacity:382,hazards:"水災、土石流",weakFriendly:true},
+  {id:24,town:"花蓮市",village:"國慶里",name:"花蓮港天宮",address:"中山路1段500巷15號",lng:121.5872,lat:24.0076,capacity:300,hazards:"水災,震災,土石流,海嘯",weakFriendly:true},
+  {id:25,town:"花蓮市",village:"民孝里",name:"民孝社區活動中心",address:"林園一街16號",lng:121.631,lat:24.0022,capacity:54,hazards:"水災、土石流",weakFriendly:false},
+  
+  {id:26,town:"新城鄉",village:"大漢村",name:"七星潭社區活動中心",address:"明潭街27號",lng:121.6298,lat:24.0271,capacity:27,hazards:"水災,土石流",weakFriendly:true},
+  {id:27,town:"新城鄉",village:"新城村",name:"禪光育幼院",address:"仁愛路2巷172號",lng:121.6497,lat:24.1257,capacity:105,hazards:"水災,震災,土石流,海嘯",weakFriendly:true},
+ 
+  {id:28,town:"鳳林鎮",village:"鳳智里",name:"樂活會館",address:"中華路2號",lng:121.449348,lat:23.741218,capacity:150,hazards:"水災,震災,土石流",weakFriendly:false},
+  {id:29,town:"鳳林鎮",village:"鳳仁里",name:"鳳仁國小羽球館",address:"鳳林鎮光復路8號",lng:121.4518,lat:23.7512,capacity:300,hazards:"水災,震災,土石流",weakFriendly:false},
+  
+  {id:30,town:"豐濱鄉",village:"新社村",name:"新社國小二樓綜合教室",address:"150號",lng:121.5354,lat:23.6519,capacity:200,hazards:"水災,震災,土石流",weakFriendly:true}
+];
+    
+/* demo network */
+const N={A:[70,90,'聚落 A'],D:[75,330,'聚落 D'],E:[300,50,'聚落 E'],J1:[230,170,'路口 1'],J2:[250,320,'路口 2'],J3:[450,120,'路口 3'],J4:[450,290,'路口 4'],B:[640,70,'避難所 B'],F:[640,340,'避難所 F']};
+const base=[['R-01','A','J1',8],['R-02','A','E',11],['R-03','E','J3',9],['R-04','J1','J3',10],['R-05','J1','J2',7],['R-06','D','J2',8],['R-07','D','J1',12],['R-08','J3','B',9],['R-09','J3','J4',8],['R-10','J2','J4',9],['R-11','J4','F',8],['R-12','J4','B',13]].map(r=>({id:r[0],a:r[1],b:r[2],t:r[3]}));
+let state=base.map(()=>0),origin='A';state[7]=2;const initial=[...state],names=['正常','受限','中斷'],NS='http://www.w3.org/2000/svg';
+$('#net').innerHTML=base.map((r,i)=>{const [x1,y1]=N[r.a],[x2,y2]=N[r.b];return `<g class="road" tabindex="0" role="button" data-r="${i}"><line class="vis" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line class="hit" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/></g>`}).join('')+'<path id="routeLine"/>'+base.map(r=>{const [x1,y1]=N[r.a],[x2,y2]=N[r.b];return `<g class="road" style="pointer-events:none"><text x="${(x1+x2)/2}" y="${(y1+y2)/2-8}" text-anchor="middle">${r.id} · ${r.t}分</text></g>`}).join('')+Object.entries(N).map(([k,[x,y,n]])=>{const s=k==='B'||k==='F',j=k[0]==='J';return `<g style="pointer-events:none">${s?`<rect x="${x-14}" y="${y-14}" width="28" height="28" rx="7" fill="#72cda8"/>`:`<circle data-node="${k}" cx="${x}" cy="${y}" r="${j?7:12}" fill="${j?'#8fabbc':'#f3a66e'}"/>`}<text x="${x}" y="${y+34}" text-anchor="middle" fill="#fff" font-size="${j?11:14}" font-weight="${j?400:700}">${n}</text></g>`}).join('');
+function dijkstra(src){const dist={[src]:0},prev={},done=new Set();for(;;){let u=null;for(const k in dist)if(!done.has(k)&&(u===null||dist[k]<dist[u]))u=k;if(u===null)break;done.add(u);base.forEach((r,i)=>{if(state[i]===2||(r.a!==u&&r.b!==u))return;const v=r.a===u?r.b:r.a,w=dist[u]+r.t*(state[i]?2.5:1);if(dist[v]===undefined||w<dist[v]){dist[v]=w;prev[v]=u}})}return{dist,prev}}
+function solve(){const{dist,prev}=dijkstra(origin);
+$$('#net .road[data-r]').forEach(g=>{const i=+g.dataset.r;g.classList.toggle('s1',state[i]===1);g.classList.toggle('s2',state[i]===2);g.setAttribute('aria-label',`${base[i].id} 目前${names[state[i]]}，按下切換`)});
+const goal=['B','F'].filter(k=>dist[k]!==undefined).sort((a,b)=>dist[a]-dist[b])[0],line=$('#routeLine'),box=$('#result');
+$$('#net [data-node]').forEach(c=>{c.setAttribute('stroke',c.dataset.node===origin?'#fff':'none');c.setAttribute('stroke-width',4)});
+box.classList.toggle('bad',!goal);
+if(!goal){line.setAttribute('d','');box.innerHTML=`${N[origin][2]} 目前狀態<b>孤立：無可通行路線</b>可列入空運、搶通或徒步接駁評估。`;return}
+const path=[goal];while(path[0]!==origin)path.unshift(prev[path[0]]);line.setAttribute('d','M'+path.map(k=>N[k].slice(0,2)).join('L'));
+const len=line.getTotalLength();line.style.transition='none';line.style.strokeDasharray=len;line.style.strokeDashoffset=len;line.getBoundingClientRect();line.style.transition='stroke-dashoffset .9s var(--ease)';line.style.strokeDashoffset=0;
+box.innerHTML=`${N[origin][2]} → ${N[goal][2]}<b>預估 ${+dist[goal].toFixed(1)} 分鐘</b>${path.map(k=>N[k][2]).join(' → ')}`}
+function note(i){const d=document.createElement('div');d.className='alert'+(state[i]===2?' red':state[i]?'':' green');d.innerHTML=`<b>${base[i].id} 改為${names[state[i]]}</b><p>剛剛操作 · 路線已重新計算</p>`;$('#log').prepend(d);while($('#log').children.length>2)$('#log').lastChild.remove()}
+function toggle(i){state[i]=(state[i]+1)%3;note(i);solve()}
+function rdInit(){
+  const svg=document.getElementById('rdNet');if(!svg)return;
+  svg.innerHTML=base.map((r,i)=>{const [x1,y1]=N[r.a],[x2,y2]=N[r.b];return `<g class="road" tabindex="0" role="button" data-rd="${i}"><line class="vis" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line class="hit" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/></g>`}).join('')
+  +base.map(r=>{const [x1,y1]=N[r.a],[x2,y2]=N[r.b];return `<g class="road" style="pointer-events:none"><text x="${(x1+x2)/2}" y="${(y1+y2)/2-8}" text-anchor="middle">${r.id} · ${r.t}分</text></g>`}).join('')
+  +Object.entries(N).map(([k,[x,y,n]])=>{const s=k==='B'||k==='F',j=k[0]==='J';return `<g style="pointer-events:none">${s?`<rect x="${x-14}" y="${y-14}" width="28" height="28" rx="7" fill="#72cda8"/>`:`<circle cx="${x}" cy="${y}" r="${j?7:12}" fill="${j?'#8fabbc':'#f3a66e'}"/>`}<text x="${x}" y="${y+34}" text-anchor="middle" fill="#fff" font-size="${j?11:14}" font-weight="${j?400:700}">${n}</text></g>`}).join('');
+  svg.querySelectorAll('.road[data-rd]').forEach(g=>{
+    const i=+g.dataset.rd;
+    g.onclick=()=>rdSet(i,(state[i]+1)%3);
+    g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();rdSet(i,(state[i]+1)%3)}};
+  });
+  rdRefresh();
+}
+function rdRefresh(){
+  const svg=document.getElementById('rdNet');if(!svg)return;
+  svg.querySelectorAll('.road[data-rd]').forEach(g=>{
+    const i=+g.dataset.rd;
+    g.classList.toggle('s1',state[i]===1);
+    g.classList.toggle('s2',state[i]===2);
+  });
+  const col=['#8fabbc','var(--orange)','var(--red)'];
+  const list=document.getElementById('rdList');
+  if(list)list.innerHTML=base.map((r,i)=>`<div style="display:flex;justify-content:space-between;padding:7px 10px;background:rgba(255,255,255,.05);border-radius:6px"><span>${r.id}</span><b style="color:${col[state[i]]}">${names[state[i]]}</b></div>`).join('');
+}
+function rdSet(i,v,msg){
+  state[i]=v;
+  rdRefresh();
+  note(i);   // 指揮中心的事件紀錄
+  solve();   // 指揮中心同步重算
+  const o=document.getElementById('demooutput');
+  if(o){
+    o.innerText=msg||`${base[i].id}（${N[base[i].a][2]} ↔ ${N[base[i].b][2]}）已更新為「${names[v]}」。`;
+    o.classList.remove('flash');o.offsetWidth;o.classList.add('flash');
+  }
+}
+function rdRandom(){
+  const i=Math.floor(Math.random()*base.length),v=Math.random()<.5?1:2;
+  rdSet(i,v,`突發災情：${base[i].id} 變為「${names[v]}」。`);
+}
+function rdReset(){
+  initial.forEach((v,i)=>state[i]=v);
+  rdRefresh();solve();
+  const o=document.getElementById('demooutput');
+  if(o)o.innerText='路網已重設為初始狀態。';
+}
+$$('#net .road[data-r]').forEach(g=>{g.onclick=()=>toggle(+g.dataset.r);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(+g.dataset.r)}}});
+['A','D','E'].forEach(k=>{const b=document.createElement('button');b.textContent=N[k][2];b.className=k===origin?'on':'';b.onclick=()=>{origin=k;$$('#origins button').forEach(x=>x.classList.toggle('on',x===b));solve()};$('#origins').append(b)});
+$('#randomHit').onclick=()=>{const ok=state.map((s,i)=>s<2?i:-1).filter(i=>i>=0);if(!ok.length)return;const i=ok[Math.floor(Math.random()*ok.length)];state[i]=2;note(i);solve()};
+$('#resetNet').onclick=()=>{state=[...initial];$('#log').innerHTML='';solve()};
+
+/*REAL SHELTER MAP SYSTEM*/
+const shelterMap = L.map('shelterMap', {
+  zoomControl:true
+}).setView([23.75,121.45],9);
+
+let initialShelterBounds = null;
+function resetShelterMap(){
+  if(!initialShelterBounds || !initialShelterBounds.isValid()) return;
+  shelterMap.fitBounds(initialShelterBounds,{
+    padding:[30,30],
+    maxZoom:11,
+    animate:true
+  });
+}
+const resetShelterMapControl = L.control({position:'topright'});
+resetShelterMapControl.onAdd = function(){
+  const button = L.DomUtil.create('button','map-reset-control');
+  button.type = 'button';
+  button.textContent = '⌂';
+  button.title = '還原地圖初始範圍';
+  button.setAttribute('aria-label','還原地圖初始範圍');
+  L.DomEvent.disableClickPropagation(button);
+  L.DomEvent.on(button,'click',resetShelterMap);
+  return button;
+};
+
+resetShelterMapControl.addTo(shelterMap);
+L.tileLayer(
+  'https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5k6e_1_c991816f7feb955fe9294255',
+  {
+    maxZoom: 20,
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, ' +
+      '&copy; <a href="https://carto.com/attribution/">CARTO</a>'
+  }
+).addTo(shelterMap);
+
+
+const shelterIcon = L.divIcon({className:'shelter-icon',html:'<div class="shelter-marker"></div>',iconSize:[18,18],iconAnchor:[9,9]});
+const shelterMarkers = L.layerGroup()
+   .addTo(shelterMap);
+const markerIndex = new Map();
+function escapeHTML(value){
+  return String(value ?? '').replace(
+    /[&<>"']/g,
+    char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]
+  );
+}
+
+function shelterPopup(s){
+  return `
+    <div style="min-width:210px">
+      <h3 style="color:#087f98">
+        ${escapeHTML(s.name)}
+      </h3>
+      <p>行政區：${escapeHTML(s.town)}</p>
+      <p>村里：${escapeHTML(s.village)}</p>
+      <p>地址：${escapeHTML(s.address)}</p>
+      <p>預計收容人數：
+        ${escapeHTML(s.capacity)} 人
+      </p>
+      <p>適用災害：
+        ${escapeHTML(s.hazards)}
+      </p>
+      <p>適合避難弱者：
+        ${s.weakFriendly?'是':'否'}
+      </p>
+      <p>
+        經度：${s.lng}<br>
+        緯度：${s.lat}
+      </p>
+      <a
+        href="https://www.google.com/maps?q=${s.lat},${s.lng}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        開啟 Google Maps →
+      </a>
+    </div>
+  `;
+}
+
+function initTownFilter(){
+  const select =
+    document.getElementById('shelterTownFilter');
+  const towns = [
+    ...new Set(shelterData.map(s=>s.town))
+  ].sort();
+  towns.forEach(town=>{
+    const option = document.createElement('option');
+    option.value = town;
+    option.textContent = town;
+    select.appendChild(option);
+  });
+}
+
+function renderShelterMarkers(data){
+  shelterMarkers.clearLayers();
+  markerIndex.clear();
+  data.forEach(s=>{
+    const marker = L.marker(
+      [s.lat,s.lng],
+      {icon:shelterIcon}
+    );
+    marker.bindPopup(shelterPopup(s));
+    marker.addTo(shelterMarkers);
+    markerIndex.set(s.id,marker);
+  });
+}
+
+function renderShelterList(data){
+  const list = document.getElementById('shelterList');
+  list.innerHTML = '';
+  data.forEach(s=>{
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'shelter-item';
+    item.innerHTML = `
+      <b>${escapeHTML(s.name)}</b>
+      <small>
+        ${escapeHTML(s.town)}
+        ${escapeHTML(s.village)}
+      </small>
+      <small>
+        預計收容：${escapeHTML(s.capacity)} 人
+      </small>
+    `;
+    item.onclick = ()=>{
+      if(window.s3d&&s3d.active){s3d.select(s.id);return;}
+      shelterMap.setView(
+        [s.lat,s.lng],
+        16,
+        {animate:true}
+      );
+
+      const marker = markerIndex.get(s.id);
+      if(marker){
+        marker.openPopup();
+      }
+    };
+    list.appendChild(item);
+  });
+
+  if(data.length===0){
+    list.innerHTML =
+      '<p style="color:#9ab7c8">找不到符合條件的避難所</p>';
+  }
+}
+
+function filterShelters(){
+  const town =
+    document.getElementById('shelterTownFilter').value;
+  const keyword =
+    document.getElementById('shelterSearch')
+    .value.trim().toLowerCase();
+  const filtered = shelterData.filter(s=>{
+    const matchTown =
+      town==='all' || s.town===town;
+    const matchKeyword = [s.name,s.town,s.village,s.address,s.hazards].join(' ').toLowerCase().includes(keyword);
+    return matchTown && matchKeyword;
+  });
+  renderShelterMarkers(filtered);
+  renderShelterList(filtered);
+  if(window.s3d)s3d.set(filtered);
+  document.getElementById('shelterCount')
+    .textContent = `${filtered.length} 個避難所`;
+}
+function initShelterMap(){
+  initTownFilter();
+  filterShelters();
+
+  if(shelterData.length){
+    initialShelterBounds = L.latLngBounds(
+      shelterData.map(s=>[Number(s.lat),Number(s.lng)])
+    );
+    resetShelterMap();
+  }
+
+  requestAnimationFrame(()=>{
+    shelterMap.invalidateSize();
+  });
+}
+
+function zoomToSelectedTown(){
+  const selectedTown =
+    document.getElementById('shelterTownFilter').value;
+
+  // 選擇「全部行政區」時，回到整體初始範圍
+  if(selectedTown==='all'){
+    resetShelterMap();
+    return;
+  }
+
+  const townShelters = shelterData.filter(s=>
+    s.town===selectedTown &&
+    Number.isFinite(Number(s.lat)) &&
+    Number.isFinite(Number(s.lng))
+  );
+
+  if(!townShelters.length) return;
+
+  const townBounds = L.latLngBounds(
+    townShelters.map(s=>[Number(s.lat),Number(s.lng)])
+  );
+
+  shelterMap.fitBounds(townBounds,{
+    padding:[45,45],
+    maxZoom:14,
+    animate:true
+  });
+}
+
+document.getElementById('shelterTownFilter')
+  .addEventListener('change',()=>{
+    filterShelters();
+    zoomToSelectedTown();
+  });
+document.getElementById('shelterSearch')
+  .addEventListener('input',filterShelters);
+
+
+/* shelter 3D bar chart (real lng/lat, height = capacity) */
+window.s3d=(()=>{
+const cv=document.getElementById('shelter3d'),cx=cv.getContext('2d'),tip=document.getElementById('shelterTip'),wrap=document.getElementById('s3dWrap'),lay=document.getElementById('shelterLayout');
+const LL=shelterData.map(s=>s.lng),LA=shelterData.map(s=>s.lat),lng0=(Math.min(...LL)+Math.max(...LL))/2,lat0=(Math.min(...LA)+Math.max(...LA))/2;
+const span=Math.max((Math.max(...LL)-Math.min(...LL))*.915,Math.max(...LA)-Math.min(...LA))/2||1,maxCap=Math.max(...shelterData.map(s=>s.capacity))||1;
+const G=1.5,HH=1.15,BW=.05;
+let data=shelterData,zoom=1,zt=1,yaw=-.55,pit=.6,w=0,h=0,sel=null,hov=null,drag=null,boxes=[],on=false,auto=true,raf=0,dpr=1,mx=0,my=0;
+const pos=s=>[(s.lng-lng0)*.915/span*1.2,(s.lat-lat0)/span*1.2];
+function size(){dpr=Math.min(devicePixelRatio||1,2);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+function P(x,y,z){const c=Math.cos(yaw),s=Math.sin(yaw),X=x*c-z*s,Z=x*s+z*c,cp=Math.cos(pit),sp=Math.sin(pit),Y=y*cp+Z*sp,D=Z*cp-y*sp,k=1/(1+D*.1),S=Math.min(w,h)*.3*zoom;return[w/2+X*k*S,h*.64-Y*k*S,D]}
+const shade=(c,f)=>`rgb(${c.map(v=>Math.round(v*f)).join(',')})`;
+function inPoly(p,x,y){let r=false;for(let i=0,j=p.length-1;i<p.length;j=i++){if((p[i][1]>y)!==(p[j][1]>y)&&x<(p[j][0]-p[i][0])*(y-p[i][1])/(p[j][1]-p[i][1])+p[i][0])r=!r}return r}
+function draw(){
+ cx.clearRect(0,0,w,h);
+ cx.lineWidth=1;cx.strokeStyle='rgba(143,170,185,.16)';
+ for(let i=-G;i<=G+.01;i+=.5){let a=P(i,0,-G),b=P(i,0,G);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();a=P(-G,0,i);b=P(G,0,i);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()}
+ cx.fillStyle='#8faab9';cx.font='12px sans-serif';cx.textAlign='center';
+ [['北',0,G+.15],['東',G+.15,0],['南',0,-G-.15],['西',-G-.15,0]].forEach(([n,x,z])=>{const p=P(x,0,z);cx.fillText(n,p[0],p[1]+4)});
+ const ax=P(-G,0,-G),at=P(-G,HH,-G);cx.strokeStyle='rgba(143,170,185,.45)';cx.beginPath();cx.moveTo(ax[0],ax[1]);cx.lineTo(at[0],at[1]);cx.stroke();cx.textAlign='right';
+ [0,.5,1].forEach(f=>{const p=P(-G,HH*f,-G);cx.fillText(Math.round(maxCap*f)+' 人',p[0]-6,p[1]+4)});
+ const list=data.map(s=>{const[x,z]=pos(s);return{s,x,z,d:P(x,0,z)[2]}}).sort((a,b)=>b.d-a.d);boxes=[];
+ list.forEach(({s,x,z})=>{
+  const ht=Math.max(.04,s.capacity/maxCap*HH),base=s.weakFriendly?[84,210,220]:[243,166,110],act=sel===s.id||hov===s.id;
+  const b=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>P(x+i*BW,0,z+j*BW)),t=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>P(x+i*BW,ht,z+j*BW));
+  const sides=[0,1,2,3].map(i=>{const n=(i+1)%4;return{q:[b[i],b[n],t[n],t[i]],d:(b[i][2]+b[n][2])/2,f:[.5,.72,.58,.84][i]}}).sort((p,q)=>q.d-p.d),polys=[];
+  sides.forEach(o=>{cx.beginPath();o.q.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();cx.fillStyle=shade(base,o.f*(act?1.25:1));cx.fill();polys.push(o.q)});
+  cx.beginPath();t.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();cx.fillStyle=shade(base,act?1.15:1);cx.fill();
+  if(sel===s.id){cx.strokeStyle='#fff';cx.lineWidth=2;cx.stroke();cx.lineWidth=1}polys.push(t);boxes.push({s,polys})});
+ if(!data.length){cx.fillStyle='#9ab7c8';cx.textAlign='center';cx.font='14px sans-serif';cx.fillText('找不到符合條件的避難所',w/2,h/2)}
+}
+function showTip(s,x,y){if(!s){tip.classList.remove('on');return}tip.innerHTML=`<b>${escapeHTML(s.name)}</b>${escapeHTML(s.town)} ${escapeHTML(s.village)}<br>預計收容 ${escapeHTML(s.capacity)} 人${s.weakFriendly?' · 適合避難弱者':''}`;tip.style.left=Math.min(Math.max(x+14,8),w-250)+'px';tip.style.top=Math.max(y-64,8)+'px';tip.classList.add('on')}
+function pick(x,y){for(let i=boxes.length-1;i>=0;i--)if(boxes[i].polys.some(p=>inPoly(p,x,y)))return boxes[i].s;return null}
+const ZMIN=.6,ZMAX=3;function setZ(v){zt=Math.min(ZMAX,Math.max(ZMIN,v));$('#zIn').disabled=zt>=ZMAX-.001;$('#zOut').disabled=zt<=ZMIN+.001}
+function loop(){if(!on)return;zoom=still?zt:zoom+(zt-zoom)*.2;if(auto&&!still&&!drag)yaw+=.0022;draw();raf=requestAnimationFrame(loop)}
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,m:false};auto=false;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)drag.m=true;yaw+=dx*.008;if(e.pointerType!=='touch')pit=Math.min(1.35,Math.max(.15,pit+dy*.006));drag.x=e.clientX;drag.y=e.clientY;showTip(null);return}
+ const s=pick(x,y);hov=s?s.id:null;cv.style.cursor=s?'pointer':'grab';showTip(s||(sel&&data.find(d=>d.id===sel)),x,y)});
+cv.addEventListener('pointerup',e=>{const r=cv.getBoundingClientRect();if(drag&&!drag.m){const s=pick(e.clientX-r.left,e.clientY-r.top);sel=s&&s.id!==sel?s.id:null;showTip(s,e.clientX-r.left,e.clientY-r.top)}drag=null;cv.style.cursor='grab'});
+cv.addEventListener('pointercancel',()=>drag=null);cv.addEventListener('pointerleave',()=>{hov=null;if(!sel)showTip(null)});
+function show(v){on=v;lay.classList.toggle('is3d',v);$('#vMap').classList.toggle('on',!v);$('#v3d').classList.toggle('on',v);$('#vMap').setAttribute('aria-pressed',!v);$('#v3d').setAttribute('aria-pressed',v);
+ if(v){size();cancelAnimationFrame(raf);loop()}else{cancelAnimationFrame(raf);showTip(null);requestAnimationFrame(()=>shelterMap.invalidateSize())}}
+$('#zIn').onclick=()=>setZ(zt*1.35);$('#zOut').onclick=()=>setZ(zt/1.35);$('#zReset').onclick=()=>setZ(1);
+cv.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='='){setZ(zt*1.35);e.preventDefault()}else if(e.key==='-'||e.key==='_'){setZ(zt/1.35);e.preventDefault()}else if(e.key==='0'){setZ(1);e.preventDefault()}});
+$('#vMap').onclick=()=>show(false);$('#v3d').onclick=()=>show(true);
+addEventListener('resize',()=>{if(on)size()});
+return{get active(){return on},set(d){data=d;if(sel&&!d.some(s=>s.id===sel))sel=null;if(on)draw()},select(id){sel=id;auto=false;const s=data.find(d=>d.id===id);if(s){const[x,z]=pos(s),p=P(x,Math.max(.04,s.capacity/maxCap*HH),z);showTip(s,p[0],p[1])}}}
+})();
+s3d.set(shelterData);
+
+/* tech, flow, banner */
+const ico=d=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${d}</svg>`;
+$('#features').innerHTML=[['<circle cx="9" cy="36" r="5"/><circle cx="24" cy="10" r="5"/><circle cx="39" cy="32" r="5"/><path d="M12 32l9-18M27 14l10 14M14 36l20-3"/>','圖與路徑搜尋','Graph、BFS、Dijkstra、Yen\'s，掌握可達性與撤離路線。'],['<circle cx="24" cy="9" r="5"/><circle cx="12" cy="25" r="5"/><circle cx="36" cy="25" r="5"/><circle cx="24" cy="40" r="4"/><path d="M21 13l-6 8M27 13l6 8M15 29l7 8"/>','樹與優先佇列','Heap、AVL、Leftist Tree，維持動態的撤離與救護順序。'],['<path d="M7 15l17-9 17 9v19L24 43 7 34zM7 15l17 9 17-9M24 24v19"/>','資源最佳化','Max Flow、背包、VRP，在容量與載重限制下分配資源。'],['<rect x="5" y="7" width="13" height="10"/><rect x="30" y="19" width="13" height="10"/><rect x="5" y="31" width="13" height="10"/><path d="M18 12h8l4 10M18 36h8l4-10"/>','排程與連接','DAG、拓撲排序、MST，安排搶修順序與臨時連接。']].map((f,i)=>`<div class="feature rv" style="--d:${i*.1}s">${ico(f[0])}<h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
+$('#marq').textContent='GRAPH · DIJKSTRA · HEAP · AVL TREE · MAX FLOW · KNAPSACK · VRP · TOPOLOGICAL SORT · MST · '.repeat(4);
+$('#flowline').innerHTML=[['災情回報','更新道路與設施狀態'],['可達分析','找出孤立聚落與可行路線'],['需求排序','依危險、弱勢與等待時間'],['資源調度','分配避難所、車輛與物資'],['搶修復原','依任務依賴恢復連接']].map((f,i)=>`<div class="fstep"><b>${pad(i+1)}</b><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+
+
+/* globe */
+const cv=$('#globe'),cx=cv.getContext('2d'),pts=[...Array(150)].map((_,i)=>{const y=1-i/149*2,r=Math.sqrt(1-y*y),a=i*2.39996;return[Math.cos(a)*r,y,Math.sin(a)*r]}),links=[];
+pts.forEach((p,i)=>pts.forEach((q,j)=>{if(j>i&&Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])<.36)links.push([i,j])}));
+let ang=.6,vel=.0025,gx=null,seen=false;
+function globe(){const c=Math.cos(ang),s=Math.sin(ang),P=pts.map(([x,y,z])=>{const X=x*c-z*s,Z=x*s+z*c,Y=y*.94-Z*.34,Z2=y*.34+Z*.94;return[560+X*470,560+Y*470,Z2]});cx.clearRect(0,0,1120,1120);
+cx.lineWidth=2;links.forEach(([i,j])=>{cx.strokeStyle=`rgba(8,127,152,${.07+(P[i][2]+1)*.19})`;cx.beginPath();cx.moveTo(P[i][0],P[i][1]);cx.lineTo(P[j][0],P[j][1]);cx.stroke()});
+P.forEach((p,i)=>{cx.fillStyle=i%17?`rgba(10,36,54,${.2+(p[2]+1)*.4})`:`rgba(232,121,60,${.35+(p[2]+1)*.32})`;cx.beginPath();cx.arc(p[0],p[1],(i%17?3:9)+(p[2]+1)*3,0,7);cx.fill()})}
+function spin(){if(seen&&!still){if(gx===null){ang+=vel;vel+=(.0025-vel)*.03}globe()}requestAnimationFrame(spin)}
+cv.style.touchAction='pan-y';cv.style.cursor='grab';cv.onpointerdown=e=>{gx=e.clientX;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(gx!==null){vel=(e.clientX-gx)*.006;ang+=vel;gx=e.clientX;globe()}};cv.onpointerup=cv.onpointercancel=()=>gx=null;
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
+
+/* banner: wireframe terrain */
+const bc=$('#contour'),bx=bc.getContext('2d'),NX=46,NZ=32;let bw=0,bh=0,bseen=false,bt=0;
+const peaks=[[-.55,-.2,.95,.34],[.1,.15,1.15,.28],[.65,-.35,.8,.3],[-.1,-.7,.55,.4],[.5,.6,.6,.36],[-.7,.55,.5,.3]];
+const TH=[...Array(NZ+1)].map((_,j)=>[...Array(NX+1)].map((_,i)=>{const u=i/NX*2-1,v=j/NZ*2-1;let y=Math.sin(u*7+v*3)*.025+Math.cos(v*9-u*2)*.02;peaks.forEach(([px,pz,ph,pw])=>y+=ph*.55*Math.exp(-((u-px)**2+(v-pz)**2)/(pw*pw*.5)));return y}));
+function bsize(){const d=Math.min(devicePixelRatio||1,2);bw=bc.offsetWidth;bh=bc.offsetHeight;bc.width=bw*d;bc.height=bh*d;bx.setTransform(d,0,0,d,0,0);terrain()}
+function terrain(){bx.clearRect(0,0,bw,bh);const yw=.35+Math.sin(bt*.00018)*.35,c=Math.cos(yw),s=Math.sin(yw),pt=.62,cp=Math.cos(pt),sp=Math.sin(pt),S=Math.max(bw*.46,bh*.55);
+ const pr=(i,j)=>{const x=(i/NX*2-1)*1.5,z=(j/NZ*2-1),y=TH[j][i]*1.1,X=x*c-z*s,Z=x*s+z*c,Y=y*cp+Z*sp,D=Z*cp-y*sp,k=1/(1+D*.1);return[bw/2+X*k*S,bh*.62-Y*k*S,D,TH[j][i]]};
+ const G=[...Array(NZ+1)].map((_,j)=>[...Array(NX+1)].map((_,i)=>pr(i,j)));bx.lineWidth=1;
+ const seg=(a,b)=>{const hgt=Math.min(1,(a[3]+b[3])/1.1),al=Math.max(.04,.3-((a[2]+b[2])/2+1)*.07)+hgt*.2;bx.strokeStyle=`rgba(${Math.round(84+hgt*140)},${Math.round(210+hgt*30)},${Math.round(220+hgt*30)},${Math.min(.5,al)})`;bx.beginPath();bx.moveTo(a[0],a[1]);bx.lineTo(b[0],b[1]);bx.stroke()};
+ for(let j=0;j<=NZ;j++)for(let i=0;i<NX;i++)seg(G[j][i],G[j][i+1]);for(let i=0;i<=NX;i++)for(let j=0;j<NZ;j++)seg(G[j][i],G[j+1][i])}
+function bloop(t){if(bseen&&!still){bt=t;terrain()}requestAnimationFrame(bloop)}
+bsize();addEventListener('resize',bsize);new IntersectionObserver(e=>{bseen=e[0].isIntersecting;if(bseen)terrain()}).observe($('#banner'));if(!still)requestAnimationFrame(bloop);
+
+/* reveal and counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count,t0=performance.now();(function f(t){const p=still?1:clamp((t-t0)/1600),v=Math.round(end*(1-(1-p)**3));el.textContent=(el.dataset.pad?pad(v):v.toLocaleString('en-US'))+(el.dataset.suffix||'');if(p<1)requestAnimationFrame(f)})(t0)})}),{threshold:.12});
+
+/* scroll */
+let lastY=0;
+function onScroll(){const y=scrollY,h=$('#header');h.classList.toggle('solid',y>40);
+const inStory=$('#story').getBoundingClientRect(),dark=inStory.top<=72&&inStory.bottom>0;
+if(!h.classList.contains('open'))h.classList.toggle('hide',dark||(y>lastY+4&&y>innerHeight)?true:(y<lastY-4||y<innerHeight?false:h.classList.contains('hide')));lastY=y;
+$('#top').classList.toggle('show',y>innerHeight&&!(inStory.top<=72&&inStory.bottom>innerHeight*.9));storyScroll();
+const f=$('#flowline').getBoundingClientRect(),p=clamp((innerHeight*.85-f.top)/(innerHeight*.5));$('#flowline').style.setProperty('--p',p);$$('.fstep').forEach((s,i)=>s.classList.toggle('lit',p>=i/4.4+.02));
+const b=$('#banner').getBoundingClientRect();if(!still)$('#contour').style.transform=`translateY(${clamp((innerHeight-b.top)/(innerHeight+b.height))*14-7}%)`}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{onScroll();rail()});
+$('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+renderCards(-1);solve();globe();initShelterMap();
+$$('.rv').forEach(e=>io.observe(e));
+go(0);$$('.slide')[0].classList.remove('on');onScroll();
+(function load(){let t0=null;const dur=still?1:1500;function f(t){t0??=t;const p=clamp((t-t0)/dur),v=Math.round(p*100);$('#loadNum').firstChild.textContent=v;$('#loadBar').style.width=v+'%';if(p<1)return requestAnimationFrame(f);$('#loader').classList.add('done');document.body.classList.remove('lock');$$('.slide')[0].classList.add('on');last=performance.now();requestAnimationFrame(tick);requestAnimationFrame(spin);sync()}requestAnimationFrame(f)})();
+</script>
+<noscript><style>#loader{display:none}body{overflow:auto}</style><p style="padding:100px 24px">此網頁需要啟用 JavaScript。</p></noscript>
+</body></html>
