@@ -730,33 +730,30 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
 <!-- Leaflet 地圖程式 -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-/* ================================================================
-   圖片設定區：把照片網址貼在下面的引號裡即可（留空＝使用原本的圖樣）
+/* 圖片設定區：把照片網址貼在下面的引號裡即可（留空＝使用原本的圖樣）
    網址可以是網路連結（https://...）或同資料夾的檔案（例如 images/1-1.jpg）
-   建議尺寸：模組橫幅 1920×700 以上、橫向；選單圖片 800×500 以上
-   ================================================================ */
+   建議尺寸：模組橫幅 1920×700 以上、橫向；選單圖片 800×500 以上 */
 const PHOTOS={
   /* ① 模組頁最上方的橫幅背景（15 個模組各一張） */
   hero:{
-    '1-1':'',   // 災情資料建檔：例如 緊急通報中心、值勤人員、電腦螢幕
-    '1-2':'',   // 災害分級：例如 淹水街道、災後現場
-    '1-3':'',   // 通報彙整：例如 指揮中心大螢幕
-    '2-1':'',   // 位置查詢：例如 空拍地圖、衛星地圖
-    '2-2':'',   // 狀態更新：例如 氣象雲圖、監測儀表板
-    '2-3':'',   // 進度追蹤：例如 應變會議、白板任務
-    '3-1':'',   // 路網建模：例如 山區公路、空拍道路
-    '3-2':'',   // 路線計算：例如 道路導航、車流
-    '3-3':'',   // 備援路線：例如 岔路、替代道路
-    '4-1':'',   // 避難所：例如 避難所內部、收容空間
-    '4-2':'',   // 救護調度：例如 救護車、急診
-    '4-3':'',   // 撤離優先：例如 撤離民眾、接駁車
-    '5-1':'',   // 物資庫存：例如 物資倉庫、堆疊箱子
-    '5-2':'',   // 載運配送：例如 運輸卡車、物資裝載
-    '5-3':''    // 搶修排程：例如 搶修工程、電力搶修
+    '1-1':'https://static.ctwant.com/images/cover/32/448532/md-9826bda41cb82eb01201051c8e86aa88.jpg',   // 災情資料建檔：例如 緊急通報中心、值勤人員、電腦螢幕
+    '1-2':'https://imgcdn.cna.com.tw/www/WebPhotos/800/20250926/1707x768_wmkn_0_C20250926000197.jpg',   // 災害分級：例如 淹水街道、災後現場
+    '1-3':'https://img.continuityinsights.com/mindful/groupc-media/workspaces/default/imported/continuityinsights.com/wp-content/uploads/2026/10/AdobeStock_2014881215.jpeg?auto=format%2Ccompress&dpr=2&fit=max&q=70&w=700',   // 通報彙整：例如 指揮中心大螢幕
+    '2-1':'https://cdn.cssauthor.com/wp-content/uploads/2024/10/Wireshark.jpg?strip=all',   // 位置查詢：例如 空拍地圖、衛星地圖
+    '2-2':'https://cdn.ttv.com.tw/manasystem/FileData/News/f001a243-11bf-41d2-bacc-0962af0dd098.jpg',   // 狀態更新：例如 氣象雲圖、監測儀表板
+    '2-3':'https://taiwaninstant.com/wp-content/uploads/2025/11/17629483222691223955261200462484.jpg?w=1024',   // 進度追蹤：例如 應變會議、白板任務
+    '3-1':'https://i.ytimg.com/vi/c9xGtJkFW5M/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGEwgWihlMA8=&rs=AOn4CLC5iwZq9RNzci3SEFVzwW55K6ajGg',   // 路網建模：例如 山區公路、空拍道路
+    '3-2':'https://anadea.info/blog/develop-an-app-like-uber/route_map_in_uber_like_app_hub29b8a9b9395ccb2b5098a2277da36bb_203320_828x0_resize_q75_h2_lanczos.webp',   // 路線計算：例如 道路導航、車流
+    '3-3':'https://i.pinimg.com/1200x/4b/d3/80/4bd3800fd8f3044df958c18a193fc13e.jpg',   // 備援路線：例如 岔路、替代道路
+    '4-1':'https://www.kanaloco.jp/sites/default/files/2023-03/%E9%81%BF%E9%9B%A3%E6%89%80%E3%81%AE%E7%8A%B6%E6%B3%81.jpg',   // 避難所：例如 避難所內部、收容空間
+    '4-2':'https://focusnews.com.tw/wp-content/uploads/2025/10/%E4%BA%BA%E5%93%A1%E5%8F%97%E5%9B%B0%E6%95%91%E5%87%BA%E6%95%91%E8%AD%B7%E6%83%85%E5%A2%83%E6%BC%94%E7%B7%B4_0-800x600.jpg',   // 救護調度：例如 救護車、急診
+    '4-3':'https://www.tcnews.com.tw/images/news/2024/Apr/20/4%20(5).jpg',   // 撤離優先：例如 撤離民眾、接駁車
+    '5-1':'https://images.wsj.net/im-869761?width=700&height=466',   // 物資庫存：例如 物資倉庫、堆疊箱子
+    '5-2':'https://images.wsj.net/im-869761?width=700&height=466',   // 載運配送：例如 運輸卡車、物資裝載
+    '5-3':'https://eyeing-hualien.tw/wp-content/uploads/2025/11/20251118Emergency-repair-project07.jpg'    // 搶修排程：例如 搶修工程、電力搶修
   },
-  /* ② 上方導覽選單展開後，右側的圖片卡（5 個面向各一張，依序為：
-        通報彙整、災害監控、路網撤離、人員救援、物資設施） */
-  menu:['','','','',''],
+  /* ② 上方導覽選單展開後，右側的圖片卡（5 個面向各一張，依序為：通報彙整、災害監控、路網撤離、人員救援、物資設施） */
+  menu:['https://img.news.ebc.net.tw/EbcNews/news/2025/09/26/1758913782_72111.jpg','https://media.zenfs.com/ko/mypeople.tw/492f79e2734cd59b44026be88773d6e6','https://storage.ctinews.com/compression/files/default/cut-1759037486-WBSERcg.jpg','https://cdn2.ettoday.net/images/8429/8429414.jpg','https://static.ctwant.com/images/cover/32/448532/md-9826bda41cb82eb01201051c8e86aa88.jpg'],
   /* ③ 橫幅上的黑色遮罩濃度（0＝完全看到照片、1＝全黑）；字看不清楚就調高 */
   heroShade:.62
 };
