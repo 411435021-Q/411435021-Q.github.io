@@ -588,7 +588,7 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
 :root{--g0:#54d2dc;--g1:#b794f6;--g2:#f4d35e;--g3:#f3a66e;--g4:#72cda8}
 .cc-lab{font-size:14px;font-weight:800;margin-bottom:8px;color:#dcebf1}.cc-lab small{font-weight:500;color:#8faab9;margin-left:8px}
 .cc-groups{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px}.cc-groups span{font-size:12.5px;font-weight:800;color:var(--c);border-bottom:3px solid var(--c);padding-bottom:3px;text-align:center}
-.cc-pipe{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px;margin-bottom:18px}
+.cc-pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:18px}
 .pc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:9px;background:#0f2f44;border:1px solid #244b60;border-top:4px solid var(--c);color:#bfd5df;cursor:pointer;transition:transform .2s,background .2s;min-width:0}
 .pc b{font-size:14px;color:var(--c)}.pc span{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.pc:hover{transform:translateY(-2px);background:#15405a}
 .pc.lit{animation:pcLit 1.6s both}@keyframes pcLit{0%{background:#0f2f44}12%{background:var(--c);color:#05141f;transform:scale(1.1)}100%{background:#15405a}}
@@ -640,6 +640,18 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
 .mhero.has-photo{background:linear-gradient(105deg,rgba(6,27,41,calc(var(--shade,.62) + .22)) 0%,rgba(6,27,41,var(--shade,.62)) 55%,rgba(6,27,41,calc(var(--shade,.62) - .2)) 100%),var(--hero-img) center/cover no-repeat,#061b29}
 .mhero.has-photo::before{opacity:.05}.mhero.has-photo::after,.mhero.has-photo .mhero-network{display:none}
 .mhero.has-photo h2,.mhero.has-photo p{text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.prob-block{scroll-margin-top:84px}
+.pdemo .demo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:14px;padding:14px}
+.pdemo .stage,.pdemo .side{min-width:0}.pdemo .side{display:flex;flex-direction:column;gap:10px}
+.pdemo .btns{display:grid;grid-template-columns:1fr 1fr;gap:7px}.pdemo .btns button{margin:0;padding:9px 6px;font-size:12.5px}
+.pdemo .dout{padding:10px 12px;line-height:1.65;background:#0a2436;border-radius:8px;font-size:13px}
+.pdemo .mapscroll svg{width:100%!important;min-width:0!important;height:auto}
+.pdemo #rdList{grid-template-columns:1fr 1fr!important;margin:0!important}
+.pdemo #bkList,.pdemo #shList{margin:0!important;gap:6px!important;font-size:12px}
+.mrow{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;align-items:center;padding:9px 0;border-bottom:1px solid #244b60}
+.mrow b{font-size:13px}.mrow .bar{height:10px;background:#0a2436;border-radius:6px;overflow:hidden}.mrow .bar i{display:block;height:100%;border-radius:6px;transition:width .4s}
+.mrow small{grid-column:2;color:#9ab7c8;font-size:12px}
+@media(max-width:900px){.pdemo .demo{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -719,13 +731,16 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
 </section>
 
 <!-- ==================== 新增最前方區塊：三、核心演算法問題一 & 問題二 ==================== -->
+
+<section id="story" aria-label="五大決策面向"><div class="pin"><div id="words"></div><div class="scene"><div class="stack" id="stack"></div></div><div id="steps"></div><div class="dots" id="dots"></div></div></section>
+
 <section id="core-problems" class="wrap">
   <div class="sechead rv">
     <div>
       <div class="kicker">02 · CORE ALGORITHMIC PROBLEMS</div>
-      <h2>災情階層彙整與受阻孤島偵測</h2>
+      <h2>五大核心問題與互動模擬</h2>
     </div>
-    <p>針對花蓮多層級行政通報與複合型災害分布，設計兩大核心資料結構互動模型，可即時操作並觀察演算法運作。</p>
+    <p>針對花蓮複合型災害，整理出五個核心問題，每題皆配有資料結構與演算法說明，並可即時操作互動模擬。</p>
   </div>
 
   <!-- ========== 問題一：災情通報與彙整缺乏層級 ========== -->
@@ -781,7 +796,7 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
   </article>
 
   <!-- ========== 問題二：災害狀態難以掌握 ========== -->
-  <article class="prob-block rv" id="prob2" style="margin-bottom:0">
+  <article class="prob-block rv" id="prob2">
     <div class="prob-top">
       <div>
         <span class="prob-badge">PROBLEM 02 · SPARSE MATRIX & DISJOINT SET</span>
@@ -846,29 +861,20 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
   </article>
 </section>
 
-<section id="story" aria-label="五大決策面向"><div class="pin"><div id="words"></div><div class="scene"><div class="stack" id="stack"></div></div><div id="steps"></div><div class="dots" id="dots"></div></div></section>
-
-<section id="modules" class="wrap">
-<div class="sechead rv"><div><div class="kicker">OPERATION MODULES</div><h2>十五大應變模組</h2></div><p>拖曳、滑動或使用箭頭瀏覽。點選任一模組，查看背景、解決方案、名詞解釋與互動示範。</p></div>
-<div class="tabs rv" id="tabs"></div>
-<div class="track" id="track"></div>
-<div class="slidectl"><span id="mNum">01</span><div class="rail"><i id="mRail"></i></div><span id="mTotal">15</span><button class="arrowbtn" id="mPrev" aria-label="上一個模組">←</button><button class="arrowbtn" id="mNext" aria-label="下一個模組">→</button></div>
-</section>
-
 <section id="command" class="wrap">
-<div class="sechead rv"><div><div class="kicker">COMMAND & CONTROL</div><h2>應變指揮中心</h2></div><p>1-1 到 5-3 十五個模組不是各自獨立：它們讀寫同一份災情資料，最終都在這裡呈現。<br><span class="dtag sim">模擬情境</span></p></div>
-<p class="datanote rv"><b>示意資料：</b>本區所有通報、傷患、物資與路況皆為系統模擬，用來展示 15 個模組如何連動做出應變決策，並非即時災害資訊。</p>
-<div class="cc-pipe-wrap rv"><div class="cc-lab">連動流程 <small>處理一筆通報時，依序觸發 15 個模組（點選任一格可查看該模組說明）</small></div><div class="cc-groups"><span style="--c:var(--g0)">通報彙整</span><span style="--c:var(--g1)">災害監控</span><span style="--c:var(--g2)">路網撤離</span><span style="--c:var(--g3)">人員救援</span><span style="--c:var(--g4)">物資設施</span></div><div class="cc-pipe" id="ccPipe"></div></div>
+<div class="sechead rv"><div><div class="kicker">COMMAND & CONTROL</div><h2>應變指揮中心</h2></div><p>五大問題不是各自獨立：它們讀寫同一份災情資料，最終都在這裡呈現。<br><span class="dtag sim">模擬情境</span></p></div>
+<p class="datanote rv"><b>示意資料：</b>本區所有通報、傷患、物資與路況皆為系統模擬，用來展示五大問題如何連動做出應變決策，並非即時災害資訊。</p>
+<div class="cc-pipe-wrap rv"><div class="cc-lab">連動流程 <small>處理一筆通報時，依序觸發五大問題（點選任一格可前往該問題）</small></div><div class="cc-groups"><span style="--c:var(--g0)">通報彙整</span><span style="--c:var(--g1)">災害監控</span><span style="--c:var(--g2)">路網撤離</span><span style="--c:var(--g3)">人員救援</span><span style="--c:var(--g4)">物資設施</span></div><div class="cc-pipe" id="ccPipe"></div></div>
 <div class="cc-kpi rv" id="ccKpi"></div>
-<div class="cc-ctrl rv"><button type="button" id="ccProcBtn" onclick="ccAdd();ccProc()">⚡ 新增並處理一筆通報</button><button type="button" id="ccAutoBtn" class="secondary" onclick="ccAuto()">▶ 自動演練</button><button type="button" class="secondary" id="randomHit">模擬突發災情（道路中斷）</button><button type="button" class="secondary" id="resetNet">重設情境</button><span id="demooutput" aria-live="polite">按「新增並處理一筆通報」，觀察上方流程列由 1-1 一路亮到 5-3。</span></div>
+<div class="cc-ctrl rv"><button type="button" id="ccProcBtn" onclick="ccAdd();ccProc()">⚡ 新增並處理一筆通報</button><button type="button" id="ccAutoBtn" class="secondary" onclick="ccAuto()">▶ 自動演練</button><button type="button" class="secondary" id="randomHit">模擬突發災情（道路中斷）</button><button type="button" class="secondary" id="resetNet">重設情境</button><span id="demooutput" aria-live="polite">按「新增並處理一筆通報」，觀察上方流程列由問題一一路亮到問題五。</span></div>
 <div class="cc-main">
-<div class="box cc-map rv"><h3>共用路網與災情地圖<small>所有模組共用同一份資料</small></h3><div class="cc-layers"><span>疊圖</span><span id="ccLayers" class="cc-lyr"></span></div>
+<div class="box cc-map rv"><h3>共用路網與災情地圖<small>所有問題共用同一份資料</small></h3><div class="cc-layers"><span>疊圖</span><span id="ccLayers" class="cc-lyr"></span></div>
 <div class="mapscroll"><svg id="net" viewBox="0 0 720 420" aria-label="整合式指揮中心地圖"></svg></div>
 <div class="legendrow"><span><i style="background:var(--cyan)"></i>建議路線</span><span><i style="background:var(--orange)"></i>受限（時間 ×2.5）</span><span><i style="background:var(--red)"></i>中斷（點選路段切換）</span><span><i style="background:#527389"></i>正常</span></div>
 <div class="chips" style="margin:10px 0 0;font-size:11.5px;color:#9ab7c8">狀態圈：<span style="color:#f4d35e">● 待確認</span><span style="color:#e66b72">● 發生中</span><span style="color:#f3a66e">● 持續影響</span><span style="color:#72cda8">● 已解除</span></div></div>
 <div class="box cc-side rv" style="--d:.1s"><div class="cc-tabs" id="ccTabs" role="tablist"></div><div id="ccPanes"></div></div>
 </div>
-<div class="box cc-feed rv"><h3>跨模組事件流<small><span class="dtag sim">模擬情境</span></small></h3><div id="log"></div></div>
+<div class="box cc-feed rv"><h3>跨問題事件流<small><span class="dtag sim">模擬情境</span></small></h3><div id="log"></div></div>
 <div id="ccStash" hidden><div class="chips" id="origins"><span>出發聚落</span></div><div id="result" aria-live="polite"></div></div>
 <div class="shelter-panel rv">
   <div class="shelter-heading">
@@ -907,7 +913,7 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
 
 <section id="tech" class="wrap"><div class="tech">
 <div class="rv"><canvas id="globe" width="1120" height="1120" role="img" aria-label="旋轉的節點網路球體"></canvas></div>
-<div><div class="sechead rv"><div><div class="kicker">CORE TECHNOLOGY</div><h2>資料結構<br>與演算法</h2></div><p>以十五個模組串接路網、人員、物資與設施，讓每一項建議都能說明依據。</p></div><div class="features" id="features"></div></div>
+<div><div class="sechead rv"><div><div class="kicker">CORE TECHNOLOGY</div><h2>資料結構<br>與演算法</h2></div><p>以五大問題串接路網、人員、物資與設施，讓每一項建議都能說明依據。</p></div><div class="features" id="features"></div></div>
 </div></section>
 
 <section id="process" class="wrap" style="background:#fff">
@@ -920,9 +926,6 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
 <footer><div class="fcols" id="foot"></div><div class="fine">本專案之路網、人數、車輛與風險值等模擬輸入資料，均為依花蓮防災背景設定的模擬假設，並非實際即時災害資訊或救援決策工具。</div></footer>
 <button id="top" aria-label="回到頂端">TOP</button>
 
-<div id="sheet" role="dialog" aria-modal="true" aria-label="模組內容" tabindex="-1">
-<div class="sheetbar"><button id="close">← 返回</button><div><button type="button" id="simJump">▼ 模擬畫面</button><button class="arrowbtn" id="sPrev" aria-label="上一個模組">←</button><span id="sNum"></span><button class="arrowbtn" id="sNext" aria-label="下一個模組">→</button><button class="arrowbtn hidem" id="close2" aria-label="關閉">✕</button></div></div>
-<div id="moduleContent"></div></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -1381,7 +1384,7 @@ const modules=[
 {num:"2-1",title:"災害位置建檔與區域定位",group:"災害狀態與監控",background:"災害發生位置分散於不同區域，可能涉及多個行政區與受災據點。若缺乏統一的位置資料管理方式，難以快速掌握災害分布與各區域受影響情形。",problem:"如何建立災害位置資料，快速查詢各地災害發生位置與所屬區域？",solution:["使用 Graph 表示不同災害據點與區域之間的關聯。","以 Hash Table 管理災害編號、位置與所屬區域資料。","透過節點資訊查詢各區域的災害分布。","當新增災害位置時，同步更新相關位置索引。"],terms:[["Graph（圖）","由頂點與邊構成，用於表示地點及其關聯。"],["Vertex（頂點）","圖中代表地點或資料項目的節點。"],["Hash Table（雜湊表）","透過鍵值快速查找災害位置資料。"],["Adjacency List（鄰接串列）","記錄各節點相鄰關係的資料結構。"]],demo:"災害位置查詢模擬",interaction:"location"},
 {num:"2-2",title:"受災範圍與災害狀態更新",group:"災害狀態與監控",background:"災害發生後，影響範圍可能隨時間擴大或縮小，各地災害狀態也會持續變動。若未即時更新區域資訊，容易造成災情現況與實際狀態不一致。",problem:"如何持續更新各區域的受災範圍與災害狀態，並快速查詢目前各地的災情情形？",solution:["以 Hash Table 管理各區域的災害狀態與最新更新時間。","將災害狀態區分為待確認、發生中、持續影響與已解除等狀態。","使用 Queue 管理待更新的災害資料。","透過狀態異動紀錄比較各區域的最新情況。"],terms:[["State（狀態）","描述資料目前所處的情況。"],["Hash Table（雜湊表）","利用鍵值快速查找與更新區域資料。"],["Queue（佇列）","依照資料進入順序安排更新處理。"],["Timestamp（時間戳記）","記錄資料建立或更新的時間。"]],demo:"區域災害狀態更新模擬",interaction:"status"},
 {num:"2-3",title:"應變進度追蹤與狀態總覽",group:"災害狀態與監控",background:"災害應變期間，不同區域可能同時進行通報、救援、物資配送與設施修復等工作。各項任務的處理進度不一，若缺乏統一的追蹤方式，難以掌握整體應變情形。",problem:"如何記錄各區域的應變處理進度，並整合不同任務的狀態，形成清楚的整體進度總覽？",solution:["以 Hash Table 管理各項應變任務的編號、負責區域與目前狀態。","使用 Queue 管理尚待處理的任務，掌握任務處理順序。","透過狀態更新紀錄追蹤任務從待處理、處理中到已完成的變化。","彙整各區域任務數量與完成狀態，形成整體應變進度總覽。"],terms:[["Task Management（任務管理）","管理任務內容、負責單位與執行狀態。"],["Hash Table（雜湊表）","透過任務編號快速查找任務紀錄。"],["Queue（佇列）","依先進先出原則管理待處理任務。"],["Status Tracking（狀態追蹤）","持續記錄並更新任務的處理狀態。"]],demo:"應變進度追蹤模擬",interaction:"progress"},
-{num:"3-1",title:"路網建模與即時狀態更新",group:"路網與撤離",background:"災害發生時，道路可能因坍方、淹水、橋梁封閉或局部受損而改變通行狀態。若仍使用固定路網，系統可能規劃出無法實際通行的路線。",problem:"道路狀態持續變動，如何快速更新路網資訊，讓其他模組能使用最新的道路狀態？",solution:["使用 Graph 表示路口、聚落、避難所等節點及其道路連接。","以鄰接串列儲存路網，適合道路連接較少的稀疏圖。","道路資料包含長度、狀態、通行時間、風險值與載重上限。","使用 Hash Table 對道路編號快速查找與更新狀態；不可通行路段在路徑搜尋時略過。"],terms:[["Graph（圖）","由頂點與邊構成，用於表示地點及道路連接。"],["Adjacency List（鄰接串列）","每個頂點記錄與其相鄰的頂點，適合稀疏圖。"],["Hash Table（雜湊表）","透過鍵值快速查找道路資料，平均查詢時間 O(1)。"],["Edge（邊）","圖中連接兩個頂點的道路或關係。"]],demo:"道路狀態模擬",interaction:"road"},
+{num:"3-1",title:"路網建模與即時狀態更新",group:"路網與撤離",background:"災害發生時，道路可能因坍方、淹水、橋梁封閉或局部受損而改變通行狀態。若仍使用固定路網，系統可能規劃出無法實際通行的路線。",problem:"道路狀態持續變動，如何快速更新路網資訊，讓其他功能能使用最新的道路狀態？",solution:["使用 Graph 表示路口、聚落、避難所等節點及其道路連接。","以鄰接串列儲存路網，適合道路連接較少的稀疏圖。","道路資料包含長度、狀態、通行時間、風險值與載重上限。","使用 Hash Table 對道路編號快速查找與更新狀態；不可通行路段在路徑搜尋時略過。"],terms:[["Graph（圖）","由頂點與邊構成，用於表示地點及道路連接。"],["Adjacency List（鄰接串列）","每個頂點記錄與其相鄰的頂點，適合稀疏圖。"],["Hash Table（雜湊表）","透過鍵值快速查找道路資料，平均查詢時間 O(1)。"],["Edge（邊）","圖中連接兩個頂點的道路或關係。"]],demo:"道路狀態模擬",interaction:"road"},
 {num:"3-2",title:"最佳撤離路線計算",group:"路網與撤離",background:"道路中斷後，需要先確認各聚落是否仍可抵達安全地點，再計算可行的最佳撤離路線。若直接對所有地點計算路徑，可能增加不必要的運算。",problem:"如何辨識無法到達的聚落，並在可達區域內找出時間與風險兼顧的撤離路線？",solution:["先以 BFS 或 DFS 判斷可達性，找出孤立節點。","將路線權重設為時間與風險的加權組合。","使用 Dijkstra 搭配最小堆積計算最短路徑。","多避難所情境可使用多源 Dijkstra；聚落前往避難所時，若道路有方向性需考慮反向圖。"],terms:[["BFS（廣度優先搜尋）","由近到遠逐層走訪圖中的頂點，常用於無權重圖的最短步數。"],["DFS（深度優先搜尋）","沿路深入走訪，直到無法繼續再回溯。"],["Dijkstra","在非負權重圖中找出起點至其他頂點的最短路徑。"],["Min-Heap（最小堆積）","快速取得目前權重最小的元素，支援路徑搜尋。"]],demo:"路線計算模擬",interaction:"route"},
 {num:"3-3",title:"備援路線與風險評估",group:"路網與撤離",background:"單一撤離路線可能因二次災害而失效；道路無法通行時，部分居民也可能需要以徒步方式前往安全點。",problem:"如何產生多條可替代路線，降低路線重疊造成的共同失效風險，並在必要時規劃徒步路徑？",solution:["使用 Yen's K 最短路徑演算法產生多條候選路線。","評估路線間重疊程度，選擇較具獨立性的備援路線。","徒步區域以網格表示障礙與風險；無權重網格使用 BFS，有代價時使用 Dijkstra 或 A*。","現場回報障礙更新後，重新搜尋徒步路線。"],terms:[["Yen's Algorithm","依序找出 K 條最短簡單路徑的演算法。"],["Simple Path（簡單路徑）","不重複經過同一頂點的路徑。"],["Grid（網格）","將局部地形切分為格子，逐格表示通行狀態。"],["A* Search","結合已累積路徑成本與啟發式估計，搜尋可能更有效率。"]],demo:"備援路線示意",interaction:"backup"},
 {num:"4-1",title:"避難所容量與人員分配",group:"人員與救援",background:"避難所的床位、空間與物資有限。若所有撤離人員都前往最近的避難所，可能造成部分避難所超載，其他避難所卻未充分使用。",problem:"如何在容量限制下分配撤離人員，降低超載並讓更多人有適當的安置位置？",solution:["以 Hash Table 儲存避難所容量、目前人數、位置及設施。","基本分配以貪婪法，優先安排至最近且尚有容量的避難所。","進階使用 Max Flow 模型，將聚落需求與避難所容量轉為流量限制。","若需同時考慮距離與最大安置人數，使用 Min-Cost Max-Flow。"],terms:[["Greedy（貪婪法）","每一步選擇當下看起來最有利的選項。"],["Max Flow（最大流）","求出網路中由源點到匯點可傳送的最大流量。"],["Min-Cost Max-Flow","在最大流量條件下，尋找總成本較低的流量配置。"],["Capacity（容量）","限制網路流量或設施可承載的最大數量。"]],demo:"避難所分配模擬",interaction:"shelter"},
@@ -1391,7 +1394,6 @@ const modules=[
 {num:"5-2",title:"物資載運與配送規劃",group:"物資與設施",background:"車輛載重有限，配送物資的重量、急迫性不同；道路可能限重、限行，且需安排多據點配送。",problem:"如何在載重限制下選擇物資，並規劃車輛配送順序與路線？",solution:["以 0/1 背包動態規劃處理不可分割物資。","可分割物資採分數背包，依價值重量比排序。","出貨流程以佇列及優先佇列安排。","多據點配送使用 VRP 思想與最近鄰居法，並可用 2-opt 改善路線。"],terms:[["0/1 Knapsack（0/1 背包）","每件物品只能選取或不選取，求容量限制下的最佳價值。"],["Fractional Knapsack（分數背包）","物品可分割，依價值與重量比排序選取。"],["VRP（車輛路徑問題）","規劃車輛服務多個據點的路線與配送。"],["2-opt","以交換路線中兩段連接方式改善路徑，常用於路線最佳化。"]],demo:"載運選擇模擬",interaction:"cargo"},
 {num:"5-3",title:"設施搶修排程與臨時連接",group:"物資與設施",background:"災害可能造成電力、通訊與道路等設施中斷，搶修隊伍、人力與機具有限。關鍵據點需要重新建立連接，修復任務也存在先後依賴。",problem:"如何安排搶修任務順序，並以較低成本建立臨時電力或通訊連接？",solution:["以 DAG 表示搶修任務間的依賴關係。","使用 Kahn 拓撲排序，再以優先佇列從可執行任務中選擇優先項目。","以 MST 規劃連接關鍵據點的最低成本網路。","使用 Kruskal、Prim 或 Sollin（Borůvka）演算法；關鍵節點可額外考慮備援連接。"],terms:[["DAG（有向無環圖）","方向性且不包含有向循環的圖，常表示任務依賴。"],["Topological Sort（拓撲排序）","依依賴關係排列任務，使前置任務先完成。"],["MST（最小生成樹）","連接所有頂點且不形成環的最低總權重生成樹。"],["Kruskal / Prim","兩種建構最小生成樹的演算法。"]],demo:"搶修順序模擬",interaction:"repair"}
 ];
-function getModuleIndex(num){return modules.findIndex(m => m.num === num);}
 function demoMarkup(type){switch(type){case"road":return`<div class="mapscroll"><svg id="rdNet" viewBox="0 0 720 420" style="width:100%;min-width:520px;display:block" aria-label="道路狀態模擬路網"></svg></div>
 <div class="legendrow"><span><i style="background:var(--orange)"></i>受限（時間 ×2.5）</span><span><i style="background:var(--red)"></i>中斷</span><span><i style="background:#527389"></i>正常</span></div>
 <div id="rdList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px"></div>
@@ -1410,25 +1412,26 @@ let k=5*(seed%3+1),route=[P[k]];for(let x=1;x<5;x++){if(rnd()>.5){k+=k<15?5:-5;r
 const end=route[route.length-1];
 return `<svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="${base}" fill="none" stroke="#fff" stroke-opacity=".17"/>${P.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#fff" opacity=".5"/>`).join('')}<path class="flow" d="M${route.join('L')}" fill="none" stroke="${c}" stroke-width="3.5"/>${[route[0],end].map(p=>`<circle class="pulse" cx="${p[0]}" cy="${p[1]}" r="9" fill="none" stroke="${c}" stroke-width="1.5"/><circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${c}"/>`).join('')}</svg>`}
 
-const items=g=>modules.map((m,i)=>[m,i]).slice(g*3,g*3+3);
-$('#nav').innerHTML='<div class="navitem"><a href="#hualien-context">花蓮背景與問題</a></div>'+groups.map((g,k)=>`<div class="navitem"><button aria-expanded="false">${g.name}</button><div class="mega"><div><h4>${g.name}</h4><p>${g.q}</p></div><ul>${items(k).map(([m,i])=>`<li><button data-m="${i}"><b>${m.num}</b>${m.title}</button></li>`).join('')}</ul><div class="megaart">${PHOTOS.menu[k]?`<img src="${photoURL(PHOTOS.menu[k])}" alt="${g.name}" loading="lazy" decoding="async">`:netArt(k,k+2)}</div></div></div>`).join('')+'<div class="navitem"><a href="#tech">核心技術</a></div>';
+
+const PN=['問題一 指揮樹','問題二 孤島偵測','問題三 撤離路線','問題四 人員救護','問題五 物資搶修'];
+$('#nav').innerHTML='<div class="navitem"><a href="#hualien-context">花蓮背景</a></div>'+PN.map((n,i)=>`<div class="navitem"><a href="#prob${i+1}">${n}</a></div>`).join('')+'<div class="navitem"><a href="#tech">核心技術</a></div>';
 const setNav=(el)=>$$('.navitem').forEach(n=>{n.classList.toggle('show',n===el&&!!n.querySelector('.mega'));const b=n.querySelector(':scope>button');if(b)b.setAttribute('aria-expanded',n===el);$('#header').classList.toggle('open',!!el?.querySelector('.mega'))});
 $$('.navitem').forEach(n=>{n.onpointerenter=e=>{if(e.pointerType==='mouse')setNav(n)};const b=n.querySelector(':scope>button');if(b)b.onclick=()=>setNav(n.classList.contains('show')?null:n)});
 $('#header').onpointerleave=e=>{if(e.pointerType==='mouse')setNav(null)};
-$('#drawer').innerHTML='<h4>專案與背景</h4><a href="#hualien-context">花蓮智慧防災背景</a><a href="#prob1">問題一：階層指揮樹</a><a href="#prob2">問題二：稀疏矩陣與孤島</a>'+groups.map((g,k)=>`<h4>${g.name}</h4>${items(k).map(([m,i])=>`<button data-m="${i}">${m.num} ${m.title}</button>`).join('')}`).join('')+'<h4>平台</h4><a href="#command">應變指揮中心</a><a href="#tech">核心技術</a><a href="#process">應變流程</a>';
+$('#drawer').innerHTML='<h4>專案與背景</h4><a href="#hualien-context">花蓮智慧防災背景</a><h4>五大核心問題</h4>'+PN.map((n,i)=>`<a href="#prob${i+1}">${n}</a>`).join('')+'<h4>平台</h4><a href="#command">應變指揮中心</a><a href="#tech">核心技術</a><a href="#process">應變流程</a>';
 function drawer(open){$('#drawer').classList.toggle('open',open);$('#header').classList.toggle('open',open);$('#burger').textContent=open?'✕':'☰';$('#burger').setAttribute('aria-expanded',open);document.body.classList.toggle('lock',open);if(open)$('#header').classList.remove('hide')}
 $('#burger').onclick=()=>drawer(!$('#drawer').classList.contains('open'));
 $$('#drawer a').forEach(a=>a.onclick=()=>drawer(false));
-$('#foot').innerHTML='<div><h4>花蓮智慧防災應變協作平台</h4>以花蓮為場域，整合災害通報、撤離路徑規劃、救護與撤離排程、物資載運之決策支援原型。</div>'+groups.map((g,k)=>`<div><h4>${g.name}</h4>${items(k).map(([m,i])=>`<button data-m="${i}">${m.title}</button>`).join('')}</div>`).join('');
+$('#foot').innerHTML='<div><h4>花蓮智慧防災應變協作平台</h4>以花蓮為場域，整合災害通報、撤離路徑規劃、救護與撤離排程、物資載運之決策支援原型。</div><div><h4>五大核心問題</h4>'+PN.map((n,i)=>`<a href="#prob${i+1}">${n}</a>`).join('')+'</div>';
 
 const slidesData=[
-['HUALIEN SMART DISASTER RESPONSE','花蓮智慧防災<br>決策支援整合平台','以花蓮複合型災害為場域，串接災害通報、撤離路徑規劃、救護與撤離排程及物資載運。',getModuleIndex("1-1"),'探索災情通報模組'],
-['DISASTER STATUS & MONITORING','即時更新災況<br>精準掌握孤島聚落','運用稀疏矩陣、快速轉置與 Disjoint Set，即時定位受災村里並判別受阻孤島。',getModuleIndex("2-1"),'探索災害監控模組'],
-['EVACUATION ROUTES','蘇花與山區斷路時<br>找出下一條生路','即時更新路網狀態，辨識孤立聚落，規劃兼顧時間與風險的撤離路線。',getModuleIndex("3-1"),'探索路線模組'],
-['PEOPLE & RESCUE','把有限的救援<br>留給最急的人','依危險程度、弱勢程度與等待時間排序，協調避難所、車輛與醫療資源。',getModuleIndex("4-1"),'探索救援模組'],
-['SUPPLY & FACILITY','讓物資抵達<br>讓設施重新連接','掌握庫存缺口與效期，安排載運配送，依任務依賴排定搶修順序。',getModuleIndex("5-1"),'探索物資模組']
+['HUALIEN SMART DISASTER RESPONSE','花蓮智慧防災<br>決策支援整合平台','以花蓮複合型災害為場域，串接災害通報、撤離路徑規劃、救護與撤離排程及物資載運。','prob1','前往問題一'],
+['DISASTER STATUS & MONITORING','即時更新災況<br>精準掌握孤島聚落','運用稀疏矩陣、快速轉置與 Disjoint Set，即時定位受災村里並判別受阻孤島。','prob2','前往問題二'],
+['EVACUATION ROUTES','蘇花與山區斷路時<br>找出下一條生路','即時更新路網狀態，辨識孤立聚落，規劃兼顧時間與風險的撤離路線。','prob3','前往問題三'],
+['PEOPLE & RESCUE','把有限的救援<br>留給最急的人','依危險程度、弱勢程度與等待時間排序，協調避難所、車輛與醫療資源。','prob4','前往問題四'],
+['SUPPLY & FACILITY','讓物資抵達<br>讓設施重新連接','掌握庫存缺口與效期，安排載運配送，依任務依賴排定搶修順序。','prob5','前往問題五']
 ];
-$('#slides').innerHTML=slidesData.map((s,k)=>{const [a,b]=s[1].split('<br>');return `<div class="slide"><div class="bg s${k}"><div class="art">${netArt(k,k+5)}</div></div><div class="copy"><span class="mask"><span class="kicker">${s[0]}</span></span><h1><span class="mask" style="--d:.08s"><span>${a}</span></span><span class="mask" style="--d:.18s"><span>${b}</span></span></h1><span class="mask" style="--d:.28s"><p>${s[2]}</p></span><span class="mask" style="--d:.36s"><span><button class="cta" data-m="${s[3]}">${s[4]} <i>↗</i></button></span></span></div></div>`}).join('');
+$('#slides').innerHTML=slidesData.map((s,k)=>{const [a,b]=s[1].split('<br>');return `<div class="slide"><div class="bg s${k}"><div class="art">${netArt(k,k+5)}</div></div><div class="copy"><span class="mask"><span class="kicker">${s[0]}</span></span><h1><span class="mask" style="--d:.08s"><span>${a}</span></span><span class="mask" style="--d:.18s"><span>${b}</span></span></h1><span class="mask" style="--d:.28s"><p>${s[2]}</p></span><span class="mask" style="--d:.36s"><span><button class="cta" data-p="${s[3]}">${s[4]} <i>↗</i></button></span></span></div></div>`}).join('');
 $('#bars').innerHTML=slidesData.map((_,i)=>`<button aria-label="第 ${i+1} 張"><i></i></button>`).join('');
 let cur=0,elapsed=0,hold=false;
 function go(n){const S=$$('.slide');n=(n+5)%5;S.forEach((s,i)=>{s.classList.toggle('prev',i===cur&&i!==n);s.classList.toggle('on',i===n);s.inert=i!==n});cur=n;elapsed=0;$('#hNum').textContent=pad(n+1);$$('#bars i').forEach(b=>b.style.width=0)}
@@ -1438,15 +1441,15 @@ $('#home .heroctl').onpointerenter=()=>hold=true;$('#home .heroctl').onpointerle
 let last=0;function tick(t){const d=Math.min(t-last,100);last=t;if(!still&&!hold&&!document.body.classList.contains('lock')&&scrollY<innerHeight*.6){elapsed+=d;if(elapsed>6500)go(cur+1)}const b=$$('#bars i')[cur];b.style.width=(still?100:clamp(elapsed/6500)*100)+'%';requestAnimationFrame(tick)}
 
 const story=[
-{w:'整合',tag:'ONE PLATFORM',h:'一個平台<br>五大決策面向',p:'向下捲動，逐層拆解災害現場需要掌握的資訊。',s:[['系統模組','15 Modules'],['應變面向','五大方向'],['系統模式','Demo 模擬']]},
-{w:'通報',tag:'LAYER 01 · DISASTER REPORT',h:'災情如何<br>有效整合？',p:'整合各地災情回報，依災害類型與影響程度分級，建立通報層級，形成完整的災情資訊。',s:[['資料建檔','ADT · Hash Table'],['災情分級','Priority Queue'],['資訊彙整','Tree · Queue']],m:getModuleIndex("1-1")},
-{w:'監控',tag:'LAYER 02 · DISASTER MONITORING',h:'如何掌握<br>即時災況？',p:'整合災害發生位置、受災範圍與應變進度，即時更新各區域狀態，掌握整體災害情形。',s:[['位置管理','Graph · Hash Table'],['狀態更新','Queue · Timestamp'],['進度追蹤','Task Management']],m:getModuleIndex("2-1")},
-{w:'路網',tag:'LAYER 03 · ROAD',h:'哪裡<br>還走得通？',p:'以圖表示路口、聚落與避難所，道路狀態改變時同步更新，找出可行的撤離路線。',s:[['資料結構','Graph · 鄰接串列'],['路徑搜尋','BFS · Dijkstra'],['道路中斷（模擬）','08 處']],m:getModuleIndex("3-1")},
-{w:'人員',tag:'LAYER 04 · PEOPLE',h:'誰需要<br>先撤離？',p:'依危險程度、弱勢程度與等待時間，安排撤離優先序，並協調避難所、救護車與醫療資源。',s:[['資料結構','Heap · AVL Tree'],['容量分配','Max Flow'],['待撤離（模擬）','1,248 人']],m:getModuleIndex("4-1")},
-{w:'物資',tag:'LAYER 05 · SUPPLY & FACILITY',h:'缺什麼<br>怎麼送？',p:'管理物資庫存與有效期限，在載重限制下安排配送，並依任務依賴關係規劃設施搶修。',s:[['庫存查詢','Hash Table'],['載運規劃','背包 · VRP'],['設施搶修','DAG · MST']],m:getModuleIndex("5-1")}
+{w:'整合',tag:'ONE PLATFORM',h:'一個平台<br>五大決策面向',p:'向下捲動，逐層拆解災害現場需要掌握的資訊。',s:[['核心問題','5 Problems'],['應變面向','五大方向'],['系統模式','Demo 模擬']]},
+{w:'通報',tag:'LAYER 01 · DISASTER REPORT',h:'災情如何<br>有效整合？',p:'整合各地災情回報，依災害類型與影響程度分級，建立通報層級，形成完整的災情資訊。',s:[['資料建檔','ADT · Hash Table'],['災情分級','Priority Queue'],['資訊彙整','Tree · Queue']],m:'prob1'},
+{w:'監控',tag:'LAYER 02 · DISASTER MONITORING',h:'如何掌握<br>即時災況？',p:'整合災害發生位置、受災範圍與應變進度，即時更新各區域狀態，掌握整體災害情形。',s:[['位置管理','Graph · Hash Table'],['狀態更新','Queue · Timestamp'],['進度追蹤','Task Management']],m:'prob2'},
+{w:'路網',tag:'LAYER 03 · ROAD',h:'哪裡<br>還走得通？',p:'以圖表示路口、聚落與避難所，道路狀態改變時同步更新，找出可行的撤離路線。',s:[['資料結構','Graph · 鄰接串列'],['路徑搜尋','BFS · Dijkstra'],['道路中斷（模擬）','08 處']],m:'prob3'},
+{w:'人員',tag:'LAYER 04 · PEOPLE',h:'誰需要<br>先撤離？',p:'依危險程度、弱勢程度與等待時間，安排撤離優先序，並協調避難所、救護車與醫療資源。',s:[['資料結構','Heap · AVL Tree'],['容量分配','Max Flow'],['待撤離（模擬）','1,248 人']],m:'prob4'},
+{w:'物資',tag:'LAYER 05 · SUPPLY & FACILITY',h:'缺什麼<br>怎麼送？',p:'管理物資庫存與有效期限，在載重限制下安排配送，並依任務依賴關係規劃設施搶修。',s:[['庫存查詢','Hash Table'],['載運規劃','背包 · VRP'],['設施搶修','DAG · MST']],m:'prob5'}
 ];
 $('#words').innerHTML=story.map(s=>`<div class="bigword" aria-hidden="true">${s.w}</div>`).join('');
-$('#steps').innerHTML=story.map(s=>`<div class="step"><div class="head"><em>${s.tag}</em><h2>${s.h}</h2><p>${s.p}</p></div>${s.s.map((x,j)=>`<div class="spec ${'abc'[j]}"><small>${x[0]}</small><b>${x[1]}</b>${j===1&&s.m!==undefined?`<button data-m="${s.m}">查看模組 →</button>`:''}</div>`).join('')}</div>`).join('');
+$('#steps').innerHTML=story.map(s=>`<div class="step"><div class="head"><em>${s.tag}</em><h2>${s.h}</h2><p>${s.p}</p></div>${s.s.map((x,j)=>`<div class="spec ${'abc'[j]}"><small>${x[0]}</small><b>${x[1]}</b>${j===1&&s.m!==undefined?`<button data-p="${s.m}">前往問題 →</button>`:''}</div>`).join('')}</div>`).join('');
 $('#dots').innerHTML=story.map(()=>'<i></i>').join('');
 
 function layerArt(i){let g='';for(let k=40;k<400;k+=40){g+=`M${k} 0V400M0 ${k}H400`;}
@@ -1467,107 +1470,6 @@ const open=.5+.5*clamp((p-.04)/.18),size=$('#stack').offsetWidth,gap=size*.3*ope
 $('#stack').style.transform=`rotateX(${58*open}deg) rotateZ(${-30-p*45}deg)`;
 $$('.layer').forEach((l,i)=>{const act=s===i+1;l.style.transform=`translateZ(${(i-2)*gap+(act?size*.07:0)+i*3}px)`;l.style.opacity=act?1:s===0?.8:(i>s-1?.12:.35)})}
 
-$('#tabs').innerHTML=['全部',...groups.map(g=>g.name)].map((n,i)=>`<button class="${i?'':'on'}" data-g="${i-1}">${n}</button>`).join('');
-const track=$('#track');
-function renderCards(g){track.innerHTML=modules.map((m,i)=>({m,i})).filter(o=>g<0||Math.floor(o.i/3)===g).map((o,j)=>`<button class="card g${Math.floor(o.i/3)}" data-m="${o.i}" style="animation-delay:${j*.06}s"><span class="pic">${netArt(Math.floor(o.i/3),o.i+11)}</span><span class="body"><span class="num">MODULE ${o.m.num}</span><h3>${o.m.title}</h3><p>${o.m.problem}</p><span class="more"><span>查看模組</span><span>→</span></span></span></button>`).join('');track.scrollLeft=0;$('#mTotal').textContent=pad(track.children.length);rail()}
-function rail(){const n=track.children.length,max=track.scrollWidth-track.clientWidth,p=max>4?clamp(track.scrollLeft/max):1;const i=max>4?Math.round(p*(n-1)):0;$('#mNum').textContent=pad(i+1);$('#mRail').style.width=((max>4?(i+1)/n:1)*100)+'%'}
-$$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));renderCards(+b.dataset.g)});
-track.addEventListener('scroll',rail,{passive:true});
-const stepW=()=>track.children[0].offsetWidth+20;
-$('#mPrev').onclick=()=>track.scrollBy({left:-stepW(),behavior:'smooth'});$('#mNext').onclick=()=>track.scrollBy({left:stepW(),behavior:'smooth'});
-let drag=null,moved=false;
-track.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0){drag={x:e.clientX,l:track.scrollLeft};moved=false}});
-addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;if(Math.abs(d)>6){moved=true;track.classList.add('drag')}if(moved)track.scrollLeft=drag.l-d});
-addEventListener('pointerup',()=>{drag=null;track.classList.remove('drag')});
-track.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
-
-let openIdx=-1,opener=null,pushed=false;
-const FIT=['report','classification','aggregation','location','status','progress','road','route','backup','shelter','medical','priority','inventory','cargo','repair'];
-function fitDemo(type){
-  const jump=$('#simJump'),on=FIT.includes(type);jump.classList.toggle('show',on);jump.textContent='▼ 模擬畫面';
-  if(!on)return;
-  const demo=document.querySelector('#moduleContent .demo'),mk=c=>{const d=document.createElement('div');d.className=c;return d};
-  const stage=mk('stage'),side=mk('side'),btns=mk('btns'),lists=[];
-  [...demo.children].forEach(el=>{
-    if(el.tagName==='BUTTON')btns.append(el);
-    else if(el.matches('.chips,.legendrow,.mapscroll')||/^d\d\d(Chips|Q|Box)$/.test(el.id))stage.append(el);
-    else if(el.tagName.toLowerCase()==='svg'){const w=mk('mapscroll');w.append(el);stage.append(w)}
-    else if(el.id!=='demooutput')lists.push(el);
-  });
-  side.append(btns,document.getElementById('demooutput'),...lists);
-  demo.append(stage,side);
-  demo.closest('.demo-panel').classList.add('fit');
-}
-function simVisible(){const p=document.querySelector('#moduleContent .demo-panel.fit');return !!p&&p.getBoundingClientRect().top<innerHeight*.4}
-$('#simJump').onclick=()=>{
-  if(simVisible())$('#sheet').scrollTo({top:0,behavior:'smooth'});
-  else document.querySelector('#moduleContent .demo-panel.fit')?.scrollIntoView({behavior:'smooth',block:'start'});
-};
-$('#sheet').addEventListener('scroll',()=>{$('#simJump').textContent=simVisible()?'▲ 問題說明':'▼ 模擬畫面'},{passive:true});
-function bigSvgText(){document.querySelectorAll('#moduleContent .demo svg text:not([data-big])').forEach(t=>{t.dataset.big=1;const d=/^d[12]/.test(t.ownerSVGElement.id);t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)+(d?3:5))+'px'})}
-new MutationObserver(bigSvgText).observe(document.getElementById('moduleContent'),{childList:true,subtree:true});
-function goCC(i){closeSheet();setTimeout(()=>{ccSetTab(Math.floor(i/3));document.getElementById('command').scrollIntoView({behavior:still?'auto':'smooth'})},450)}
-function render(i) {
-  openIdx = i;
-  const m = modules[i];
-  $('#sNum').textContent = `${pad(i+1)} / 15`;
-  $('#moduleContent').innerHTML = `
-    <section class="mhero${PHOTOS.hero[m.num]?' has-photo':''}"${PHOTOS.hero[m.num]?` style="--hero-img:url('${photoURL(PHOTOS.hero[m.num])}');--shade:${PHOTOS.heroShade}"`:''}>
-      <div class="mhero-content">
-        <div class="kicker">MODULE ${m.num} · ${m.group}</div>
-        <h2>${m.title}</h2>
-        <p>${m.background}</p>
-        <div class="mhero-meta"><span>DISASTER RESPONSE</span><span>DATA STRUCTURE</span><span>INTERACTIVE MODULE</span></div>
-      </div>
-      <div class="mhero-network">
-        <svg viewBox="0 0 440 300" fill="none" aria-hidden="true">
-          <path class="network-line" d="M50 145 L130 65 L220 115 L315 45 L390 125 M50 145 L135 225 L220 115 L305 220 L390 125 M130 65 L135 225 M315 45 L305 220"/>
-          <path class="network-line" d="M50 145 L220 115 L390 125"/>
-          <circle class="network-node" cx="50" cy="145" r="5"/><circle class="network-node" cx="130" cy="65" r="5"/><circle class="network-node" cx="220" cy="115" r="7"/><circle class="network-node" cx="315" cy="45" r="5"/><circle class="network-node" cx="390" cy="125" r="5"/><circle class="network-node" cx="135" cy="225" r="5"/><circle class="network-node" cx="305" cy="220" r="5"/>
-          <circle class="network-pulse" cx="220" cy="115" r="12"/>
-        </svg>
-      </div>
-    </section>
-    <section class="mbody">
-      <article class="panel problem-panel">
-        <div><div class="panel-heading"><div class="panel-label"><h3>問題描述</h3></div><span class="panel-index">01 / PROBLEM</span></div><p>${m.problem}</p></div>
-        <div class="problem-bottom"><span>CORE CHALLENGE</span><span>MODULE ${m.num}</span></div>
-      </article>
-      <article class="panel solution-panel">
-        <div class="panel-heading"><div class="panel-label"><h3>解決方案</h3></div><span class="panel-index">02 / SOLUTION</span></div>
-        <ol class="solution-list">${m.solution.map(x => `<li>${x}</li>`).join('')}</ol>
-      </article>
-      <article class="panel wide">
-        <div class="section-heading"><div><span class="panel-index">03 / TECHNICAL GLOSSARY</span><h3 style="margin-top:7px">名詞解釋</h3></div><p>KEY CONCEPTS / DATA STRUCTURE</p></div>
-        <div class="terms">${m.terms.map(t => `<div class="term"><b>${t[0]}</b><p>${t[1]}</p></div>`).join('')}</div>
-      </article>
-      <article class="panel wide demo-panel">
-        <div class="section-heading">
-          <div><span class="panel-index">04 / INTERACTIVE SIMULATION</span><h3 style="margin-top:7px;color:#fff">${m.demo}</h3></div>
-          <p style="color:#8faab9"><span class="dtag sim">模擬情境 · 示意資料</span> <button type="button" class="ccgo" onclick="goCC(${i})">在指揮中心查看 →</button></p>
-        </div>
-        <div class="demo">${demoMarkup(m.interaction)}<div id="demooutput" aria-live="polite">操作範例將以示意資料呈現。此原型不執行實際救援決策或完整演算法。</div></div>
-      </article>
-    </section>
-  `;
-  if(m.interaction==='road')rdInit();
-  if(m.interaction==='route')rtInit();
-  if(m.interaction==='backup')bkInit();
-  if(m.interaction==='shelter')shInit();
-  ({report:d11Init,classification:d12Init,aggregation:d13Init,location:d21Init,status:d22Init,progress:d23Init}[m.interaction]||(()=>{}))();
-  ({medical:mdInit,priority:pqInit,inventory:ivInit,cargo:cgInit,repair:rpInit})[m.interaction]?.();
-  fitDemo(m.interaction);
-  $('#sheet').scrollTop = 0;
-}
-function sync(){const h=location.hash.match(/^#module-(1[0-5]|[1-9])$/),sh=$('#sheet');
-if(h){if(!sh.classList.contains('open'))opener=document.activeElement;render(h[1]-1);drawer(false);setNav(null);sh.classList.add('open');document.body.classList.add('lock');$$('main,header,footer').forEach(e=>e.inert=true);setTimeout(()=>sh.focus({preventScroll:true}),50)}
-else if(sh.classList.contains('open')){sh.classList.remove('open');document.body.classList.remove('lock');$$('main,header,footer').forEach(e=>e.inert=false);pushed=false;opener?.focus?.({preventScroll:true})}}
-function showModule(i){const sh=$('#sheet').classList.contains('open');const h='#module-'+(i+1);try{if(sh)history.replaceState(null,'',h);else{history.pushState(null,'',h);pushed=true}}catch(e){location.hash=h}sync()}
-function closeSheet(){if(pushed)history.back();else{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}sync()}}
-addEventListener('popstate',sync);addEventListener('hashchange',sync);
-document.addEventListener('click',e=>{const t=e.target.closest('[data-m]');if(t)showModule(+t.dataset.m)});
-$('#close').onclick=$('#close2').onclick=closeSheet;$('#sPrev').onclick=()=>showModule((openIdx+14)%15);$('#sNext').onclick=()=>showModule((openIdx+1)%15);
-addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet').classList.contains('open'))closeSheet();else{drawer(false);setNav(null)}}});
 
 const shelterData = [
   {id:1,town:"玉里鎮",village:"長良里",name:"長良社區活動中心",address:"長良143-1號",lng:121.2878,lat:23.2768,capacity:20,hazards:"水災、土石流",weakFriendly:false},
@@ -1659,25 +1561,249 @@ function shMode(m){shCurMode=m;shActive({near:'shBtnNear',greedy:'shBtnGreedy',f
 function shRandom(){shActive('shBtnRandom');const pick=Math.floor(Math.random()*5);let msg;if(pick<2){shCap[pick]=Math.max(60,Math.round(shCap[pick]*.6/10)*10);msg=`突發災情：${N[shSites[pick]][2]} 受損，容量降為 ${shCap[pick]} 人。`}else{const i=pick-2;shDemand[i]=Math.min(220,shDemand[i]+40);msg=`突發災情：${N[shKeys[i]][2]} 新增 40 人需撤離。`}shRefresh(true,msg)}
 function shReset(){shActive('shBtnReset');shDemand=[...shInitDemand];shCap=[...shInitCap];shCurMode='near';shActive('shBtnNear');shRefresh(true,'已重設。')}
 
-/* 簡化補齊其餘模組模擬函式，確保所有 15 個模組開啟無錯誤 */
-const dmSvg=(id,h,label)=>`<div class="mapscroll"><svg id="${id}" viewBox="0 0 720 ${h}" style="width:100%;min-width:520px;display:block" aria-label="${label}"></svg></div>`;
-const dmBtns=list=>list.map(([t,fn],i)=>`<button type="button" class="${i?'secondary':''}" onclick="${fn}">${t}</button>`).join('');
-const hxb=(p,list)=>dmBtns(list);
-function d11Init(){demoAction('report')}function d11Add(){demoAction('report')}function d11Next(){demoAction('report')}
-function d12Init(){demoAction('classification')}function d12Add(){demoAction('classification')}function d12Raise(){demoAction('classification')}function d12Pop(){demoAction('classification')}
-function d13Init(){demoAction('aggregation')}function d13Step(){demoAction('aggregation')}function d13Auto(){demoAction('aggregation')}function d13Add(){demoAction('aggregation')}
-function d21Init(){demoAction('location')}function d21Add(){demoAction('location')}function d21Next(){demoAction('location')}
-function d22Init(){demoAction('status')}function d22Add(){demoAction('status')}function d22Next(){demoAction('status')}function d22Spread(){demoAction('status')}
-function d23Init(){demoAction('progress')}function d23Add(){demoAction('progress')}function d23Start(){demoAction('progress')}function d23Done(){demoAction('progress')}
-function mdInit(){demoAction('medical')}function mdDispatch(){demoAction('medical')}function mdAdd(){demoAction('medical')}function mdDone(){demoAction('medical')}
-function pqInit(){demoAction('priority')}function pqSort(){demoAction('priority')}function pqRisk(){demoAction('priority')}function pqWait(){demoAction('priority')}function pqGo(){demoAction('priority')}
-function ivInit(){demoAction('inventory')}function ivCalc(){demoAction('inventory')}function ivDemand(){demoAction('inventory')}function ivRestock(){demoAction('inventory')}function ivIssue(){demoAction('inventory')}
-function cgInit(){demoAction('cargo')}function cgRun(){demoAction('cargo')}function cgCapChg(){demoAction('cargo')}
-function rpInit(){demoAction('repair')}function rpOrder(){demoAction('repair')}function rpStep(){demoAction('repair')}function rpBreak(){demoAction('repair')}
 
+
+
+/* ===== 問題三～五：版型與互動模擬 ===== */
+const PROBS=[
+{id:'prob3',badge:'PROBLEM 03 · GRAPH & SHORTEST PATH',h:'問題三：道路中斷，撤離路線難以規劃',mods:[6,7,8],tags:['圖與鄰接串列：路網建模','BFS／DFS：孤立聚落可達性','Dijkstra + Min-Heap：最佳撤離路線',"Yen's K 最短路徑：備援路線"],head:['🛣️ 路網狀態、撤離路線與備援路線互動模擬','切換下方分頁 → 點選路段或按鈕，觀察路線如何重新計算']},
+{id:'prob4',badge:'PROBLEM 04 · FLOW, HEAP & AVL TREE',h:'問題四：撤離與救護資源有限',mods:[9,10,11],tags:['貪婪法／最大流：避難所容量分配','Min-Cost Max-Flow：距離與容量兼顧','優先佇列 + Heap：救護派遣','AVL 樹／Leftist Tree：撤離優先序'],head:['🚑 避難所分配、救護派遣與撤離優先序互動模擬','切換下方分頁 → 按下按鈕，觀察排序與分配結果']},
+{id:'prob5',badge:'PROBLEM 05 · KNAPSACK, DAG & MST',h:'問題五：物資與設施搶修難以調度',mods:[12,13,14],tags:['Hash Table + Max-Heap：庫存缺口','AVL 樹：效期 FEFO','0/1 背包／VRP：載運配送','DAG 拓撲排序 + MST：搶修與臨時連接'],head:['📦 物資缺口、載運選擇與搶修排程互動模擬','切換下方分頁 → 按下按鈕，觀察缺口、載運與施工順序']}];
+$('#core-problems').insertAdjacentHTML('beforeend',PROBS.map(P=>`<article class="prob-block rv pdemo" id="${P.id}"${P.id==='prob5'?' style="margin-bottom:0"':''}><div class="prob-top"><div><span class="prob-badge">${P.badge}</span><h3>${P.h}</h3><div class="algo-tags">${P.tags.map(t=>`<span>${t}</span>`).join('')}</div></div></div><div class="prob-spec">${P.mods.map(i=>{const m=modules[i];return `<div class="ps-box"><b>${m.title}</b><p>${m.problem}<br><strong>解法：</strong>${m.solution.slice(0,2).join('')}</p></div>`}).join('')}</div><div class="sim-arena"><div class="sim-head"><h4>${P.head[0]}</h4><small>${P.head[1]}</small></div><div class="p2-tabs">${P.mods.map((i,k)=>`<button type="button" class="${k?'':'on'}" data-t="${modules[i].interaction}">${modules[i].title}</button>`).join('')}</div><div class="demo"></div></div></article>`).join(''));
+/* ===== 4-2 ~ 5-3 共用工具（圖形化） ===== */
+function dmAct(b){b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('secondary',x!==b))}
+function dmBtns(a){return a.map((x,i)=>`<button class="${i?'secondary':''}" onclick="dmAct(this);${x[1]}">${x[0]}</button>`).join('')}
+function dmOut(t){const o=document.getElementById('demooutput');if(o){o.innerText=t;o.style.whiteSpace='pre-line';o.classList.remove('flash');o.offsetWidth;o.classList.add('flash')}}
+const dmSvg=(id,h,label)=>`<div class="mapscroll"><svg id="${id}" viewBox="0 0 720 ${h}" style="width:100%;min-width:520px;display:block" role="img" aria-label="${label}"></svg></div>`;
+const dmT=(x,y,t,s=12,c='#dcebf1',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-size="${s}" font-weight="700" stroke="#0a2436" stroke-width="3" paint-order="stroke">${t}</text>`;
+const IC={  // 圖示（以中心點 0,0 繪製，約 24×24）
+  drop:'<path d="M0-11C5-4 8 0 8 4A8 8 0 0 1-8 4C-8 0-5-4 0-11Z"/>',
+  med:'<path d="M-3.500-10h7v6.500h6.500v7h-6.500v6.500h-7v-6.500h-6.500v-7h6.500Z"/>',
+  food:'<path d="M-11 0h22a11 9 0 0 1-22 0ZM-7-3a7 6 0 0 1 14 0Z"/>',
+  person:'<circle cy="-7" r="4.500"/><path d="M-7 11V4a7 6 0 0 1 14 0v7Z"/>',
+  elder:'<circle cx="-3" cy="-7" r="4.500"/><path d="M-9 11l1-9q5-6 10 0l1 9Z"/><path d="M5 1q5-2 5 2v8" fill="none" stroke="currentColor" stroke-width="2"/>',
+  preg:'<circle cx="-1" cy="-8" r="4.500"/><path d="M-6-2h7q9 5 3 9l-1 4h-9Z"/>',
+  wheel:'<circle cx="-1" cy="-8" r="4"/><path d="M-3-3h4v6h6l3 7-3 1-2-5h-8Z"/><circle cx="-2" cy="5" r="7" fill="none" stroke="currentColor" stroke-width="2"/>',
+  patient:'<circle cx="-3" cy="-6" r="4.500"/><path d="M-10 11V5q7-9 14 0v6Z"/><path d="M6-11h3v3h3v3H9v3H6v-3H3v-3h3Z"/>',
+  gen:'<path d="M2-11L-8 2h6l-2 9L8-3H2Z"/>',
+  tent:'<path d="M0-10L12 10H4L0 2l-4 8h-8Z"/>',
+  radio:'<path d="M-1.500-3h3L5 11h-3l-2-6-2 6h-3Z"/><circle cy="-5" r="3"/><path d="M-6-10a8 8 0 0 0 0 10M6-10a8 8 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="2"/>',
+  road:'<path d="M-9 11L-4-11h8L9 11Z" fill="none" stroke="currentColor" stroke-width="2.500"/><path d="M0-8v4M0-1v4M0 6v4" stroke="currentColor" stroke-width="2"/>',
+  bridge:'<path d="M-12-3h24v4h-24Z"/><path d="M-10 10V1M10 10V1M-10 10Q0-8 10 10" fill="none" stroke="currentColor" stroke-width="2.500"/>',
+  house:'<path d="M0-11L12 0H8v11H-8V0h-4Z"/><path d="M1-3l-5 7h3l-1 5 6-7H1Z" fill="#0a2436"/>',
+  check:'<path d="M-8 0l5 6L9-7" fill="none" stroke="currentColor" stroke-width="3.500"/>'
+};
+const dmIcon=(k,x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}" style="color:${c}">${IC[k]}</g>`;
+const dmNet=()=>base.map(r=>{const [x1,y1]=N[r.a],[x2,y2]=N[r.b];return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#527389" stroke-width="3" opacity=".4"/>`}).join('')+['J1','J2','J3','J4'].map(k=>`<circle cx="${N[k][0]}" cy="${N[k][1]}" r="4" fill="#8fabbc" opacity=".6"/>`).join('');
+function dmPath(s,t){            // 最短路徑經過的節點
+  const d={[s]:0},prev={},done=new Set();
+  for(;;){let u=null;for(const k in d)if(!done.has(k)&&(u===null||d[k]<d[u]))u=k;if(u===null)break;done.add(u);
+    base.forEach(r=>{if(r.a!==u&&r.b!==u)return;const v=r.a===u?r.b:r.a;if(d[v]===undefined||d[u]+r.t<d[v]){d[v]=d[u]+r.t;prev[v]=u}})}
+  const p=[t];while(p[0]!==s)p.unshift(prev[p[0]]);return p;
+}
+const TRI=['#e66b72','#f4d35e','#72cda8'],TRN=['紅級','黃級','綠級'],rnd=n=>Math.floor(Math.random()*n);
+const dmCar=(c,cross)=>`<rect x="-17" y="-10" width="24" height="17" rx="3" fill="${c}"/><path d="M7-5h6l5 6v6H7Z" fill="${c}"/><circle cx="-9" cy="8" r="4" fill="#0a2436" stroke="#fff" stroke-width="1.500"/><circle cx="10" cy="8" r="4" fill="#0a2436" stroke="#fff" stroke-width="1.500"/>${cross?'<path d="M-7-7h4v4h4v4h-4v4h-4v-4h-4v-4h4Z" fill="#e66b72"/>':''}`;
+
+/* ===== 4-2 救護派遣 ===== */
+let mdP,mdAmb,mdBeds,mdSeq,mdTrip;
+const mdScore=p=>[100,60,30][p.t]+p.w;
+function mdInit(){mdP=[[0,12,'A'],[1,25,'E'],[0,5,'D'],[2,40,'A'],[1,10,'D']].map((x,i)=>({id:101+i,t:x[0],w:x[1],s:x[2]}));mdSeq=106;mdAmb=3;mdBeds=[3,3];mdTrip=null;mdDraw()}
+function mdDraw(){
+  mdP.sort((a,b)=>mdScore(b)-mdScore(a));
+  let h=dmNet();
+  if(mdTrip){
+    const d='M'+mdTrip.path.map(k=>N[k][0]+' '+N[k][1]).join('L');
+    h+=`<path d="${d}" fill="none" stroke="${TRI[mdTrip.t]}" stroke-width="3" stroke-dasharray="8 6"/>`;
+  }
+  // 聚落與傷患
+  const at={A:[[-40,-34],1,0],E:[[28,-22],1,0],D:[[-40,-38],1,0]};
+  shKeys.forEach(k=>{
+    const [x,y,nm]=N[k],[o]=at[k];
+    h+=`<circle cx="${x}" cy="${y}" r="11" fill="#f3a66e"/>`+dmT(x,y+28,nm,13);
+    mdP.filter(p=>p.s===k).forEach((p,i)=>{
+      const px=x+o[0]+(i%5)*26,py=y+o[1]-Math.floor(i/5)*26;
+      h+=`<circle cx="${px}" cy="${py}" r="12" fill="#0a2436" stroke="${TRI[p.t]}" stroke-width="2.500"/>`+dmIcon('person',px,py,TRI[p.t],.7)+dmT(px+9,py-8,mdP.indexOf(p)+1,10,'#fff');
+    });
+  });
+  // 醫院與床位
+  shSites.forEach((k,j)=>{
+    const [x,y]=N[k];
+    h+=`<rect x="${x-18}" y="${y-18}" width="36" height="36" rx="7" fill="#fff"/>`+dmIcon('med',x,y,'#e66b72')+dmT(x,y+34,'醫院 '+(j+1),13);
+    for(let b=0;b<3;b++){const bx=x-36+b*26,free=b<mdBeds[j],c=free?'#72cda8':'#e66b72';
+      h+=`<path d="M${bx} ${y+43}v15M${bx} ${y+53}h20v5" fill="none" stroke="${c}" stroke-width="2.500"/><rect x="${bx+2}" y="${y+47}" width="6" height="5" rx="2" fill="${c}"/>${free?'':`<rect x="${bx+9}" y="${y+46}" width="11" height="6" rx="3" fill="${c}"/>`}`}
+  });
+  // 救護站
+  const [sx,sy]=N.J2;
+  h+=dmT(sx,sy+56,'待命救護車',11,'#9ab7c8');
+  for(let i=0;i<3;i++)h+=`<g transform="translate(${sx-42+i*42} ${sy+30})" opacity="${i<mdAmb?1:.2}">${dmCar('#fff',true)}</g>`;
+  if(mdTrip){
+    const d='M'+mdTrip.path.map(k=>N[k][0]+' '+N[k][1]).join('L');
+    h+=`<g>${dmCar('#fff',true)}<animateMotion dur="2.4s" begin="indefinite" fill="freeze" path="${d}"/></g>`;
+  }
+  // 優先佇列
+  h+=`<rect x="10" y="402" width="700" height="104" rx="10" fill="#0a2436"/>`+dmT(24,421,'派遣順序 ▶（分數高者先派）',12,'#9ab7c8','start');
+  mdP.slice(0,10).forEach((p,i)=>{const x=44+i*62;
+    h+=`<circle cx="${x}" cy="451" r="19" fill="${i?'#123449':'#1d4f66'}" stroke="${TRI[p.t]}" stroke-width="3"/>`+dmIcon('person',x,451,TRI[p.t])+dmT(x,486,'#'+p.id,11)+dmT(x,502,p.w+'分',11)+dmT(x+16,436,i+1,11,'#fff')});
+  if(!mdP.length)h+=dmT(360,456,'佇列已清空',14,'#8faab9');
+  const sv=document.getElementById('mdNet');sv.innerHTML=h;
+  sv.querySelector('animateMotion')?.beginElement();
+}
+function mdDispatch(){
+  const p=mdP[0];if(!p)return dmOut('佇列已空，請新增傷患。');
+  if(!mdAmb)return dmOut('沒有待命的救護車，請先按「完成任務」釋出車輛。');
+  const d=shDist(p.s),c=[0,1].filter(j=>mdBeds[j]>0).sort((a,b)=>d[shSites[a]]-d[shSites[b]]);
+  if(!c.length)return dmOut('醫院床位已滿。');
+  const j=c[0];mdP.shift();mdAmb--;mdBeds[j]--;
+  mdTrip={t:p.t,path:dmPath('J2',p.s).concat(dmPath(p.s,shSites[j]).slice(1))};mdDraw();
+  dmOut(`派遣 #${p.id}（${TRN[p.t]}）：${N[p.s][2]} → 醫院 ${j+1}（${d[shSites[j]]} 分），扣除 1 輛救護車與 1 張病床。`);
+}
+function mdAdd(){const p={id:mdSeq++,t:rnd(3),w:rnd(30)+3,s:shKeys[rnd(3)]};mdP.push(p);mdTrip=null;mdDraw();dmOut(`${N[p.s][2]} 新增傷患 #${p.id}（${TRN[p.t]}），佇列依分數重新排序。`)}
+function mdDone(){if(mdAmb<3)mdAmb++;mdTrip=null;mdDraw();dmOut('一輛救護車完成任務，回到待命。')}
+
+/* ===== 4-3 撤離優先序 ===== */
+let pqP,pqSent;
+const pqS=p=>p.d*6+p.v*4+p.w*.8;
+const PQI={'長者':'elder','一般':'person','病患':'patient','孕婦':'preg','身障者':'wheel'};
+function pqInit(){pqP=[[8,9,20,'長者'],[6,3,45,'一般'],[9,5,10,'病患'],[4,8,35,'孕婦'],[5,6,5,'身障者']].map((x,i)=>({id:104+i,d:x[0],v:x[1],w:x[2],n:x[3]}));pqSent=0;document.getElementById('pqNet').innerHTML='';pqDraw()}
+function pqDraw(){
+  pqP.sort((a,b)=>pqS(b)-pqS(a));
+  const sv=document.getElementById('pqNet');
+  if(!sv.firstChild){
+    sv.innerHTML=`<path d="M10 322H710" stroke="#527389" stroke-width="3"/><g id="pqBus"></g><g id="pqQ"></g>`;
+  }
+  let bus=`<rect x="18" y="248" width="112" height="60" rx="12" fill="#54d2dc"/>${[0,1,2].map(i=>`<rect x="${28+i*32}" y="258" width="26" height="20" rx="4" fill="#0a2436"/>`).join('')}<circle cx="44" cy="310" r="11" fill="#0a2436" stroke="#fff" stroke-width="3"/><circle cx="106" cy="310" r="11" fill="#0a2436" stroke="#fff" stroke-width="3"/>`;
+  bus+=dmT(74,346,`已撤離 ${pqSent} 人`,13)+dmT(74,232,'◀ 下一位上車',12,'#54d2dc');
+  sv.querySelector('#pqBus').innerHTML=bus;
+  const q=sv.querySelector('#pqQ');
+  [...q.children].forEach(g=>{if(!pqP.some(p=>String(p.id)===g.dataset.k))g.remove()});
+  pqP.forEach((p,i)=>{
+    let g=q.querySelector(`[data-k="${p.id}"]`);
+    if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.dataset.k=p.id;g.style.transition='transform .6s';q.append(g)}
+    const k=170/Math.max(110,...pqP.map(pqS));
+    let y=240,h='';
+    [[p.d*6,'#e66b72'],[p.v*4,'#f3a66e'],[p.w*.8,'#54d2dc']].forEach(([v,c])=>{const H=v*k;y-=H;h+=`<rect x="-14" y="${y}" width="28" height="${H}" fill="${c}"/>`});
+    h+=dmT(0,y-8,Math.round(pqS(p))+' 分',13);
+    h+=`<circle cy="278" r="24" fill="${i?'#123449':'#1d4f66'}" stroke="${i?'#527389':'#54d2dc'}" stroke-width="3"/>`+dmIcon(PQI[p.n],0,278,'#fff',1.25)+dmT(0,346,p.n,13)+dmT(0,364,'#'+p.id,11,'#8faab9');
+    g.innerHTML=h;g.style.transform=`translateX(${195+i*108}px)`;
+  });
+}
+function pqSort(){pqDraw();dmOut('依「危險程度、弱勢程度、等待時間」重新計算分數並排序。')}
+function pqRisk(){if(!pqP.length)return;const p=pqP[rnd(pqP.length)];p.d=Math.min(10,p.d+3);pqDraw();dmOut(`個案 ${p.id} 風險升高，紅色區段變高，排名重新調整。`)}
+function pqWait(){pqP.forEach(p=>p.w+=10);pqDraw();dmOut('時間經過 10 分鐘，所有人的等待時間（青色）都增加。')}
+function pqGo(){const p=pqP.shift();if(!p)return dmOut('已沒有待撤離個案。');pqSent++;pqDraw();dmOut(`派車載送個案 ${p.id}（${p.n}），由優先佇列最前面取出。`)}
+
+/* ===== 5-1 物資庫存 ===== */
+const IVM=['飲水','藥品','食物'],IVI={'飲水':['drop','#54d2dc'],'藥品':['med','#b794f6'],'食物':['food','#f4d35e']};
+let ivE,ivB;
+const ivGap=e=>Math.max(0,e.d-e.s);
+function ivInit(){ivE=[];shKeys.forEach((k,i)=>IVM.forEach((m,j)=>ivE.push({k:k+m,site:k,m,s:[60,40,90,30,80,50,70,20,60][i*3+j],d:[100,90,80,110,70,60,90,80,50][i*3+j]})));ivB=[['飲水',120,3],['藥品',40,9],['食物',200,5],['藥品',60,2],['飲水',150,14]].map((x,i)=>({id:i,m:x[0],q:x[1],days:x[2]}));ivDraw()}
+function ivDraw(){
+  const rank=[...ivE].filter(e=>ivGap(e)>0).sort((a,b)=>ivGap(b)-ivGap(a));
+  const k=130/Math.max(130,...ivE.map(e=>Math.max(e.s,e.d)));
+  let h='';
+  shKeys.forEach((key,i)=>{
+    const x=12+i*236,B=232;
+    h+=`<path d="M${x} 56L${x+112} 14 ${x+224} 56V${B+36}H${x}Z" fill="#0a2436" stroke="#426579" stroke-width="2"/>`+dmT(x+112,48,N[key][2]+' 倉庫',14);
+    ivE.filter(e=>e.site===key).forEach((e,j)=>{
+      const cx=x+44+j*68,[ic,c]=IVI[e.m],gap=ivGap(e),r=rank.indexOf(e);
+      h+=`<rect x="${cx-20}" y="${B-140}" width="40" height="140" rx="6" fill="#1d4358"/><rect x="${cx-20}" y="${B-e.s*k}" width="40" height="${e.s*k}" rx="3" fill="${c}"/>`;
+      if(gap)h+=`<rect x="${cx-20}" y="${B-e.d*k}" width="40" height="${gap*k}" fill="#e66b72" fill-opacity=".3" stroke="#e66b72" stroke-width="1.500" stroke-dasharray="4 3"/>`;
+      h+=`<path d="M${cx-25} ${B-e.d*k}h50" stroke="#fff" stroke-width="2"/>`+dmIcon(ic,cx,B+18,c);
+      h+=dmT(cx,B+54,gap?'缺 '+gap:'充足',12,gap?'#e66b72':'#72cda8');
+      if(r>=0&&r<3)h+=`<circle cx="${cx}" cy="${B-e.d*k-15}" r="11" fill="#e66b72"/>`+dmT(cx,B-e.d*k-11,r+1,12,'#fff');
+    });
+  });
+  // FEFO 輸送帶
+  ivB.sort((a,b)=>a.days-b.days);
+  h+=dmT(12,320,'◀ 出貨口（最早到期先發放）',12,'#9ab7c8','start')+`<rect x="12" y="404" width="696" height="14" rx="7" fill="#426579"/>`+Array.from({length:18},(_,i)=>`<circle cx="${30+i*39}" cy="411" r="3.500" fill="#0a2436"/>`).join('');
+  ivB.forEach((b,i)=>{
+    const x=30+i*136,c=b.days<=3?'#e66b72':b.days<=7?'#f3a66e':'#72cda8',[ic,ci]=IVI[b.m];
+    h+=`<rect x="${x}" y="336" width="112" height="68" rx="8" fill="#123449" stroke="${c}" stroke-width="${i?2:4}"/>`+dmIcon(ic,x+28,362,ci,1.2)+dmT(x+78,367,'×'+b.q,15);
+    h+=`<rect x="${x+10}" y="386" width="92" height="7" rx="3" fill="#1d4358"/><rect x="${x+10}" y="386" width="${92*Math.min(1,b.days/14)}" height="7" rx="3" fill="${c}"/>`+dmT(x+56,436,b.days+' 天到期',12,c);
+  });
+  if(!ivB.length)h+=dmT(360,375,'批次已發放完畢',14,'#8faab9');
+  document.getElementById('ivNet').innerHTML=h;
+}
+function ivCalc(){ivDraw();dmOut('缺口 = 需求（白線）− 庫存（色塊），以最大堆積取出缺口最大者；紅色圓圈 1～3 為補貨優先序。')}
+function ivDemand(){const e=ivE[rnd(9)];e.d+=50;ivDraw();dmOut(`${N[e.site][2]} 的${e.m}需求暴增 50，缺口重新排序。`)}
+function ivRestock(){const e=[...ivE].sort((a,b)=>ivGap(b)-ivGap(a))[0];e.s+=60;ivDraw();dmOut(`對缺口最大的 ${N[e.site][2]}·${e.m} 補貨 60，缺口縮小。`)}
+function ivIssue(){const b=ivB.shift();if(!b)return dmOut('沒有可發放的批次。');ivDraw();dmOut(`依 FEFO 發放最早到期的批次：${b.m} ${b.q} 件（${b.days} 天到期）。`)}
+
+/* ===== 5-2 載運清單（0/1 背包） ===== */
+const CGI=[['醫療箱',30,90,'#e66b72','med'],['飲水',50,80,'#54d2dc','drop'],['發電機',55,120,'#f4d35e','gen'],['帳篷',40,50,'#b794f6','tent'],['糧食',35,70,'#f3a66e','food'],['通訊設備',15,65,'#72cda8','radio']].map(x=>({n:x[0],w:x[1],v:x[2],c:x[3],i:x[4]}));
+let cgCap,cgSel,cgMode;
+function cgInit(){cgCap=100;cgSel=null;cgMode='';cgDraw()}
+function cgPick(mode){
+  const C=cgCap;
+  if(mode==='g'){let r=0;return CGI.map((_,i)=>i).sort((a,b)=>CGI[b].v/CGI[b].w-CGI[a].v/CGI[a].w).filter(i=>r+CGI[i].w<=C&&(r+=CGI[i].w))}
+  const dp=CGI.map(()=>0).concat(0).map(()=>Array(C+1).fill(0));
+  CGI.forEach((x,i)=>{for(let c=0;c<=C;c++){dp[i+1][c]=dp[i][c];if(c>=x.w)dp[i+1][c]=Math.max(dp[i+1][c],dp[i][c-x.w]+x.v)}});
+  let c=C,sel=[];for(let i=CGI.length;i>0;i--)if(dp[i][c]!==dp[i-1][c]){sel.push(i-1);c-=CGI[i-1].w}return sel;
+}
+function cgDraw(){
+  const sel=cgSel||[],W=sel.reduce((a,i)=>a+CGI[i].w,0),V=sel.reduce((a,i)=>a+CGI[i].v,0);
+  // 貨車：車斗長度代表載重上限
+  const u=Math.min(3.2,540/cgCap),bed=cgCap*u,x0=24;
+  let h=`<path d="M${x0-8} 66V164H${x0+bed+8}V66" fill="none" stroke="#9ab7c8" stroke-width="5"/>`;
+  h+=`<path d="M${x0+bed+16} 90h48l36 38v40h-84Z" fill="#54d2dc"/><path d="M${x0+bed+28} 100h30l22 26h-52Z" fill="#0a2436"/>`;
+  h+=[x0+30,x0+74,x0+bed+60].map(x=>`<circle cx="${x}" cy="180" r="18" fill="#0a2436" stroke="#9ab7c8" stroke-width="5"/>`).join('');
+  let x=x0;
+  sel.forEach(i=>{const it=CGI[i],w=it.w*u;h+=`<rect x="${x+1}" y="76" width="${w-2}" height="84" rx="6" fill="${it.c}"/>`+dmIcon(it.i,x+w/2,108,'#0a2436',1.5)+`<text x="${x+w/2}" y="146" text-anchor="middle" fill="#05141f" font-size="11" font-weight="800">${w>=80?it.n:it.n.slice(0,2)}</text>`;x+=w});
+  h+=dmT(24,31,`載重 ${W} / ${cgCap}`,14,'#fff','start')+`<rect x="194" y="19" width="160" height="12" rx="6" fill="#1d4358"/><rect x="194" y="19" width="${160*W/cgCap}" height="12" rx="6" fill="#72cda8"/>`;
+  h+=dmT(390,31,`價值 ${V}`,14,'#fff','start')+`<rect x="510" y="19" width="170" height="12" rx="6" fill="#1d4358"/><rect x="510" y="19" width="${170*Math.min(1,V/400)}" height="12" rx="6" fill="#f4d35e"/>`;
+  if(cgMode)h+=dmT(360,52,cgMode,12,'#54d2dc');
+  // 倉庫地面上的物資：箱子越大越重，下方長條為價值
+  h+=`<path d="M10 318H710" stroke="#527389" stroke-width="3"/>`+dmT(12,224,'待裝物資（箱子越大越重，黃條越長價值越高）',12,'#9ab7c8','start');
+  CGI.forEach((it,i)=>{const cx=64+i*118,s=34+it.w*.7,on=sel.includes(i);
+    h+=on?`<rect x="${cx-s/2}" y="${316-s}" width="${s}" height="${s}" rx="7" fill="none" stroke="${it.c}" stroke-width="2" stroke-dasharray="5 4" opacity=".5"/>`+dmIcon('check',cx,316-s/2,it.c)
+         :`<rect x="${cx-s/2}" y="${316-s}" width="${s}" height="${s}" rx="7" fill="#123449" stroke="${it.c}" stroke-width="2.500"/>`+dmIcon(it.i,cx,316-s/2,it.c,s/38);
+    h+=dmT(cx,342,it.n,12)+dmT(cx,362,'重 '+it.w,11,'#8faab9')+`<rect x="${cx-35}" y="371" width="${it.v*.58}" height="7" rx="3" fill="#f4d35e"/>`+dmT(cx,398,'值 '+it.v,11,'#f4d35e');
+  });
+  document.getElementById('cgNet').innerHTML=h;
+}
+function cgRun(m){cgSel=cgPick(m);cgMode=m==='dp'?'背包最佳解':'價值密度貪婪法';cgDraw();dmOut(m==='dp'?'背包最佳解：在載重限制下，窮盡組合找出總價值最高的載運清單。':'貪婪法：依「價值 ÷ 重量」由高到低裝車，快但不一定最佳。')}
+function cgCapChg(d){cgCap=Math.max(40,cgCap+d);if(cgSel)cgSel=cgPick(cgMode==='價值密度貪婪法'?'g':'dp');cgDraw();dmOut(`車輛載重上限調整為 ${cgCap}。`)}
+
+/* ===== 5-3 搶修順序（拓撲排序） ===== */
+const RPT=[['道路清障',80,160,[],'road'],['橋梁檢修',250,70,[0],'bridge'],['電力搶修',250,250,[0],'gen'],['通訊設備',440,70,[2],'radio'],['供水設備',440,250,[2],'drop'],['避難所復電',630,160,[3,4],'house']].map(x=>({n:x[0],x:x[1],y:x[2],pre:x[3],i:x[4]}));
+let rpDone,rpOrd;
+function rpInit(){rpDone=RPT.map(()=>false);rpOrd=null;rpDraw()}
+const rpReady=i=>!rpDone[i]&&RPT[i].pre.every(p=>rpDone[p]);
+function rpTopo(){const d=[...rpDone],o=[];for(let g=0;g<20;g++){const r=RPT.map((_,i)=>i).filter(i=>!d[i]&&RPT[i].pre.every(p=>d[p]));if(!r.length)break;r.forEach(i=>{o.push(i);d[i]=true})}return o}
+function rpDraw(){
+  let h='<defs><marker id="rpA" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#9ab7c8"/></marker></defs>';
+  RPT.forEach(t=>t.pre.forEach(p=>{const a=RPT[p],dx=t.x-a.x,dy=t.y-a.y,L=Math.hypot(dx,dy),done=rpDone[p];h+=`<line x1="${a.x+dx/L*42}" y1="${a.y+dy/L*42}" x2="${t.x-dx/L*44}" y2="${t.y-dy/L*44}" stroke="${done?'#72cda8':'#9ab7c8'}" stroke-width="2" ${done?'':'stroke-dasharray="6 5"'} marker-end="url(#rpA)"/>`}));
+  RPT.forEach((t,i)=>{
+    const done=rpDone[i],ready=rpReady(i),c=done?'#72cda8':ready?'#54d2dc':'#527389',o=rpOrd?rpOrd.indexOf(i):-1;
+    if(ready)h+=`<circle cx="${t.x}" cy="${t.y}" r="36" fill="none" stroke="#54d2dc" stroke-width="2"><animate attributeName="r" values="36;45;36" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;.1;.9" dur="1.8s" repeatCount="indefinite"/></circle>`;
+    h+=`<circle cx="${t.x}" cy="${t.y}" r="35" fill="${done?'#123f3a':'#123449'}" stroke="${c}" stroke-width="4"/>`+dmIcon(t.i,t.x,t.y,done||ready?c:'#8fabbc',1.7)+dmT(t.x,t.y+58,t.n,13);
+    if(done)h+=`<circle cx="${t.x+27}" cy="${t.y-25}" r="12" fill="#72cda8"/>`+dmIcon('check',t.x+27,t.y-25,'#05141f',.75);
+    if(o>=0)h+=`<circle cx="${t.x-27}" cy="${t.y-25}" r="12" fill="#fff"/><text x="${t.x-27}" y="${t.y-20}" text-anchor="middle" fill="#05141f" font-size="13" font-weight="800">${o+1}</text>`;
+  });
+  document.getElementById('rpNet').innerHTML=h;
+}
+function rpOrder(){rpOrd=rpTopo();rpDraw();dmOut(rpOrd.length?'搶修順序（拓撲排序）：'+rpOrd.map(i=>RPT[i].n).join(' → ')+'\n圖上白色圓圈數字為施工順序，箭頭指向者必須等前置完成。':'所有工程已完成。')}
+function rpStep(){const r=RPT.map((_,i)=>i).filter(rpReady).slice(0,2);if(!r.length)return dmOut('沒有可施工的工程，全部已完成。');r.forEach(i=>rpDone[i]=true);if(rpOrd)rpOrd=rpTopo();rpDraw();dmOut(r.length+' 支搶修隊完成：'+r.map(i=>RPT[i].n).join('、')+'。後續工程陸續轉為「可施工」。')}
+function rpBreak(){const d=RPT.map((_,i)=>i).filter(i=>rpDone[i]);if(!d.length)return dmOut('尚未有已完成的工程，請先按「執行下一步」。');const i=d[rnd(d.length)];rpDone[i]=false;
+  for(let g=0;g<RPT.length;g++)RPT.forEach((t,j)=>{if(t.pre.some(p=>!rpDone[p]))rpDone[j]=false});
+  if(rpOrd)rpOrd=rpTopo();rpDraw();dmOut(`${RPT[i].n} 再度損壞，需重新施工；依賴它的工程也回到等待。`)}
+const REAL={road:rdInit,route:rtInit,backup:bkInit,shelter:shInit,medical:mdInit,priority:pqInit,inventory:ivInit,cargo:cgInit,repair:rpInit};
+function claim(demo){$$('[id="demooutput"]').forEach(e=>{if(e.closest('.pdemo')&&!demo.contains(e))e.removeAttribute('id')});const o=demo.querySelector('.dout');if(o)o.id='demooutput'}
+function mountDemo(arena,type){
+  const demo=arena.querySelector('.demo'),mk=c=>{const d=document.createElement('div');d.className=c;return d};
+  if(REAL[type]){
+    demo.innerHTML=demoMarkup(type)+'<div class="dout">點選路段或按鈕，觀察結果。</div>';
+    const stage=mk('stage'),side=mk('side'),btns=mk('btns'),out=demo.querySelector('.dout'),rest=[];
+    [...demo.children].forEach(el=>{if(el===out)return;if(el.tagName==='BUTTON')btns.append(el);else if(el.matches('.chips,.legendrow,.mapscroll'))stage.append(el);else if(el.tagName.toLowerCase()==='svg'){const w=mk('mapscroll');w.append(el);stage.append(w)}else rest.push(el)});
+    side.append(btns,out,...rest);demo.append(stage,side);claim(demo);REAL[type]();
+  }
+}
+$$('.pdemo').forEach(a=>{const bs=[...a.querySelectorAll('.p2-tabs button')],sel=t=>{bs.forEach(b=>b.classList.toggle('on',b.dataset.t===t));mountDemo(a,t)};bs.forEach(b=>b.onclick=()=>sel(b.dataset.t));a.querySelector('.demo').addEventListener('pointerdown',e=>claim(e.currentTarget),true);sel(bs[0].dataset.t)});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-p]');if(t)document.getElementById(t.dataset.p)?.scrollIntoView({behavior:still?'auto':'smooth'})});
+addEventListener('keydown',e=>{if(e.key==='Escape'){drawer(false);setNav(null)}});
 /* 指揮中心管線與互動 */
 const gColors=['var(--g0)','var(--g1)','var(--g2)','var(--g3)','var(--g4)'];
-$('#ccPipe').innerHTML=modules.map((m,i)=>`<button type="button" class="pc" style="--c:${gColors[Math.floor(i/3)]}" data-m="${i}"><b>${m.num}</b><span>${m.title.slice(0,4)}</span></button>`).join('');
+$('#ccPipe').innerHTML=PN.map((n,i)=>`<button type="button" class="pc" style="--c:${gColors[i]}" data-p="prob${i+1}"><b>0${i+1}</b><span>${n.slice(4)}</span></button>`).join('');
 $('#ccKpi').innerHTML=[
   {t:'受災彙整總數',v:'340 人',s:'花蓮縣指揮樹 DFS 即時彙總',cls:'hot'},
   {t:'受阻隔離聚落',v:'2 處',s:'Disjoint Set 偵測和平／崇德受阻',cls:'warn'},
@@ -1692,13 +1818,13 @@ function ccAdd(){}
 function ccProc(){
   $$('#ccPipe .pc').forEach((el,i)=>{el.classList.remove('lit');setTimeout(()=>el.classList.add('lit'),i*70)});
   const o=$('#command #demooutput');
-  if(o)o.textContent='已觸發完整應變管線：1-1 建檔 → 1-3 指揮樹彙整 → 2-2 稀疏矩陣定位 → 3-2 Dijkstra 路徑 → 4-1 容量分配 → 5-2 載運排程。';
+  if(o)o.textContent='已觸發完整應變管線：問題一 指揮樹彙整 → 問題二 稀疏矩陣與孤島 → 問題三 Dijkstra 路徑 → 問題四 容量分配 → 問題五 載運與搶修排程。';
 }
 let ccTimer=null;
 function ccAuto(){if(ccTimer){clearInterval(ccTimer);ccTimer=null;$('#ccAutoBtn').textContent='▶ 自動演練';return}ccProc();$('#ccAutoBtn').textContent='⏸ 停止演練';ccTimer=setInterval(ccProc,3500)}
 function ccSetTab(idx){$$('#ccTabs button').forEach((b,i)=>b.classList.toggle('on',i===idx));$$('.cc-pane').forEach((p,i)=>p.hidden=i!==idx)}
 $('#ccTabs').innerHTML=groups.map((g,i)=>`<button type="button" class="${i?'':'on'}" style="--c:${gColors[i]}" onclick="ccSetTab(${i})">${g.name.slice(0,4)}</button>`).join('');
-$('#ccPanes').innerHTML=groups.map((g,i)=>`<div class="cc-pane"${i?' hidden':''}><div class="cc-card" style="--c:${gColors[i]}"><div class="cch"><b>${g.name}</b><small>${g.en}</small></div><p>${g.q}</p><div class="cc-btns">${items(i).map(([m,idx])=>`<button type="button" data-m="${idx}">${m.num} ${m.title}</button>`).join('')}</div></div></div>`).join('');
+$('#ccPanes').innerHTML=groups.map((g,i)=>`<div class="cc-pane"${i?' hidden':''}><div class="cc-card" style="--c:${gColors[i]}"><div class="cch"><b>${g.name}</b><small>${g.en}</small></div><p>${g.q}</p><div class="cc-btns"><button type="button" data-p="prob${i+1}">前往${PN[i].slice(0,3)}互動模擬 →</button></div></div></div>`).join('');
 
 /* 花蓮避難收容地圖 */
 function initShelters(){
@@ -1728,31 +1854,46 @@ function initShelters(){
   renderShelters();
 }
 
-/* 跑馬燈、核心技術、流程與初始化 */
-$('#marq').textContent='HUALIEN SMART DISASTER RESPONSE · HIERARCHICAL TREE · SPARSE MATRIX · DISJOINT SET · DIJKSTRA · MAX FLOW · '.repeat(4);
-$('#features').innerHTML=[
-  ['階層指揮樹與 DFS','以陣列空間儲存完全二元樹，警報由上而下傳達，受災人數與物資由下往上遞迴彙整。'],
-  ['稀疏矩陣與快速轉置','僅儲存發生災情的村里格子大幅節省空間，轉置後可秒查同類災情分布。'],
-  ['Disjoint Set 孤島判別','即時合併相連受阻村里，精準識別聯外道路切斷的孤島聚落。'],
-  ['多目標路徑與資源調度','結合 Dijkstra、Yen 備援路徑、最大流與 0/1 背包完成撤離與物資載運。']
-].map(f=>`<div class="feature rv"><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+/* tech, flow, banner */
+const ico=d=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${d}</svg>`;
+$('#features').innerHTML=[['<circle cx="9" cy="36" r="5"/><circle cx="24" cy="10" r="5"/><circle cx="39" cy="32" r="5"/><path d="M12 32l9-18M27 14l10 14M14 36l20-3"/>','圖與路徑搜尋','Graph、BFS、Dijkstra、Yen\'s，掌握可達性與撤離路線。'],['<circle cx="24" cy="9" r="5"/><circle cx="12" cy="25" r="5"/><circle cx="36" cy="25" r="5"/><circle cx="24" cy="40" r="4"/><path d="M21 13l-6 8M27 13l6 8M15 29l7 8"/>','樹與優先佇列','Heap、AVL、Leftist Tree，維持動態的撤離與救護順序。'],['<path d="M7 15l17-9 17 9v19L24 43 7 34zM7 15l17 9 17-9M24 24v19"/>','資源最佳化','Max Flow、背包、VRP，在容量與載重限制下分配資源。'],['<rect x="5" y="7" width="13" height="10"/><rect x="30" y="19" width="13" height="10"/><rect x="5" y="31" width="13" height="10"/><path d="M18 12h8l4 10M18 36h8l4-10"/>','排程與連接','DAG、拓撲排序、MST，安排搶修順序與臨時連接。']].map((f,i)=>`<div class="feature rv" style="--d:${i*.1}s">${ico(f[0])}<h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
+$('#marq').textContent='GRAPH · DIJKSTRA · HEAP · AVL TREE · MAX FLOW · KNAPSACK · VRP · TOPOLOGICAL SORT · MST · '.repeat(4);
+$('#flowline').innerHTML=[['災情回報','更新道路與設施狀態'],['可達分析','找出孤立聚落與可行路線'],['需求排序','依危險、弱勢與等待時間'],['資源調度','分配避難所、車輛與物資'],['搶修復原','依任務依賴恢復連接']].map((f,i)=>`<div class="fstep"><b>${pad(i+1)}</b><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
 
-$('#flowline').innerHTML=[
-  ['01','階層通報','村里與收容點回報受災人數與物資需求。'],
-  ['02','狀態定位','稀疏矩陣建檔並以 Disjoint Set 標出孤島。'],
-  ['03','路徑規劃','避開斷路路段，計算撤離與備援路線。'],
-  ['04','優先排程','依危險與弱勢程度排序救護與撤離。'],
-  ['05','載運搶修','0/1 背包最佳化載重並排定設施搶修。']
-].map(s=>`<div class="fstep lit rv"><b>${s[0]}</b><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+
+/* globe */
+const cv=$('#globe'),cx=cv.getContext('2d'),pts=[...Array(150)].map((_,i)=>{const y=1-i/149*2,r=Math.sqrt(1-y*y),a=i*2.39996;return[Math.cos(a)*r,y,Math.sin(a)*r]}),links=[];
+pts.forEach((p,i)=>pts.forEach((q,j)=>{if(j>i&&Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])<.36)links.push([i,j])}));
+let ang=.6,vel=.0025,gx=null,seen=false;
+function globe(){const c=Math.cos(ang),s=Math.sin(ang),P=pts.map(([x,y,z])=>{const X=x*c-z*s,Z=x*s+z*c,Y=y*.94-Z*.34,Z2=y*.34+Z*.94;return[560+X*470,560+Y*470,Z2]});cx.clearRect(0,0,1120,1120);
+cx.lineWidth=2;links.forEach(([i,j])=>{cx.strokeStyle=`rgba(8,127,152,${.07+(P[i][2]+1)*.19})`;cx.beginPath();cx.moveTo(P[i][0],P[i][1]);cx.lineTo(P[j][0],P[j][1]);cx.stroke()});
+P.forEach((p,i)=>{cx.fillStyle=i%17?`rgba(10,36,54,${.2+(p[2]+1)*.4})`:`rgba(232,121,60,${.35+(p[2]+1)*.32})`;cx.beginPath();cx.arc(p[0],p[1],(i%17?3:9)+(p[2]+1)*3,0,7);cx.fill()})}
+function spin(){if(seen&&!still){if(gx===null){ang+=vel;vel+=(.0025-vel)*.03}globe()}requestAnimationFrame(spin)}
+cv.style.touchAction='pan-y';cv.style.cursor='grab';cv.onpointerdown=e=>{gx=e.clientX;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(gx!==null){vel=(e.clientX-gx)*.006;ang+=vel;gx=e.clientX;globe()}};cv.onpointerup=cv.onpointercancel=()=>gx=null;
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
+
+/* banner: wireframe terrain */
+const bc=$('#contour'),bx=bc.getContext('2d'),NX=46,NZ=32;let bw=0,bh=0,bseen=false,bt=0;
+const peaks=[[-.55,-.2,.95,.34],[.1,.15,1.15,.28],[.65,-.35,.8,.3],[-.1,-.7,.55,.4],[.5,.6,.6,.36],[-.7,.55,.5,.3]];
+const TH=[...Array(NZ+1)].map((_,j)=>[...Array(NX+1)].map((_,i)=>{const u=i/NX*2-1,v=j/NZ*2-1;let y=Math.sin(u*7+v*3)*.025+Math.cos(v*9-u*2)*.02;peaks.forEach(([px,pz,ph,pw])=>y+=ph*.55*Math.exp(-((u-px)**2+(v-pz)**2)/(pw*pw*.5)));return y}));
+function bsize(){const d=Math.min(devicePixelRatio||1,2);bw=bc.offsetWidth;bh=bc.offsetHeight;bc.width=bw*d;bc.height=bh*d;bx.setTransform(d,0,0,d,0,0);terrain()}
+function terrain(){bx.clearRect(0,0,bw,bh);const yw=.35+Math.sin(bt*.00018)*.35,c=Math.cos(yw),s=Math.sin(yw),pt=.62,cp=Math.cos(pt),sp=Math.sin(pt),S=Math.max(bw*.46,bh*.55);
+ const pr=(i,j)=>{const x=(i/NX*2-1)*1.5,z=(j/NZ*2-1),y=TH[j][i]*1.1,X=x*c-z*s,Z=x*s+z*c,Y=y*cp+Z*sp,D=Z*cp-y*sp,k=1/(1+D*.1);return[bw/2+X*k*S,bh*.62-Y*k*S,D,TH[j][i]]};
+ const G=[...Array(NZ+1)].map((_,j)=>[...Array(NX+1)].map((_,i)=>pr(i,j)));bx.lineWidth=1;
+ const seg=(a,b)=>{const hgt=Math.min(1,(a[3]+b[3])/1.1),al=Math.max(.04,.3-((a[2]+b[2])/2+1)*.07)+hgt*.2;bx.strokeStyle=`rgba(${Math.round(84+hgt*140)},${Math.round(210+hgt*30)},${Math.round(220+hgt*30)},${Math.min(.5,al)})`;bx.beginPath();bx.moveTo(a[0],a[1]);bx.lineTo(b[0],b[1]);bx.stroke()};
+ for(let j=0;j<=NZ;j++)for(let i=0;i<NX;i++)seg(G[j][i],G[j][i+1]);for(let i=0;i<=NX;i++)for(let j=0;j<NZ;j++)seg(G[j][i],G[j+1][i])}
+function bloop(t){if(bseen&&!still){bt=t;terrain()}requestAnimationFrame(bloop)}
+bsize();addEventListener('resize',bsize);new IntersectionObserver(e=>{bseen=e[0].isIntersecting;if(bseen)terrain()}).observe($('#banner'));if(!still)requestAnimationFrame(bloop);
 
 /* 啟動與捲動動畫 */
-go(0);renderCards(-1);solve();p1Render();p2Render();initShelters();requestAnimationFrame(tick);
+go(0);solve();p1Render();p2Render();initShelters();globe();requestAnimationFrame(tick);requestAnimationFrame(spin);
 let pct=0;const ld=setInterval(()=>{pct=Math.min(100,pct+18);$('#loadNum').innerHTML=`${pct}<span>%</span>`;$('#loadBar').style.width=pct+'%';if(pct>=100){clearInterval(ld);$('#loader').classList.add('done');document.body.classList.remove('lock')}},45);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
 $$('.rv').forEach(el=>io.observe(el));
-addEventListener('scroll',()=>{storyScroll();$('#header').classList.toggle('solid',scrollY>60);$('#top').classList.toggle('show',scrollY>500)},{passive:true});
+function flowBanner(){const f=$('#flowline').getBoundingClientRect(),p=clamp((innerHeight*.85-f.top)/(innerHeight*.5));$('#flowline').style.setProperty('--p',p);$$('.fstep').forEach((x,i)=>x.classList.toggle('lit',p>=i/4.4+.02));const b=$('#banner').getBoundingClientRect();if(!still)$('#contour').style.transform=`translateY(${clamp((innerHeight-b.top)/(innerHeight+b.height))*14-7}%)`}
+addEventListener('scroll',()=>{storyScroll();flowBanner();$('#header').classList.toggle('solid',scrollY>60);$('#top').classList.toggle('show',scrollY>500)},{passive:true});addEventListener('resize',flowBanner);flowBanner();
 $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
-sync();
+
 </script>
 </body>
 </html>
