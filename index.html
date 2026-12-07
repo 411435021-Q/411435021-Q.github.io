@@ -688,9 +688,6 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
 <div id="drawer"></div>
 
 <main>
-<section class="hero" id="home" aria-label="主視覺輪播"><div id="slides"></div>
-<div class="heroctl"><span id="hNum">01</span><div class="bars" id="bars"></div><span>05</span><button class="arrowbtn" id="hPrev" aria-label="上一張">←</button><button class="arrowbtn" id="hNext" aria-label="下一張">→</button><span class="scrollhint">SCROLL<i></i></span></div>
-</section>
 
 <!-- ==================== 新增最前方區塊：一、主題 與 二、花蓮防災背景 ==================== -->
 <section id="hualien-context" class="wrap">
@@ -930,11 +927,6 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
   </div>
 </div></section>
 <div class="marquee" aria-hidden="true"><div id="marq"></div></div>
-
-<section id="tech" class="wrap"><div class="tech">
-<div class="rv"><canvas id="globe" width="1120" height="1120" role="img" aria-label="旋轉的節點網路球體"></canvas></div>
-<div><div class="sechead rv"><div><div class="kicker">CORE TECHNOLOGY</div><h2>資料結構<br>與演算法</h2></div><p>以五大問題串接路網、人員、物資與設施，讓每一項建議都能說明依據。</p></div><div class="features" id="features"></div></div>
-</div></section>
 
 <section id="process" class="wrap" style="background:#fff">
 <div class="sechead rv"><div><div class="kicker">RESPONSE FLOW</div><h2>從災情到行動</h2></div><p>五個步驟，將複雜的災害情境轉化為清晰、可追蹤的行動方案。</p></div>
@@ -1434,31 +1426,14 @@ return `<svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet" aria-hidd
 
 
 const PN=['問題一','問題二','問題三','問題四','問題五'];
-$('#nav').innerHTML='<div class="navitem"><a href="#hualien-context">花蓮背景</a></div>'+PN.map((n,i)=>`<div class="navitem"><a href="#prob${i+1}">${n}</a></div>`).join('')+'<div class="navitem"><a href="#tech">核心技術</a></div>';
-const setNav=(el)=>$$('.navitem').forEach(n=>{n.classList.toggle('show',n===el&&!!n.querySelector('.mega'));const b=n.querySelector(':scope>button');if(b)b.setAttribute('aria-expanded',n===el);$('#header').classList.toggle('open',!!el?.querySelector('.mega'))});
+$('#nav').innerHTML='<div class="navitem"><a href="#hualien-context">花蓮背景</a></div>'+PN.map((n,i)=>`<div class="navitem"><a href="#prob${i+1}">${n}</a></div>`).join('');const setNav=(el)=>$$('.navitem').forEach(n=>{n.classList.toggle('show',n===el&&!!n.querySelector('.mega'));const b=n.querySelector(':scope>button');if(b)b.setAttribute('aria-expanded',n===el);$('#header').classList.toggle('open',!!el?.querySelector('.mega'))});
 $$('.navitem').forEach(n=>{n.onpointerenter=e=>{if(e.pointerType==='mouse')setNav(n)};const b=n.querySelector(':scope>button');if(b)b.onclick=()=>setNav(n.classList.contains('show')?null:n)});
 $('#header').onpointerleave=e=>{if(e.pointerType==='mouse')setNav(null)};
-$('#drawer').innerHTML='<h4>專案與背景</h4><a href="#hualien-context">花蓮智慧防災背景</a><h4>五大核心問題</h4>'+PN.map((n,i)=>`<a href="#prob${i+1}">${n}</a>`).join('')+'<h4>平台</h4><a href="#command">應變指揮中心</a><a href="#tech">核心技術</a><a href="#process">應變流程</a>';
+$('#drawer').innerHTML='<h4>專案與背景</h4><a href="#hualien-context">花蓮智慧防災背景</a><h4>五大核心問題</h4>'+PN.map((n,i)=>`<a href="#prob${i+1}">${n}</a>`).join('')+'<h4>平台</h4><a href="#command">應變指揮中心</a><a href="#process">應變流程</a>';
 function drawer(open){$('#drawer').classList.toggle('open',open);$('#header').classList.toggle('open',open);$('#burger').textContent=open?'✕':'☰';$('#burger').setAttribute('aria-expanded',open);document.body.classList.toggle('lock',open);if(open)$('#header').classList.remove('hide')}
 $('#burger').onclick=()=>drawer(!$('#drawer').classList.contains('open'));
 $$('#drawer a').forEach(a=>a.onclick=()=>drawer(false));
 $('#foot').innerHTML='<div><h4>花蓮智慧防災應變協作平台</h4>以花蓮為場域，整合災害通報、撤離路徑規劃、救護與撤離排程、物資載運之決策支援原型。</div><div><h4>五大核心問題</h4>'+PN.map((n,i)=>`<a href="#prob${i+1}">${n}</a>`).join('')+'</div>';
-
-const slidesData=[
-['HUALIEN SMART DISASTER RESPONSE','花蓮智慧防災<br>決策支援整合平台','以花蓮複合型災害為場域，串接災害通報、撤離路徑規劃、救護與撤離排程及物資載運。','prob1','前往問題一'],
-['DISASTER STATUS & MONITORING','即時更新災況<br>精準掌握孤島聚落','運用稀疏矩陣、快速轉置與 Disjoint Set，即時定位受災村里並判別受阻孤島。','prob2','前往問題二'],
-['EVACUATION ROUTES','蘇花與山區斷路時<br>找出下一條生路','即時更新路網狀態，辨識孤立聚落，規劃兼顧時間與風險的撤離路線。','prob3','前往問題三'],
-['PEOPLE & RESCUE','把有限的救援<br>留給最急的人','依危險程度、弱勢程度與等待時間排序，協調避難所、車輛與醫療資源。','prob4','前往問題四'],
-['SUPPLY & FACILITY','讓物資抵達<br>讓設施重新連接','掌握庫存缺口與效期，安排載運配送，依任務依賴排定搶修順序。','prob5','前往問題五']
-];
-$('#slides').innerHTML=slidesData.map((s,k)=>{const [a,b]=s[1].split('<br>');return `<div class="slide"><div class="bg s${k}"><div class="art">${netArt(0,k+5)}</div></div><div class="copy"><span class="mask"><span class="kicker">${s[0]}</span></span><h1><span class="mask" style="--d:.08s"><span>${a}</span></span><span class="mask" style="--d:.18s"><span>${b}</span></span></h1><span class="mask" style="--d:.28s"><p>${s[2]}</p></span><span class="mask" style="--d:.36s"><span><button class="cta" data-p="${s[3]}">${s[4]} <i>↗</i></button></span></span></div></div>`}).join('');
-$('#bars').innerHTML=slidesData.map((_,i)=>`<button aria-label="第 ${i+1} 張"><i></i></button>`).join('');
-let cur=0,elapsed=0,hold=false;
-function go(n){const S=$$('.slide');n=(n+5)%5;S.forEach((s,i)=>{s.classList.toggle('prev',i===cur&&i!==n);s.classList.toggle('on',i===n);s.inert=i!==n});cur=n;elapsed=0;$('#hNum').textContent=pad(n+1);$$('#bars i').forEach(b=>b.style.width=0)}
-$$('#bars button').forEach((b,i)=>b.onclick=()=>go(i));$('#hPrev').onclick=()=>go(cur-1);$('#hNext').onclick=()=>go(cur+1);
-let tx=null;$('#home').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});$('#home').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1))});
-$('#home .heroctl').onpointerenter=()=>hold=true;$('#home .heroctl').onpointerleave=()=>hold=false;
-let last=0;function tick(t){const d=Math.min(t-last,100);last=t;if(!still&&!hold&&!document.body.classList.contains('lock')&&scrollY<innerHeight*.6){elapsed+=d;if(elapsed>6500)go(cur+1)}const b=$$('#bars i')[cur];b.style.width=(still?100:clamp(elapsed/6500)*100)+'%';requestAnimationFrame(tick)}
 
 const story=[
 {w:'整合',tag:'ONE PLATFORM',h:'一個平台<br>五大決策面向',p:'向下捲動，逐層拆解災害現場需要掌握的資訊。',s:[['核心問題','5 Problems'],['應變面向','五大方向'],['系統模式','Demo 模擬']]},
@@ -1957,22 +1932,9 @@ function initShelters(){
 }
 
 /* tech, flow, banner */
-const ico=d=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${d}</svg>`;
-$('#features').innerHTML=[['<circle cx="9" cy="36" r="5"/><circle cx="24" cy="10" r="5"/><circle cx="39" cy="32" r="5"/><path d="M12 32l9-18M27 14l10 14M14 36l20-3"/>','圖與路徑搜尋','Graph、BFS、Dijkstra、Yen\'s，掌握可達性與撤離路線。'],['<circle cx="24" cy="9" r="5"/><circle cx="12" cy="25" r="5"/><circle cx="36" cy="25" r="5"/><circle cx="24" cy="40" r="4"/><path d="M21 13l-6 8M27 13l6 8M15 29l7 8"/>','樹與優先佇列','Heap、AVL、Leftist Tree，維持動態的撤離與救護順序。'],['<path d="M7 15l17-9 17 9v19L24 43 7 34zM7 15l17 9 17-9M24 24v19"/>','資源最佳化','Max Flow、背包、VRP，在容量與載重限制下分配資源。'],['<rect x="5" y="7" width="13" height="10"/><rect x="30" y="19" width="13" height="10"/><rect x="5" y="31" width="13" height="10"/><path d="M18 12h8l4 10M18 36h8l4-10"/>','排程與連接','DAG、拓撲排序、MST，安排搶修順序與臨時連接。']].map((f,i)=>`<div class="feature rv" style="--d:${i*.1}s">${ico(f[0])}<h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
 $('#marq').textContent='GRAPH · DIJKSTRA · HEAP · AVL TREE · MAX FLOW · KNAPSACK · VRP · TOPOLOGICAL SORT · MST · '.repeat(4);
 $('#flowline').innerHTML=[['災情回報','更新道路與設施狀態'],['可達分析','找出孤立聚落與可行路線'],['需求排序','依危險、弱勢與等待時間'],['資源調度','分配避難所、車輛與物資'],['搶修復原','依任務依賴恢復連接']].map((f,i)=>`<div class="fstep"><b>${pad(i+1)}</b><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
 
-
-/* globe */
-const cv=$('#globe'),cx=cv.getContext('2d'),pts=[...Array(150)].map((_,i)=>{const y=1-i/149*2,r=Math.sqrt(1-y*y),a=i*2.39996;return[Math.cos(a)*r,y,Math.sin(a)*r]}),links=[];
-pts.forEach((p,i)=>pts.forEach((q,j)=>{if(j>i&&Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])<.36)links.push([i,j])}));
-let ang=.6,vel=.0025,gx=null,seen=false;
-function globe(){const c=Math.cos(ang),s=Math.sin(ang),P=pts.map(([x,y,z])=>{const X=x*c-z*s,Z=x*s+z*c,Y=y*.94-Z*.34,Z2=y*.34+Z*.94;return[560+X*470,560+Y*470,Z2]});cx.clearRect(0,0,1120,1120);
-cx.lineWidth=2;links.forEach(([i,j])=>{cx.strokeStyle=`rgba(8,127,152,${.07+(P[i][2]+1)*.19})`;cx.beginPath();cx.moveTo(P[i][0],P[i][1]);cx.lineTo(P[j][0],P[j][1]);cx.stroke()});
-P.forEach((p,i)=>{cx.fillStyle=i%17?`rgba(10,36,54,${.2+(p[2]+1)*.4})`:`rgba(232,121,60,${.35+(p[2]+1)*.32})`;cx.beginPath();cx.arc(p[0],p[1],(i%17?3:9)+(p[2]+1)*3,0,7);cx.fill()})}
-function spin(){if(seen&&!still){if(gx===null){ang+=vel;vel+=(.0025-vel)*.03}globe()}requestAnimationFrame(spin)}
-cv.style.touchAction='pan-y';cv.style.cursor='grab';cv.onpointerdown=e=>{gx=e.clientX;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(gx!==null){vel=(e.clientX-gx)*.006;ang+=vel;gx=e.clientX;globe()}};cv.onpointerup=cv.onpointercancel=()=>gx=null;
-new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
 
 /* banner: wireframe terrain */
 const bc=$('#contour'),bx=bc.getContext('2d'),NX=46,NZ=32;let bw=0,bh=0,bseen=false,bt=0;
