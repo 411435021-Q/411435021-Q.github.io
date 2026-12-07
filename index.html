@@ -27,7 +27,7 @@ header{position:fixed;inset:0 0 auto;z-index:40;height:72px;padding:0 var(--pad)
 header.solid,header.open{background:#fff;color:var(--text);box-shadow:0 6px 30px rgba(5,25,40,.09)}
 header.hide{transform:translateY(-100%)}
 .brand{display:flex;gap:12px;align-items:center;font-weight:800;font-size:14px;white-space:nowrap}
-.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#5bd6dc,#126b89);display:grid;place-items:center;color:#fff;font-size:14px}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#5bd6dc,#126b89);display:grid;place-items:center;color:#fff;font-size:14px}\n.logo-tw{width:38px;height:42px;display:grid;place-items:center;flex:0 0 38px;color:var(--cyan)}\n.logo-tw svg{width:31px;height:42px;display:block;filter:drop-shadow(0 2px 5px rgba(84,210,220,.22))}
 .brand small{display:block;font-size:8px;letter-spacing:.2em;opacity:.6;font-weight:600}
 nav.main{display:flex;height:100%}
 .navitem{height:100%;display:flex;align-items:center}
@@ -59,7 +59,7 @@ nav.main{display:flex;height:100%}
 .s1{background:radial-gradient(circle at 72% 45%,#6a4637,#24242f 42%,#07131f 76%)}
 .s2{background:radial-gradient(circle at 74% 42%,#1d685c,#0b2d36 44%,#05141f 77%)}
 .s3{background:radial-gradient(circle at 72% 45%,#3d526f,#24242f 42%,#07131f 76%)}
-.s4{background:radial-gradient(circle at 74% 42%,#695b3d,#24242f 44%,#05141f 77%)}
+.s4{background:radial-gradient(circle at 74% 42%,#695b3d,#24242f 44%,#05141f 77%)}\n/* 五張主視覺統一採用問題一的藍青色系 */\n.slide .bg{background:radial-gradient(circle at 75% 40%,#175e78,#08283c 45%,#05141f 78%)}
 .art{position:absolute;right:2vw;top:50%;width:min(52vw,760px);transform:translateY(-50%)}
 .flow{stroke-dasharray:10 12;animation:flow 1.4s linear infinite}@keyframes flow{to{stroke-dashoffset:-44}}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-out infinite}@keyframes pulse{from{transform:scale(.5);opacity:.9}to{transform:scale(2.6);opacity:0}}
@@ -652,6 +652,22 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
 .mrow b{font-size:13px}.mrow .bar{height:10px;background:#0a2436;border-radius:6px;overflow:hidden}.mrow .bar i{display:block;height:100%;border-radius:6px;transition:width .4s}
 .mrow small{grid-column:2;color:#9ab7c8;font-size:12px}
 @media(max-width:900px){.pdemo .demo{grid-template-columns:1fr}}
+
+/* 問題三～五：自訂資料輸入面板 */
+.custom-data{background:linear-gradient(145deg,#102f43,#0b2638);border:1px solid #31566c;border-radius:12px;padding:16px;margin-bottom:12px}
+.custom-data-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.custom-data-head b{color:#54d2dc;font-size:14px}
+.custom-data-head small{color:#8faab9;font-size:11px}
+.custom-data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.custom-data label{display:grid;gap:5px;color:#c6d9e2;font-size:12px;font-weight:700}
+.custom-data input,.custom-data select{width:100%;min-width:0;background:#071926;border:1px solid #426579;border-radius:7px;padding:9px 10px;color:#fff;font-size:13px}
+.custom-data input:focus,.custom-data select:focus{outline:2px solid #54d2dc;outline-offset:1px}
+.custom-data-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.custom-data-actions button{background:#54d2dc;color:#05141f;border-radius:7px;padding:9px 14px;font-size:12px;font-weight:900}
+.custom-data-actions button.secondary{background:#244b60;color:#dcebf1}
+.custom-data-note{color:#8faab9;font-size:11px;line-height:1.6;margin-top:9px}
+@media(max-width:560px){.custom-data-grid{grid-template-columns:1fr}.custom-data{padding:13px}}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -660,7 +676,11 @@ footer{background:#03101a;color:#8fa9b8;padding:60px var(--pad) 34px;font-size:1
 <div id="loader" aria-hidden="true"><small>HUALIEN SMART DISASTER RESPONSE</small><div id="loadNum">0<span>%</span></div><div id="loadBar"></div></div>
 
 <header id="header">
-<a href="#home" class="brand"><span class="logo">HL</span><span>花蓮智慧防災協作平台<small>HUALIEN DISASTER RESPONSE SYSTEM</small></span></a>
+<a href="#home" class="brand"><span class="logo-tw" aria-label="臺灣造型標誌">
+<svg viewBox="0 0 48 64" role="img" aria-hidden="true">
+<path d="M25.8 2.8 30.2 7.1 29.1 12.4 33.5 17.2 31.7 22.5 35.2 27.8 32.4 33.6 31.2 39.1 27.1 44.8 25.6 50.7 21.8 56.5 18.1 61.2 15.4 57.4 16.8 51.5 14.2 46.1 16.2 40.5 13.6 35.2 16.1 29.6 14.8 24.2 18.1 19.4 17.5 14.1 21.4 10.1 21.1 5.8Z" fill="currentColor"/>
+<path d="M8.2 43.5c1.8-1.8 3.5-1.7 4.5-.1-.5 2-2.4 3.2-4.1 2.5Z" fill="currentColor" opacity=".8"/>
+</svg></span><span>花蓮智慧防災協作平台<small>HUALIEN DISASTER RESPONSE SYSTEM</small></span></a>
 <nav class="main" id="nav" aria-label="主選單"></nav>
 <a class="hbtn" href="#command">進入指揮中心</a>
 <button id="burger" aria-label="開啟選單" aria-expanded="false">☰</button>
@@ -1427,11 +1447,11 @@ $('#foot').innerHTML='<div><h4>花蓮智慧防災應變協作平台</h4>以花�
 const slidesData=[
 ['HUALIEN SMART DISASTER RESPONSE','花蓮智慧防災<br>決策支援整合平台','以花蓮複合型災害為場域，串接災害通報、撤離路徑規劃、救護與撤離排程及物資載運。','prob1','前往問題一'],
 ['DISASTER STATUS & MONITORING','即時更新災況<br>精準掌握孤島聚落','運用稀疏矩陣、快速轉置與 Disjoint Set，即時定位受災村里並判別受阻孤島。','prob2','前往問題二'],
-['EVACUATION ROUTES','蘇花與山區斷路<br>找出下一條生路','即時更新路網狀態，辨識孤立聚落，規劃兼顧時間與風險的撤離路線。','prob3','前往問題三'],
+['EVACUATION ROUTES','蘇花與山區斷路時<br>找出下一條生路','即時更新路網狀態，辨識孤立聚落，規劃兼顧時間與風險的撤離路線。','prob3','前往問題三'],
 ['PEOPLE & RESCUE','把有限的救援<br>留給最急的人','依危險程度、弱勢程度與等待時間排序，協調避難所、車輛與醫療資源。','prob4','前往問題四'],
 ['SUPPLY & FACILITY','讓物資抵達<br>讓設施重新連接','掌握庫存缺口與效期，安排載運配送，依任務依賴排定搶修順序。','prob5','前往問題五']
 ];
-$('#slides').innerHTML=slidesData.map((s,k)=>{const [a,b]=s[1].split('<br>');return `<div class="slide"><div class="bg s${k}"><div class="art">${netArt(k,k+5)}</div></div><div class="copy"><span class="mask"><span class="kicker">${s[0]}</span></span><h1><span class="mask" style="--d:.08s"><span>${a}</span></span><span class="mask" style="--d:.18s"><span>${b}</span></span></h1><span class="mask" style="--d:.28s"><p>${s[2]}</p></span><span class="mask" style="--d:.36s"><span><button class="cta" data-p="${s[3]}">${s[4]} <i>↗</i></button></span></span></div></div>`}).join('');
+$('#slides').innerHTML=slidesData.map((s,k)=>{const [a,b]=s[1].split('<br>');return `<div class="slide"><div class="bg s${k}"><div class="art">${netArt(0,k+5)}</div></div><div class="copy"><span class="mask"><span class="kicker">${s[0]}</span></span><h1><span class="mask" style="--d:.08s"><span>${a}</span></span><span class="mask" style="--d:.18s"><span>${b}</span></span></h1><span class="mask" style="--d:.28s"><p>${s[2]}</p></span><span class="mask" style="--d:.36s"><span><button class="cta" data-p="${s[3]}">${s[4]} <i>↗</i></button></span></span></div></div>`}).join('');
 $('#bars').innerHTML=slidesData.map((_,i)=>`<button aria-label="第 ${i+1} 張"><i></i></button>`).join('');
 let cur=0,elapsed=0,hold=false;
 function go(n){const S=$$('.slide');n=(n+5)%5;S.forEach((s,i)=>{s.classList.toggle('prev',i===cur&&i!==n);s.classList.toggle('on',i===n);s.inert=i!==n});cur=n;elapsed=0;$('#hNum').textContent=pad(n+1);$$('#bars i').forEach(b=>b.style.width=0)}
@@ -1462,7 +1482,7 @@ const art=[
 `<path class="flow" fill="none" stroke="#72cda8" stroke-width="8" d="M151.25 106.25H248.75A45 45 0 0 1 293.75 151.25V248.75A45 45 0 0 1 248.75 293.75H151.25A45 45 0 0 1 106.25 248.75V151.25A45 45 0 0 1 151.25 106.25Z"/><g fill="#72cda8">${[[65,65],[252.5,65],[65,252.5],[252.5,252.5]].map(p=>`<rect x="${p[0]}" y="${p[1]}" width="82.5" height="82.5" rx="12"/><path d="M${p[0]} ${p[1]+30}h82.5M${p[0]+41.25} ${p[1]}v30" stroke="#0a2436" stroke-width="6"/>`).join('')}</g><g fill="#fff"><circle r="9"><animateMotion dur="6s" repeatCount="indefinite" path="M151.25 106.25H248.75A45 45 0 0 1 293.75 151.25V248.75A45 45 0 0 1 248.75 293.75H151.25A45 45 0 0 1 106.25 248.75V151.25A45 45 0 0 1 151.25 106.25Z"/></circle><circle r="9"><animateMotion dur="6s" begin="-3s" repeatCount="indefinite" path="M151.25 106.25H248.75A45 45 0 0 1 293.75 151.25V248.75A45 45 0 0 1 248.75 293.75H151.25A45 45 0 0 1 106.25 248.75V151.25A45 45 0 0 1 151.25 106.25Z"/></circle></g>`
 ][i];
 return `<svg viewBox="0 0 400 400" aria-hidden="true"><path d="${g}" stroke="#fff" stroke-opacity=".08"/>${art}</svg>`;}
-$('#stack').innerHTML=[0,1,2,3,4].map(i=>`<div class="layer">${layerArt(i)}</div>`).join('');
+$('#stack').innerHTML=[0,1,2,3,4].map(i=>`<div class="layer">${layerArt(0)}</div>`).join('');
 let stepOn=-1;
 function storyScroll(){const r=$('#story').getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight));const s=Math.min(5,Math.floor(p*6));
 if(s!==stepOn){stepOn=s;['.bigword','.step','#dots i'].forEach(q=>$$(q).forEach((e,i)=>{e.classList.toggle('on',i===s);if(q==='.step')e.inert=i!==s}))}
@@ -1560,9 +1580,6 @@ function shRefresh(announce,prefix){const svg=document.getElementById('shNet');i
 function shMode(m){shCurMode=m;shActive({near:'shBtnNear',greedy:'shBtnGreedy',flow:'shBtnFlow'}[m]);shRefresh(true)}
 function shRandom(){shActive('shBtnRandom');const pick=Math.floor(Math.random()*5);let msg;if(pick<2){shCap[pick]=Math.max(60,Math.round(shCap[pick]*.6/10)*10);msg=`突發災情：${N[shSites[pick]][2]} 受損，容量降為 ${shCap[pick]} 人。`}else{const i=pick-2;shDemand[i]=Math.min(220,shDemand[i]+40);msg=`突發災情：${N[shKeys[i]][2]} 新增 40 人需撤離。`}shRefresh(true,msg)}
 function shReset(){shActive('shBtnReset');shDemand=[...shInitDemand];shCap=[...shInitCap];shCurMode='near';shActive('shBtnNear');shRefresh(true,'已重設。')}
-
-
-
 
 /* ===== 問題三～五：版型與互動模擬 ===== */
 const PROBS=[
@@ -1789,6 +1806,83 @@ function rpBreak(){const d=RPT.map((_,i)=>i).filter(i=>rpDone[i]);if(!d.length)r
   if(rpOrd)rpOrd=rpTopo();rpDraw();dmOut(`${RPT[i].n} 再度損壞，需重新施工；依賴它的工程也回到等待。`)}
 const REAL={road:rdInit,route:rtInit,backup:bkInit,shelter:shInit,medical:mdInit,priority:pqInit,inventory:ivInit,cargo:cgInit,repair:rpInit};
 function claim(demo){$$('[id="demooutput"]').forEach(e=>{if(e.closest('.pdemo')&&!demo.contains(e))e.removeAttribute('id')});const o=demo.querySelector('.dout');if(o)o.id='demooutput'}
+
+function customDataMarkup(type){
+  const field=(label,id,value,kind='number',min='0',max='9999')=>`<label>${label}<input id="${id}" type="${kind}" ${kind==='number'?`min="${min}" max="${max}"`:''} value="${value}"></label>`;
+  const select=(label,id,opts)=>`<label>${label}<select id="${id}">${opts.map((o,i)=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></label>`;
+  let fields='',note='';
+  if(['road','route','backup'].includes(type)){
+    fields=select('欲修改路段','cdRoad',base.map((r,i)=>[i,`${r.id}｜${N[r.a][2]}－${N[r.b][2]}`]))+
+      select('道路狀態','cdStatus',[[0,'正常通行'],[1,'道路受限'],[2,'道路中斷']]);
+    note='套用後會直接更新路網狀態，並影響撤離路線、孤立聚落或備援路線的計算。';
+  }else if(type==='shelter'){
+    fields=select('聚落','cdIndex',shKeys.map((k,i)=>[i,N[k][2]]))+
+      field('新增撤離需求（人）','cdA',40)+
+      select('避難所','cdSite',shSites.map((k,i)=>[i,N[k][2]]))+
+      field('設定避難所容量（人）','cdB',120);
+    note='套用後會更新所選聚落需求與避難所容量，再重新計算分配結果。';
+  }else if(type==='medical'){
+    fields=select('傷患檢傷級別','cdLevel',[[0,'紅級（最優先）'],[1,'黃級'],[2,'綠級']])+
+      field('等待時間（分鐘）','cdWait',20)+
+      select('傷患所在聚落','cdPlace',shKeys.map(k=>[k,N[k][2]]));
+    note='套用後新增一筆傷患資料，並依檢傷級別與等待時間重新排序派遣佇列。';
+  }else if(type==='priority'){
+    fields=select('個案類型','cdKind',[['長者','長者'],['一般','一般'],['病患','病患'],['孕婦','孕婦'],['身障者','身障者']])+
+      field('危險程度（0–10）','cdRisk',7)+field('弱勢程度（0–10）','cdVuln',6)+field('等待時間（分鐘）','cdWait',30);
+    note='套用後新增個案，依危險程度、弱勢程度與等待時間計算優先分數。';
+  }else if(type==='inventory'){
+    fields=select('需求據點','cdPlace',shKeys.map(k=>[k,N[k][2]]))+
+      select('物資種類','cdKind',IVM.map(x=>[x,x]))+
+      field('目前庫存（件）','cdStock',50)+field('需求數量（件）','cdNeed',100);
+    note='套用後更新指定據點與物資的庫存、需求，並重新呈現缺口排序。';
+  }else if(type==='cargo'){
+    fields=field('車輛載重上限（重量單位）','cdCap',100)+
+      field('新增物資名稱','cdName','防災包','text')+
+      field('物資重量','cdWeight',20)+field('物資價值／急迫分數','cdValue',75);
+    note='套用後更新載重限制並新增一項可選物資，重新執行背包或貪婪法即可比較結果。';
+  }else if(type==='repair'){
+    fields=field('新增搶修任務名稱','cdName','臨時供電')+
+      field('前置任務編號（0 代表無）','cdPre',1)+
+      select('任務優先類型','cdKind',[['一般','一般搶修'],['關鍵','關鍵設施']]);
+    note='新增任務會建立一條依賴關係；前置任務完成前，新任務不會進入可施工狀態。';
+  }
+  return `<div class="custom-data-head"><b>✎ 自訂模擬資料</b><small>輸入後按「套用資料」更新模擬</small></div><div class="custom-data-grid">${fields}</div><div class="custom-data-actions"><button type="button" id="customApply">套用資料</button><button type="button" class="secondary" id="customReset">恢復預設</button></div><p class="custom-data-note">${note}</p>`;
+}
+function customDataApply(type,box){
+  const val=id=>box.querySelector('#'+id)?.value??'';
+  const num=id=>Number(val(id));
+  if(['road','route','backup'].includes(type)){
+    const i=num('cdRoad'),v=num('cdStatus');
+    if(type==='road'){rdSet(i,v,`${base[i].id} 已由自訂資料更新為「${names[v]}」。`)}
+    if(type==='route'){rtState[i]=v;rtRefresh(true);dmOut(`${base[i].id} 已更新為「${names[v]}」，撤離路線已重新計算。`)}
+    if(type==='backup'){bkState[i]=v;bkRefresh(true);dmOut(`${base[i].id} 已更新為「${names[v]}」，備援路線已重新計算。`)}
+  }else if(type==='shelter'){
+    const i=num('cdIndex'),j=num('cdSite'),d=Math.max(0,num('cdA')),c=Math.max(0,num('cdB'));
+    shDemand[i]=d;shCap[j]=c;shRefresh(true,`自訂資料已套用：${N[shKeys[i]][2]} 撤離需求 ${d} 人；${N[shSites[j]][2]} 容量 ${c} 人。`);
+  }else if(type==='medical'){
+    const p={id:mdSeq++,t:num('cdLevel'),w:Math.max(0,num('cdWait')),s:val('cdPlace')};
+    mdP.push(p);mdTrip=null;mdDraw();dmOut(`已新增傷患 #${p.id}（${TRN[p.t]}），${N[p.s][2]}，等待 ${p.w} 分鐘；派遣佇列已重新排序。`);
+  }else if(type==='priority'){
+    const p={id:Math.max(1,...pqP.map(x=>x.id))+1,d:Math.min(10,num('cdRisk')),v:Math.min(10,num('cdVuln')),w:Math.max(0,num('cdWait')),n:val('cdKind')};
+    pqP.push(p);pqDraw();dmOut(`已新增個案 #${p.id}（${p.n}），優先分數 ${Math.round(pqS(p))}；佇列已重新排序。`);
+  }else if(type==='inventory'){
+    const e=ivE.find(x=>x.site===val('cdPlace')&&x.m===val('cdKind'));
+    if(e){e.s=Math.max(0,num('cdStock'));e.d=Math.max(0,num('cdNeed'));ivDraw();dmOut(`${N[e.site][2]}「${e.m}」已更新：庫存 ${e.s}、需求 ${e.d}、缺口 ${ivGap(e)}。`)}
+  }else if(type==='cargo'){
+    cgCap=Math.max(1,num('cdCap'));
+    const name=val('cdName').trim()||'自訂物資',w=Math.max(1,num('cdWeight')),v=Math.max(0,num('cdValue'));
+    if(!CGI.some(x=>x.n===name))CGI.push({n:name,w,v,c:'#54d2dc',i:'box'});
+    cgSel=null;cgMode='';cgDraw();dmOut(`載重上限更新為 ${cgCap}，物資清單已加入／確認「${name}」（重量 ${w}、價值 ${v}）。請選擇背包最佳解或價值密度貪婪法。`);
+  }else if(type==='repair'){
+    const name=val('cdName').trim()||'自訂搶修任務';
+    const pre=num('cdPre')-1;
+    if(pre>=RPT.length||pre< -1){dmOut(`前置任務編號需介於 0 至 ${RPT.length}。`);return}
+    const idx=RPT.length;
+    RPT.push({n:name,x:80+(idx%4)*180,y:360+Math.floor(idx/4)*45,pre:pre<0?[]:[pre],i:'gen'});
+    rpDone.push(false);rpOrd=null;rpDraw();dmOut(`已新增「${name}」，${pre<0?'無前置任務':`需等待任務 ${pre+1} 完成`}；可重新執行拓撲排序。`);
+  }
+}
+
 function mountDemo(arena,type){
   const demo=arena.querySelector('.demo'),mk=c=>{const d=document.createElement('div');d.className=c;return d};
   if(REAL[type]){
@@ -1796,6 +1890,14 @@ function mountDemo(arena,type){
     const stage=mk('stage'),side=mk('side'),btns=mk('btns'),out=demo.querySelector('.dout'),rest=[];
     [...demo.children].forEach(el=>{if(el===out)return;if(el.tagName==='BUTTON')btns.append(el);else if(el.matches('.chips,.legendrow,.mapscroll'))stage.append(el);else if(el.tagName.toLowerCase()==='svg'){const w=mk('mapscroll');w.append(el);stage.append(w)}else rest.push(el)});
     side.append(btns,out,...rest);demo.append(stage,side);claim(demo);REAL[type]();
+    if(arena.id==='prob3'||arena.id==='prob4'||arena.id==='prob5'){
+      const editor=document.createElement('section');
+      editor.className='custom-data';
+      editor.innerHTML=customDataMarkup(type);
+      side.insertBefore(editor,out);
+      editor.querySelector('#customApply').onclick=()=>customDataApply(type,editor);
+      editor.querySelector('#customReset').onclick=()=>{REAL[type]();editor.querySelectorAll('input').forEach(x=>x.value=x.defaultValue);editor.querySelectorAll('select').forEach(x=>x.selectedIndex=0);dmOut('已恢復此分頁的預設模擬資料。')};
+    }
   }
 }
 $$('.pdemo').forEach(a=>{const bs=[...a.querySelectorAll('.p2-tabs button')],sel=t=>{bs.forEach(b=>b.classList.toggle('on',b.dataset.t===t));mountDemo(a,t)};bs.forEach(b=>b.onclick=()=>sel(b.dataset.t));a.querySelector('.demo').addEventListener('pointerdown',e=>claim(e.currentTarget),true);sel(bs[0].dataset.t)});
