@@ -1413,7 +1413,7 @@ const end=route[route.length-1];
 return `<svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="${base}" fill="none" stroke="#fff" stroke-opacity=".17"/>${P.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#fff" opacity=".5"/>`).join('')}<path class="flow" d="M${route.join('L')}" fill="none" stroke="${c}" stroke-width="3.5"/>${[route[0],end].map(p=>`<circle class="pulse" cx="${p[0]}" cy="${p[1]}" r="9" fill="none" stroke="${c}" stroke-width="1.5"/><circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${c}"/>`).join('')}</svg>`}
 
 
-const PN=['問題一 指揮樹','問題二 孤島偵測','問題三 撤離路線','問題四 人員救護','問題五 物資搶修'];
+const PN=['問題一','問題二','問題三','問題四','問題五'];
 $('#nav').innerHTML='<div class="navitem"><a href="#hualien-context">花蓮背景</a></div>'+PN.map((n,i)=>`<div class="navitem"><a href="#prob${i+1}">${n}</a></div>`).join('')+'<div class="navitem"><a href="#tech">核心技術</a></div>';
 const setNav=(el)=>$$('.navitem').forEach(n=>{n.classList.toggle('show',n===el&&!!n.querySelector('.mega'));const b=n.querySelector(':scope>button');if(b)b.setAttribute('aria-expanded',n===el);$('#header').classList.toggle('open',!!el?.querySelector('.mega'))});
 $$('.navitem').forEach(n=>{n.onpointerenter=e=>{if(e.pointerType==='mouse')setNav(n)};const b=n.querySelector(':scope>button');if(b)b.onclick=()=>setNav(n.classList.contains('show')?null:n)});
@@ -1427,7 +1427,7 @@ $('#foot').innerHTML='<div><h4>花蓮智慧防災應變協作平台</h4>以花�
 const slidesData=[
 ['HUALIEN SMART DISASTER RESPONSE','花蓮智慧防災<br>決策支援整合平台','以花蓮複合型災害為場域，串接災害通報、撤離路徑規劃、救護與撤離排程及物資載運。','prob1','前往問題一'],
 ['DISASTER STATUS & MONITORING','即時更新災況<br>精準掌握孤島聚落','運用稀疏矩陣、快速轉置與 Disjoint Set，即時定位受災村里並判別受阻孤島。','prob2','前往問題二'],
-['EVACUATION ROUTES','蘇花與山區斷路時<br>找出下一條生路','即時更新路網狀態，辨識孤立聚落，規劃兼顧時間與風險的撤離路線。','prob3','前往問題三'],
+['EVACUATION ROUTES','蘇花與山區斷路<br>找出下一條生路','即時更新路網狀態，辨識孤立聚落，規劃兼顧時間與風險的撤離路線。','prob3','前往問題三'],
 ['PEOPLE & RESCUE','把有限的救援<br>留給最急的人','依危險程度、弱勢程度與等待時間排序，協調避難所、車輛與醫療資源。','prob4','前往問題四'],
 ['SUPPLY & FACILITY','讓物資抵達<br>讓設施重新連接','掌握庫存缺口與效期，安排載運配送，依任務依賴排定搶修順序。','prob5','前往問題五']
 ];
