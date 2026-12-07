@@ -1950,8 +1950,10 @@ function bloop(t){if(bseen&&!still){bt=t;terrain()}requestAnimationFrame(bloop)}
 bsize();addEventListener('resize',bsize);new IntersectionObserver(e=>{bseen=e[0].isIntersecting;if(bseen)terrain()}).observe($('#banner'));if(!still)requestAnimationFrame(bloop);
 
 /* 啟動與捲動動畫 */
-go(0);solve();p1Render();p2Render();initShelters();globe();requestAnimationFrame(tick);requestAnimationFrame(spin);
-let pct=0;const ld=setInterval(()=>{pct=Math.min(100,pct+18);$('#loadNum').innerHTML=`${pct}<span>%</span>`;$('#loadBar').style.width=pct+'%';if(pct>=100){clearInterval(ld);$('#loader').classList.add('done');document.body.classList.remove('lock')}},45);
+solve();
+p1Render();
+p2Render();
+initShelters();let pct=0;const ld=setInterval(()=>{pct=Math.min(100,pct+18);$('#loadNum').innerHTML=`${pct}<span>%</span>`;$('#loadBar').style.width=pct+'%';if(pct>=100){clearInterval(ld);$('#loader').classList.add('done');document.body.classList.remove('lock')}},45);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
 $$('.rv').forEach(el=>io.observe(el));
 function flowBanner(){const f=$('#flowline').getBoundingClientRect(),p=clamp((innerHeight*.85-f.top)/(innerHeight*.5));$('#flowline').style.setProperty('--p',p);$$('.fstep').forEach((x,i)=>x.classList.toggle('lit',p>=i/4.4+.02));const b=$('#banner').getBoundingClientRect();if(!still)$('#contour').style.transform=`translateY(${clamp((innerHeight-b.top)/(innerHeight+b.height))*14-7}%)`}
