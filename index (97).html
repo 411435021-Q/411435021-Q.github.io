@@ -1,6 +1,65 @@
 <!DOCTYPE html>
+</style>
+</head>
+<body>
+<main class="hero">
+  <div class="topline">
+    <div class="brand"><i class="brand-mark"></i><span>Disaster Response System</span></div>
+    <div class="edition">Hualien · Taiwan</div>
+  </div>
+
+  <section class="stage" aria-label="Disaster Response System">
+    <div class="word word-outline disaster">Disaster</div>
+    <h1 class="word response">Response</h1>
+    <div class="word word-outline system">System</div>
+    <div class="caption">Integrated Disaster Management</div>
+  </section>
+
+  <aside class="location">
+    <strong>HUALIEN</strong>
+    <span>DISASTER RESPONSE PLATFORM</span>
+  </aside>
+</main>
+<script>
+  // 輕微的滑鼠視差：只移動文字層，不影響閱讀與點擊
+  const hero = document.querySelector('.hero');
+  const layers = [
+    {el: document.querySelector('.disaster'), amount: 5},
+    {el: document.querySelector('.response'), amount: 2},
+    {el: document.querySelector('.system'), amount: -4}
+  ];
+  let frame = null;
+  hero.addEventListener('pointermove', (event) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const x = (event.clientX / window.innerWidth - .5);
+    const y = (event.clientY / window.innerHeight - .5);
+    if (frame) cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      layers.forEach(({el, amount}) => {
+        el.style.translate = `${x * amount}px ${y * amount}px`;
+      });
+    });
+  });
+  hero.addEventListener('pointerleave', () => {
+    layers.forEach(({el}) => { el.style.translate = '0 0'; });
+  });
+</script>
+</body>
+</html>
+
 <html lang="zh-Hant">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DISASTER RESPONSE SYSTEM | HUALIEN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--white:#f7f7f5;--yellow:#e8e94b;--bg:#111820;}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;background:var(--bg)}
+body{font-family:Inter,Arial,sans-serif;color:var(--white)}
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#05141f">
 <meta name="description" content="以花蓮智慧防災為場域，整合災害通報、撤離路徑規劃、救護與撤離排程、物資載運的災害應變協作平台原型。">
 <title>花蓮智慧防災應變協作平台｜Emergency Response</title>
@@ -21,6 +80,106 @@ section[id]{scroll-margin-top:72px}#story{scroll-margin-top:0}
 #loadNum{font-size:clamp(90px,22vw,300px);font-weight:200;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.06em}
 #loadNum span{font-size:.25em;color:var(--cyan);margin-left:.15em}
 #loadBar{height:2px;background:var(--cyan);width:0;margin-top:20px}
+
+.hero{position:relative;isolation:isolate;min-height:100svh;width:100%;overflow:hidden;display:flex;align-items:center;background:linear-gradient(90deg,rgba(8,13,19,.42),rgba(8,13,19,.14) 58%,rgba(8,13,19,.24)),linear-gradient(0deg,rgba(4,9,14,.22),transparent 55%,rgba(4,9,14,.12)),url("https://isabellalife.tw/uploads/2026/02/10/3be8359179a3d37bcf2d345500a201ce.webp") center/cover no-repeat;}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(5,10,15,.05);backdrop-filter:saturate(.9);}
+.topline{position:absolute;top:30px;left:5.8vw;right:5.8vw;display:flex;justify-content:space-between;align-items:center;z-index:5;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.82);}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:10px;height:10px;background:var(--yellow);transform:rotate(45deg)}
+.topline .edition{opacity:.72}
+.stage{position:relative;width:100%;height:min(75vh,680px);min-height:450px;margin:5vh auto 0; }
+.word{position:absolute;left:5.5vw;margin:0;font-family:"Barlow Condensed",Impact,sans-serif;font-weight:900;text-transform:uppercase;white-space:nowrap;line-height:.78;letter-spacing:-.035em;will-change:transform,opacity,clip-path;}
+.word-outline{color:transparent;-webkit-text-stroke:2.5px rgba(255,255,255,.58);text-stroke:2.5px rgba(255,255,255,.58);}
+.disaster{top:7%;font-size:clamp(88px,12vw,170px);animation:revealTop .95s cubic-bezier(.16,1,.3,1) .08s both;}
+.response{top:25%;font-size:clamp(132px,20vw,290px);color:#fff;letter-spacing:-.045em;animation:revealMain 1.05s cubic-bezier(.16,1,.3,1) .22s both;z-index:2;}
+.system{top:59%;left:45.5vw;font-size:clamp(96px,14vw,200px);animation:revealBottom .95s cubic-bezier(.16,1,.3,1) .38s both;}
+.caption{position:absolute;left:5.8vw;top:88%;color:rgba(255,255,255,.8);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;animation:fadeIn .55s ease .72s both;}
+.caption:before{content:"";display:inline-block;width:34px;height:1px;background:var(--yellow);vertical-align:middle;margin:0 13px 3px 0;}
+.location{position:absolute;right:6vw;bottom:8%;text-align:right;z-index:4;animation:fadeIn .55s ease .72s both;}
+.location strong{display:inline-block;background:var(--yellow);color:#111820;padding:11px 25px 9px;border-radius:7px;font-family:"Barlow Condensed",Impact,sans-serif;font-size:clamp(23px,2.3vw,32px);font-weight:900;font-style:italic;letter-spacing:.06em;}
+.location span{display:block;margin-top:10px;font-size:11px;font-weight:500;color:#fff;letter-spacing:.04em;}
+
+  @keyframes revealTop{
+  0%{
+    opacity:0;
+    transform:translate3d(-5vw,55px,0) scale(.78);
+    clip-path:inset(100% 0 0 0);
+    filter:blur(9px);
+  }
+  68%{
+    opacity:1;
+    transform:translate3d(1vw,-5px,0) scale(1.045);
+    clip-path:inset(0 0 0 0);
+    filter:blur(0);
+  }
+  100%{
+    opacity:1;
+    transform:translate3d(0,0,0) scale(1);
+    clip-path:inset(0 0 0 0);
+    filter:blur(0);
+  }
+}
+@keyframes revealMain{
+  0%{
+    opacity:0;
+    transform:translate3d(0,115px,0) scale(1.16);
+    clip-path:inset(100% 0 0 0);
+    filter:blur(14px);
+  }
+  58%{
+    opacity:1;
+    transform:translate3d(0,-13px,0) scale(.97);
+    clip-path:inset(0 0 0 0);
+    filter:blur(0);
+  }
+  78%{
+    transform:translate3d(0,5px,0) scale(1.015);
+  }
+  100%{
+    opacity:1;
+    transform:translate3d(0,0,0) scale(1);
+    clip-path:inset(0 0 0 0);
+    filter:blur(0);
+  }
+}
+@keyframes revealBottom{
+  0%{
+    opacity:0;
+    transform:translate3d(6vw,65px,0) scale(.82);
+    clip-path:inset(100% 0 0 0);
+    filter:blur(10px);
+  }
+  70%{
+    opacity:1;
+    transform:translate3d(-.8vw,-6px,0) scale(1.04);
+    clip-path:inset(0 0 0 0);
+    filter:blur(0);
+  }
+  100%{
+    opacity:1;
+    transform:translate3d(0,0,0) scale(1);
+    clip-path:inset(0 0 0 0);
+    filter:blur(0);
+  }
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media(max-width:700px){
+  .hero{min-height:100svh;background-position:56% center}
+  .topline{top:22px;left:22px;right:22px;font-size:8px}
+  .topline .edition{display:none}
+  .stage{height:62vh;min-height:420px;margin-top:0}
+  .word{left:5vw}
+  .disaster{top:17%;font-size:clamp(58px,14.5vw,104px)}
+  .response{top:34%;font-size:clamp(82px,20vw,144px)}
+  .system{top:53%;left:30vw;font-size:clamp(66px,15.5vw,112px)}
+  .caption{left:6vw;top:72%;max-width:75%;font-size:9px;line-height:1.8}
+  .location{right:6vw;bottom:6%}
+  .location strong{font-size:23px;padding:10px 19px}
+  .location span{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}
+}
 
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:40;height:72px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;color:#fff;transition:background .35s,color .35s,box-shadow .35s,transform .45s var(--ease)}
