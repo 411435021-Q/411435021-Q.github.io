@@ -1556,7 +1556,7 @@ function drawer(open){$('#drawer').classList.toggle('open',open);$('#header').cl
 $('#burger').onclick=()=>drawer(!$('#drawer').classList.contains('open'));
 $$('#drawer a').forEach(a=>a.onclick=()=>drawer(false));
 /* ===== 分工表：請在下方 DIVISION 的「負責人」欄位填入真實姓名 ===== */
-const DIVISION=[['A','前言、問題一、問題二','＿＿＿＿'],['B','問題三、四、五、應變指揮中心','＿＿＿＿']];
+const DIVISION=[['A','前言、問題一、問題二','411435021梁曲妍'],['B','問題三、四、五、應變指揮中心','411435005王姳蓉']];
 $('#foot').innerHTML='<div class="dv-head"><small>TEAM</small><h4>分工表</h4></div><div class="dv-grid">'+DIVISION.map(d=>`<div class="dv-card"><span class="dv-badge">${d[0]}</span><div class="dv-body"><small>負責範圍</small><b>${d[1]}</b><div class="dv-owner"><small>負責人</small><span>${d[2]}</span></div></div></div>`).join('')+'</div>';
 
 const story=[
