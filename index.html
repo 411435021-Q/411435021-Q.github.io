@@ -1457,7 +1457,7 @@ const art=[
 `<path class="flow" fill="none" stroke="#72cda8" stroke-width="8" d="M151.25 106.25H248.75A45 45 0 0 1 293.75 151.25V248.75A45 45 0 0 1 248.75 293.75H151.25A45 45 0 0 1 106.25 248.75V151.25A45 45 0 0 1 151.25 106.25Z"/><g fill="#72cda8">${[[65,65],[252.5,65],[65,252.5],[252.5,252.5]].map(p=>`<rect x="${p[0]}" y="${p[1]}" width="82.5" height="82.5" rx="12"/><path d="M${p[0]} ${p[1]+30}h82.5M${p[0]+41.25} ${p[1]}v30" stroke="#0a2436" stroke-width="6"/>`).join('')}</g><g fill="#fff"><circle r="9"><animateMotion dur="6s" repeatCount="indefinite" path="M151.25 106.25H248.75A45 45 0 0 1 293.75 151.25V248.75A45 45 0 0 1 248.75 293.75H151.25A45 45 0 0 1 106.25 248.75V151.25A45 45 0 0 1 151.25 106.25Z"/></circle><circle r="9"><animateMotion dur="6s" begin="-3s" repeatCount="indefinite" path="M151.25 106.25H248.75A45 45 0 0 1 293.75 151.25V248.75A45 45 0 0 1 248.75 293.75H151.25A45 45 0 0 1 106.25 248.75V151.25A45 45 0 0 1 151.25 106.25Z"/></circle></g>`
 ][i];
 return `<svg viewBox="0 0 400 400" aria-hidden="true"><path d="${g}" stroke="#fff" stroke-opacity=".08"/>${art}</svg>`;}
-$('#stack').innerHTML=[0,1,2,3,4].map(i=>`<div class="layer">${layerArt(0)}</div>`).join('');
+$('#stack').innerHTML=[0,1,2,3,4].map(i=>`<div class="layer">${layerArt(i)}</div>`).join('');
 let stepOn=-1;
 function storyScroll(){const r=$('#story').getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight));const s=Math.min(5,Math.floor(p*6));
 if(s!==stepOn){stepOn=s;['.bigword','.step','#dots i'].forEach(q=>$$(q).forEach((e,i)=>{e.classList.toggle('on',i===s);if(q==='.step')e.inert=i!==s}))}
